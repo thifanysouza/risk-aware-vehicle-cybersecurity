@@ -1,8 +1,10 @@
 # Relatório da Fase 6 — Risk-Aware Assessment inspirado no RAIL
 
 Data de conclusão: 25/11/2026.
-Código da avaliação: commit `15dd1ff` (avaliação offline, sem novas execuções
-CARLA).
+Código da avaliação: `15dd1ff`; correção de determinismo da calibração em
+`90add09` (remove o tempo de processamento volátil do registro de calibração,
+sem alterar a lógica dos indicadores). Avaliação offline, sem novas execuções
+CARLA.
 Calibração: `configs/risk/phase6_calibration.json`,
 SHA-256 `f5cc0047725eb256da758d0a52743455dda383aac75e0947053c2c3b6d68719c`.
 Referências do RAIL: `RAIL_ADAPTATION.md`.

@@ -259,4 +259,4 @@ Fase 1 **parcialmente concluída**. Não avançar à Fase 2 antes de validar Soc
 - Resultados negativos registrados: falsos positivos de timing do IDS em E05/E06/E11/E12; alertas de canal de serviço não específicos (variante raw); rCURV depende de referência privilegiada; índice integrado dominado pelo físico legítimo.
 - Nove figuras, `runs.json`, `analysis.json/csv` e `PROVENANCE.json` no HDD; 17 MiB.
 - Nenhuma execução CARLA nova; nenhum ataque, shield, bandit ou threshold implementado.
-- Código commitado antes da avaliação final: `15dd1ff`. Documentação consolidada no commit seguinte; hashes finais no relatório da fase.
+- Código commitado antes da avaliação final: `15dd1ff`. A calibração foi tornada determinística em `90add09` (remoção do tempo de processamento volátil); a avaliação final foi reprocessada sobre esse commit. Documentação consolidada em `3ae5087` e `90add09`.
