@@ -1,8 +1,10 @@
 # Resultados — indisponibilidade de ECU e controle de acesso (Fase 4)
 
 Dados: 18 execuções oficiais `r01–r03` de E06–E11, em 25/11/2026 (UTC),
-commit de código `eb257a6` com árvore suja apenas por documentação não
-versionada. Artefatos em
+commit de código `996a6fc` com árvore suja pela extensão da Fase 4 ainda não
+commitada. O código do executor e as configurações foi depois consolidado em
+`a9dcf2d`; o arquivo do executor nesse commit é byte a byte igual ao usado nas
+execuções, e os hashes de configuração coincidem com os manifestos. Artefatos em
 `/mnt/yes-carla/risk-aware-cybersecurity/results/phase4/`.
 
 Consolidação: `reproduction/phase4/analyze_ecu_results.py`.

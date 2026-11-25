@@ -44,8 +44,8 @@ O projeto **não usa CAN físico, veículo real, protocolos proprietários, RAIL
 | HEAD definitivo da Fase 2 | `4045598a8b12673023c1e766000cfd5ea07189dd` | infraestrutura validada e documentada |
 | Primitivas da Fase 3 | `96cf8cd` | replay limitado, autenticação/frescor e testes isolados |
 | Gate, campanha e análise da Fase 3 | `eb257a6` | gate de controle, executor, campanha, métricas e gráficos |
-| Código das execuções da Fase 4 | `eb257a6` + árvore suja | extensão da Fase 4 ainda não commitada durante a campanha |
-| Consolidação da Fase 4 | ver `PROGRESS_LOG.md` | ECU, controle de acesso, campanha, análise e documentação |
+| Código das execuções da Fase 4 | `996a6fc` + árvore suja | extensão da Fase 4 ainda não commitada durante a campanha |
+| Consolidação da Fase 4 | `a9dcf2d` (código), `376acd9` (documentação) | ECU, controle de acesso, campanha, análise e documentação |
 
 O desenvolvimento e o versionamento permanecem exclusivamente locais. Nenhum push foi executado. O remoto `origin` já existia no repositório original e não foi alterado.
 

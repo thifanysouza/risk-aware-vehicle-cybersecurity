@@ -203,7 +203,7 @@ Fase 1 **parcialmente concluída**. Não avançar à Fase 2 antes de validar Soc
 - `vcan0` criada pelo operador, virtual (`/sys/devices/virtual/net/vcan0`, tipo 280), sem interface física; raiz com 15 GiB livres após limpeza administrativa autorizada (revisões snap 5,35 GiB, journal, apt e log do AnyDesk).
 - CARLA 0.9.15 iniciado somente como servidor (Town10HD_Opt, off-screen, low, sem áudio); cliente interativo não foi iniciado para não competir por `vcan0`.
 - 15 execuções oficiais `r01–r03` de E01–E05, uma condição por vez, com verificação de `SHA256SUMS`, contagens, proveniência e `status=complete` entre condições. Nenhuma execução invalidada.
-- Identificadores `S03-E0X-rNN-20261125T17*`; commit de código `eb257a6` registrado em cada manifesto, com árvore suja apenas por documentação.
+- Identificadores `S03-E0X-rNN-20261125T17*`; commit de código `996a6fc` registrado em cada manifesto, com árvore suja pela extensão da Fase 4.
 - E02/E03: replay aplicado, steer máximo 0,3957, desvio de ~3 m e yaw ~+18–19°.
 - E03: 6 TP, 0 FN, 19 FP, 357 TN por execução; recall 1,0, precision 0,24, FPR 5,05%; detecta e não previne.
 - E04: 18/18 replays rejeitados por `stale_counter` antes da atuação; comandos aplicados idênticos aos de E01 em todos os 160 ticks.
@@ -229,4 +229,4 @@ Fase 1 **parcialmente concluída**. Não avançar à Fase 2 antes de validar Soc
 - Comandos veiculares idênticos nas 18 execuções; diferenças físicas são não determinismo do CARLA, não efeito da ECU em shadow.
 - 75 MiB em `results/phase4/` (18 oficiais, 12 smoke válidos, 2 incompletos, análise e 6 figuras). CARLA encerrado em ~2 s, sem processos residuais, porta 2000 e GPU liberadas. `vcan0` permanece ativa.
 - Documentos: `ECU_DISABLING_THREAT_MODEL.md`, `ECU_DISABLING_EXPERIMENT.md`, `DIAGNOSTIC_ACCESS_CONTROL.md`, `ECU_DISABLING_RESULTS.md`, `PHASE_4_REPORT.md`; atualizados `PROJECT_MASTER_GUIDE.md`, `PROJECT_CONTEXT.md`, `ROADMAP.md`, `DATA_SCHEMA.md` e este log.
-- Fase 4 consolidada em `a9dcf2d` (código) e `376acd9` (documentação). Os manifestos das execuções registraram `eb257a6` com árvore suja; esses dois commits contêm o código e os documentos da fase.
+- Fase 4 consolidada em `a9dcf2d` (código) e `376acd9` (documentação). Os manifestos das execuções registraram `996a6fc` com árvore suja; esses dois commits contêm o código e os documentos da fase. O executor em `a9dcf2d` é byte a byte igual ao usado na campanha.

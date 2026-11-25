@@ -4,8 +4,11 @@ Data de conclusão: 25/11/2026.
 Taxonomia: SoK v5 — `A1 ECU Functionality Disabling`.
 Defesa: autenticação + frescor + autorização + validação de estado + recuperação
 controlada (`DI4`, com apoio conceitual de `DI2`).
-Commit de código das execuções oficiais: `eb257a6` (árvore suja apenas por
-documentação). Resultados detalhados: `ECU_DISABLING_RESULTS.md`.
+Commit de código das execuções oficiais: `996a6fc` com árvore suja pela
+extensão da Fase 4. O código do executor e as configurações foram consolidados
+em `a9dcf2d`; o executor nesse commit é byte a byte igual ao usado na campanha
+e os hashes de configuração coincidem com os manifestos. Resultados
+detalhados: `ECU_DISABLING_RESULTS.md`.
 
 ## 1. Objetivo
 
