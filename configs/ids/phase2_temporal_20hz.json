@@ -1,0 +1,9 @@
+{
+  "600": {"maximum_interval": 0.10160470008850098, "mean_timestamp_diff": 0.10019392886404264, "minimum_interval": 0.09873247146606445, "msg_type": "periodic", "sample_count": 118, "std_timestamp_diff": 0.00020592734778012507},
+  "601": {"maximum_interval": 0.10169839859008789, "mean_timestamp_diff": 0.1001940177658857, "minimum_interval": 0.09859180450439453, "msg_type": "periodic", "sample_count": 118, "std_timestamp_diff": 0.0002232596534077821},
+  "602": {"maximum_interval": 0.10168981552124023, "mean_timestamp_diff": 0.10019416930311817, "minimum_interval": 0.09853935241699219, "msg_type": "periodic", "sample_count": 118, "std_timestamp_diff": 0.00023015556388496534},
+  "603": {"maximum_interval": 0.20077943801879883, "mean_timestamp_diff": 0.20038715313220845, "minimum_interval": 0.20011019706726074, "msg_type": "periodic", "sample_count": 58, "std_timestamp_diff": 0.00015539504127494162},
+  "604": {"maximum_interval": 0.20081639289855957, "mean_timestamp_diff": 0.20038751898140744, "minimum_interval": 0.200089693069458, "msg_type": "periodic", "sample_count": 58, "std_timestamp_diff": 0.00016517680562198737},
+  "606": {"maximum_interval": 0.5017235279083252, "mean_timestamp_diff": 0.500949350270358, "minimum_interval": 0.5004940032958984, "msg_type": "periodic", "sample_count": 22, "std_timestamp_diff": 0.0002782841994040402},
+  "607": {"maximum_interval": 0.20085787773132324, "mean_timestamp_diff": 0.20038001701749605, "minimum_interval": 0.19998884201049805, "msg_type": "periodic", "sample_count": 58, "std_timestamp_diff": 0.00018494901695648727}
+}

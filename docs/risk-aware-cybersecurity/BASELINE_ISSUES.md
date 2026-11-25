@@ -13,7 +13,7 @@ Data: 24/11/2026. B1–B4 foram corrigidas; B6 foi resolvida pelo operador; as d
 | B7 | baixa | Pygame/setuptools | `pkg_resources` está deprecado e a mensagem menciona remoção futura | manter versões congeladas nesta fase; avaliar compatibilidade separadamente |
 | B8 | baixa | observação de ator | `world.get_actor(id)` imediatamente após `destroy()` ainda retornou handle; nova consulta retornou zero atores | validar teardown após novo snapshot/consulta |
 | B9 | média | GUI/sincronismo | cliente original ativa sincronismo antes de concluir atores/sensores; bootstrap exigiu ticks externos | corrigir separadamente com teste de inicialização; probes científicos não dependem da GUI |
-| B10 | alta experimental | calibração IDS | DBC agenda 100 ms, baseline espera ~111,93 ms; 33 FP/104 mensagens legítimas ao vivo | unificar base temporal e recalibrar apenas com dados legítimos dedicados na Fase 2 |
+| B10 | resolvida com limitação | calibração IDS | Fase 2 mediu ~100,194 ms para IDs 600–602 em perfil 20 Hz; validação independente S01 teve 0/282 FP | artefato `configs/ids/phase2_temporal_20hz.json`; S02 teve 27/1.128 FP (2,394%), sensibilidade residual a jitter documentada |
 
 ## Dependências entre problemas
 
@@ -21,4 +21,4 @@ B1–B4 passaram também ao vivo. B5 não comprometeu dados nem deixou recursos.
 
 ## Bloqueios versus defeitos
 
-B6 era bloqueio de permissão, não incompatibilidade, e foi encerrada. A integração CAN está verificada; a GUI original é **parcial**.
+B6 era bloqueio de permissão, não incompatibilidade, e foi encerrada. A integração CAN está verificada; a GUI original é **parcial**. B10 está encerrada para o perfil experimental validado, sem ocultar sua FPR fora do conjunto de validação S01.

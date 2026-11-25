@@ -16,16 +16,15 @@
 
 Gates: congelar a revisão do SoK antes da Fase 3; não iniciar dois experimentos complexos juntos; não introduzir bandit antes de shields determinísticos e risco validado.
 
-## Estado atual da Fase 1
+## Estado atual da Fase 2
 
-- 1.0 armazenamento: limpeza autorizada concluída onde não exigia senha; 6,08 GiB livres, faixa de atenção; journal depende do operador e revisões Snap serão preservadas.
-- 1.1 repositório: backup verificado e branch criada; concluído.
-- 1.2 bibliografia: SoK v5 e terminologia atualizadas; concluído.
-- 1.3 CARLA: servidor/cliente, veículo, sensores contínuos e sincronismo concluídos; sensores de evento parcialmente verificados.
-- 1.4 CAN virtual: concluída; `vcan0` e 4/4 integrações PASS.
-- 1.5 baseline: CAN–CARLA, ataques originais e IDS avaliados ao vivo; GUI original parcial.
-- 1.6 testes: 31 PASS, 0 FAIL, 0 SKIP.
-- 1.7 falhas: B1–B4 corrigidas; B5 residual; B6 resolvida; B9/B10 documentadas.
-- 1.8 benchmark: concluído para off-screen/no-rendering/sensores; servidor gráfico não medido.
+- contratos de execução, eventos, proveniência, logging incremental e integridade: concluídos;
+- associação causal CAN→frame e cadência síncrona 20 Hz: concluídas;
+- fluxo intended→tx→rx→decode→apply→estado: instrumentado;
+- sensores GNSS/IMU/radar e eventos de ausência: instrumentados; RGB opcional e desabilitado nos ensaios;
+- S01/S02: três repetições independentes e critérios de integridade aprovados;
+- IDS temporal: calibração/validação separadas; B10 resolvida com FPR residual S02 documentada;
+- regressão: 46 PASS, 0 FAIL, 0 SKIP;
+- artefatos: 22 MiB no HDD; raiz permaneceu acima de 5 GiB.
 
-Gate atual: **Fase 1 concluída com limitações**. A Fase 2 aguarda aprovação explícita.
+Gate atual: **Fase 2 concluída com limitações documentadas**. A Fase 3 aguarda aprovação explícita.

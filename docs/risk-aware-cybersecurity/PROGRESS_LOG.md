@@ -168,3 +168,17 @@ Fase 1 **parcialmente concluída**. Não avançar à Fase 2 antes de validar Soc
 - Fuzzy original ao vivo: 7 frames em 5 s, IDs `0x60C/0x60D`, todos decodificados, zero alertas; SHA-256 `f24a38d3b72db9e27c0581504d9e0c33f844737c244fcc265c875c70c64ee079`.
 - Commit funcional B1–B4: `fbe6019ce5351b41915a64ec59d7bf96232af607`.
 - Baseline Corrigido definitivo (código, testes e probes): `f14678d518740657d54289ef948a3f5e28d71f06`.
+
+## 25/11/2026 — Fase 2, instrumentação e reprodutibilidade
+
+- Confirmados branch/HEAD, Baseline Corrigido, mudanças locais preservadas, `vcan0`, raiz e HDD; 31 testes herdados PASS.
+- Implementados contratos JSON de S01/S02, associação `next_tick_apply`, eventos JSONL, hashes, proveniência separada, serializadores e calibração por runs.
+- Instrumentado o caminho intended→DBC→vcan0→decode→apply→estado/sensores, sem autopilot e sem ataque novo.
+- Ensaios diagnósticos mostraram que `fsync` periódico perturbava a agenda CAN; política final usa line buffering e `fsync` no fechamento.
+- S01 r04–r06 e S02 r01–r03: integridade e tolerâncias aprovadas. S01-r07 validou drenagem final e ausências explícitas.
+- IDS calibrado em S01 r04+r05 e validado em r06: 0/282 FP. Em S02: 27/1.128 FP, sem retuning.
+- Evidência Fase 1 esclarecida: 65,273 m, 4,618 m/s e 3 s pertenciam a segmentos/métricas diferentes.
+- Regressão final: 46 PASS, 0 FAIL, 0 SKIP; `pip check`, `compileall` e `git diff --check` PASS.
+- CARLA encerrado com saída controlada 130; porta/processos/GPU liberados. `vcan0` permaneceu para remoção pelo operador.
+- Armazenamento final: ~6,28 GiB livres na raiz, ~155,55 GiB no HDD, 22 MiB de artefatos Fase 2.
+- Commits locais técnicos: `6ee4227` e `22e3817`; nenhuma publicação remota.
