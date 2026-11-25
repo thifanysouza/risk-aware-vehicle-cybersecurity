@@ -260,3 +260,20 @@ Fase 1 **parcialmente concluída**. Não avançar à Fase 2 antes de validar Soc
 - Nove figuras, `runs.json`, `analysis.json/csv` e `PROVENANCE.json` no HDD; 17 MiB.
 - Nenhuma execução CARLA nova; nenhum ataque, shield, bandit ou threshold implementado.
 - Código commitado antes da avaliação final: `15dd1ff`. A calibração foi tornada determinística em `90add09` (remoção do tempo de processamento volátil); a avaliação final foi reprocessada sobre esse commit. Documentação consolidada em `3ae5087` e `90add09`.
+
+## 25/11/2026 — Fase 7, mitigação e autoridade graduada
+
+- Verificação: HEAD `b1c2aa2`, 135 testes PASS, `vcan0` virtual, raiz 19 GiB, HDD 156 GiB.
+- Etapa A: falsos positivos de timing do IDS caracterizados como persistentes (~0,3 s) em canais de controle; alertas de canal de serviço separados (filtrados: E13/E14 8, E15 8, E16 2, E17 12); variantes raw/comum/enriquecida documentadas.
+- rDEADLINE validado com oito fixtures em memória; permaneceu zero nas 51 execuções.
+- rCURV passou a usar referência operacional do planejador (`nominal_controller_pre_can`, idade máxima 0,2 s); referência privilegiada offline mantém autoridade zero.
+- S06 com veículo líder: TTC mínimo 1,96–2,04 s, gap mínimo 9,94 m, zero colisões, zero sugestões de frenagem. Radar retornava a via; filtro de altitude 0,12 rad aplicado à mitigação, sem retroagir à Fase 6.
+- Implementados `experimental/mitigation/` (referência, política, autoridade, shields, segurança, gerenciador) e `reproduction/phase7/`.
+- Testes: 33 novos (25 mitigação + 8 deadline); total 168 PASS, 0 SKIP, 0 FAIL.
+- Código congelado em `2f669da` antes da documentação; execuções M01–M06 rodaram sobre `b1c2aa2` com árvore suja (registrado nos manifestos).
+- Avaliação shadow das 51 execuções: E02/E03 proteção lateral sugerida (~35 ticks, `alpha=0`); E04/E09/E11/E15 resposta de disponibilidade; E07/E08/E10/E13/E14/E16/E17 nominais; E05/E06/E12 alertas por FP do IDS, sem física.
+- 18 execuções M01–M06: M02 desvio 3,47 m; M04 1,74 m (redução de 50,0%); M03/M05 0,25 m; M06 0,27 m e zero intervenções; M01 0,16 m.
+- M04: 20–24 ticks de proteção lateral, alpha máximo 0,8, primeira ativação ~5,0 s. M05 não supera M03 fisicamente. Proteção longitudinal permanece shadow.
+- Gerenciador de resposta: 6,5 µs de média e 8,6 µs P95 em 8.160 atualizações.
+- Nove figuras, `analysis.json`, `offline_shadow.json` e `rcan_analysis.json` no HDD; 94 MiB.
+- CARLA encerrado em ~2 s; sem processos residuais; porta e GPU liberadas; `vcan0` permanece ativa.

@@ -92,3 +92,19 @@ Gate atual: **Fase 5 concluída com limitações documentadas**. A Fase 6
 
 Gate atual: **Fase 6 concluída com limitações documentadas**. A Fase 7
 (shields e seleção de resposta) não foi iniciada e aguarda aprovação explícita.
+
+## Estado atual da Fase 7
+
+- política de respostas, persistência e histerese: concluídas;
+- autoridade graduada e validação independente: concluídas;
+- proteção lateral atuante em M04: redução de 50% do desvio;
+- proteção longitudinal validada em S06 e mantida em shadow;
+- 18 execuções M01–M06 e três S06: concluídas com logs íntegros;
+- avaliação shadow das 51 execuções: concluída;
+- intervenções em M06: zero;
+- comparação com defesas específicas: documentada (M03 > M04; M05 = M03);
+- regressão: 168 testes, 168 PASS, 0 SKIP;
+- artefatos: 94 MiB no HDD; CARLA encerrado e auditado.
+
+Gate atual: **Fase 7 concluída com limitações documentadas**. A Fase 8 não foi
+iniciada e aguarda aprovação explícita.

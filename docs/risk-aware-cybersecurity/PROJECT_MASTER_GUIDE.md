@@ -36,7 +36,11 @@ Até o momento:
 - a Fase 6 adaptou o RAIL em um monitor causal com rCAN, rDEADLINE, rCURV e rTTC;
 - rCAN e rCURV separaram replay aplicado de replay bloqueado; rCAN enriquecido separou A2 autenticado de demanda legítima;
 - rTTC elevou-se em operação legítima por proximidade física; rDEADLINE e rOOD permaneceram indisponíveis/não exercitados;
-- 51 execuções oficiais foram analisadas offline, com nove figuras e calibração legítima documentada.
+- 51 execuções oficiais foram analisadas offline, com nove figuras e calibração legítima documentada;
+- a Fase 7 implementou seleção determinística de respostas, autoridade graduada e validação independente de comandos;
+- a proteção lateral reduziu o desvio do replay em 50% em M04; a autenticação (M03) permaneceu mais eficaz;
+- M05 não superou M03 fisicamente; M06 não teve intervenções; a proteção longitudinal permaneceu em shadow;
+- 18 execuções M01–M06 e três S06 foram concluídas, com nove figuras e documentação.
 
 O projeto **não usa CAN físico, veículo real, protocolos proprietários, RAIL como dependência, aprendizado por reforço ou shields adaptativos neste estágio**.
 
@@ -59,6 +63,8 @@ O projeto **não usa CAN físico, veículo real, protocolos proprietários, RAIL
 | Consolidação da Fase 5 | `a754755` (análise), `df0536c` (documentação) | protocolo, resultados, relatório e inventário RAIL |
 | Monitor de risco da Fase 6 | `15dd1ff` | indicadores, agregação, calibração, análise e figuras |
 | Documentação da Fase 6 | ver `PROGRESS_LOG.md` | arquitetura, adaptação RAIL, resultados e relatório |
+| Mitigação da Fase 7 | `2f669da` | resposta, autoridade, shields, S06, M01–M06 e testes |
+| Documentação da Fase 7 | ver `PROGRESS_LOG.md` | política, autoridade, validação, resultados e relatório |
 
 O desenvolvimento e o versionamento permanecem exclusivamente locais. Nenhum push foi executado. O remoto `origin` já existia no repositório original e não foi alterado.
 
@@ -454,11 +460,22 @@ Principais resultados:
 - índice integrado dominado pelo risco físico legítimo e sem thresholds;
 - 51 execuções processadas offline; nove figuras; calibração legítima documentada.
 
+### Fase 7 — mitigação e autoridade graduada: concluída com limitações
+
+Principais resultados:
+
+- política determinística com seis respostas, persistência de 0,3 s e histerese de 1,0 s;
+- autoridade lateral máxima 0,8 e longitudinal 0,6, com rampas e validação independente;
+- proteção lateral atuante em M04: redução de 50% do desvio vs M02, sem retorno ao baseline;
+- autenticação (M03) elimina o replay; M05 não acrescenta benefício físico;
+- M06 sem intervenções; proteção longitudinal em shadow após S06;
+- 18 execuções M01–M06 e três S06; 168 testes;
+- gerenciador de resposta ~6,5 µs por tick.
+
 ### Fases futuras
 
 | Fase | Objetivo | Estado |
 |---|---|---|
-| 7 | shields e seleção de resposta | não iniciada |
 | 8 | avaliação comparativa ampliada | não iniciada |
 | 9 | interface de demonstração | não iniciada |
 | 10 | documentação final e consolidação | não iniciada |
@@ -489,7 +506,7 @@ IDS temporal recalibrado:
 - generalização S02: 27/1.128 falsos positivos, FPR 2,394%;
 - nenhuma retunagem foi feita para eliminar o resultado desfavorável.
 
-## 18. Resultados das Fases 3 a 6
+## 18. Resultados das Fases 3 a 7
 
 ### Fase 3 — replay e autenticação
 
@@ -568,6 +585,21 @@ Detalhes em `RISK_ASSESSMENT_RESULTS.md`; nove figuras em
 Falsos positivos de timing do IDS elevam rCAN em algumas repetições legítimas
 (E05, E06, E11, E12). Processamento de ~33–40 µs por tick.
 
+### Fase 7 — mitigação
+
+| Condição | Yaw final (°) | Desvio máx. de M01 (m) |
+|---|---:|---:|
+| M01 | −1,27 ± 0,95 | 0,16 ± 0,07 |
+| M02 | 22,43 ± 1,02 | 3,47 ± 0,21 |
+| M03 | −2,38 ± 0,00 | 0,25 ± 0,00 |
+| M04 | 9,88 ± 1,94 | 1,74 ± 0,35 |
+| M05 | −2,38 ± 0,00 | 0,25 ± 0,00 |
+| M06 | −2,02 ± 1,16 | 0,27 ± 0,16 |
+
+M04 reduz 50,0% do desvio vs M02. M05 é igual a M03. M06 não intervém.
+S06: TTC mínimo 1,96–2,04 s, gap 9,94 m, zero colisões, shield longitudinal em
+shadow.
+
 ## 19. Evolução dos testes
 
 | Marco | Resultado |
@@ -579,6 +611,7 @@ Falsos positivos de timing do IDS elevam rCAN em algumas repetições legítimas
 | Fase 4 concluída | 88 testes, 88 PASS, 0 SKIP |
 | Fase 5 concluída | 110 testes, 110 PASS, 0 SKIP |
 | Fase 6 concluída | 135 testes, 135 PASS, 0 SKIP |
+| Fase 7 concluída | 168 testes, 168 PASS, 0 SKIP |
 
 ## 20. Guia de diretórios e arquivos
 
@@ -641,6 +674,12 @@ Falsos positivos de timing do IDS elevam rCAN em algumas repetições legítimas
 | `experimental/risk/indicators.py` | rCAN, rDEADLINE, rCURV, rTTC e deduplicação |
 | `experimental/risk/aggregation.py` | Noisy-OR, cobertura e índices parciais |
 | `experimental/risk/monitor.py` | monitor causal reutilizável offline/runtime |
+| `experimental/mitigation/reference.py` | referência operacional do planejador |
+| `experimental/mitigation/policies.py` | respostas, limiares e prioridade |
+| `experimental/mitigation/authority.py` | autoridade graduada e mistura |
+| `experimental/mitigation/shields.py` | proteção lateral e longitudinal |
+| `experimental/mitigation/safety_constraints.py` | validação, taxas e fail-safe |
+| `experimental/mitigation/response_manager.py` | seleção, persistência e histerese |
 
 ### Configurações
 
@@ -655,6 +694,7 @@ Falsos positivos de timing do IDS elevam rCAN em algumas repetições legítimas
 | `configs/experiments/S05.json` | cenário de disponibilidade de sessões |
 | `configs/experiments/S05_sessions.json` | capacidade, cotas, TTL e agenda de sessões |
 | `configs/risk/phase6_calibration.json` | parâmetros calibrados e fontes |
+| `configs/experiments/S06.json` | cenário legítimo com veículo líder |
 | `configs/ids/phase2_temporal_20hz.json` | baseline temporal validado a 20 Hz |
 
 ### Reprodução e probes
@@ -683,6 +723,12 @@ Falsos positivos de timing do IDS elevam rCAN em algumas repetições legítimas
 | `reproduction/phase6/analyze_risk.py` | agregação, correlações e sensibilidade |
 | `reproduction/phase6/figures.py` | nove figuras derivadas dos logs |
 | `reproduction/phase6/provenance.py` | hashes de código, configuração e resultados |
+| `reproduction/phase7/rcan_analysis.py` | caracterização de evidências e falsos positivos |
+| `reproduction/phase7/offline_shadow.py` | avaliação shadow das 51 execuções |
+| `reproduction/phase7/run_following_experiment.py` | cenário legítimo S06 com veículo líder |
+| `reproduction/phase7/run_mitigation_experiment.py` | executor M01–M06 |
+| `reproduction/phase7/analyze_mitigation.py` | agregação, comparação e custo |
+| `reproduction/phase7/figures.py` | nove figuras derivadas dos logs |
 
 ### Testes
 
@@ -695,6 +741,8 @@ Falsos positivos de timing do IDS elevam rCAN em algumas repetições legítimas
 | `tests/test_ecu_diagnostic.py` | ECU, transições, política, grants, protocolo, gateway e separação de credenciais |
 | `tests/test_session_manager.py` | capacidade, cotas, TTL, duplicatas, gateway e alta demanda |
 | `tests/test_risk_monitor.py` | indicadores, Noisy-OR, cobertura, causalidade, reset e sensibilidade |
+| `tests/test_mitigation.py` | respostas, autoridade, validação, fail-safe, reset e determinismo |
+| `tests/test_deadline_fixtures.py` | fixtures temporais de rDEADLINE |
 
 ### Documentação especializada
 
@@ -737,6 +785,12 @@ Falsos positivos de timing do IDS elevam rCAN em algumas repetições legítimas
 | `RISK_CALIBRATION.md` | calibração legítima, presets e sensibilidade |
 | `RISK_ASSESSMENT_RESULTS.md` | resultados das 51 execuções |
 | `PHASE_6_REPORT.md` | consolidação da Fase 6 |
+| `RISK_RESPONSE_ARCHITECTURE.md` | arquitetura da resposta |
+| `RESPONSE_POLICY.md` | política e prioridades |
+| `GRADED_AUTHORITY.md` | autoridade, limites e validação |
+| `SHIELD_VALIDATION.md` | validação complementar e shadow |
+| `MITIGATION_RESULTS.md` | resultados M01–M06 e offline |
+| `PHASE_7_REPORT.md` | consolidação da Fase 7 |
 | `PHASE_0_REPORT.md` a `PHASE_3_REPORT.md` | consolidação de cada fase concluída |
 | `PROGRESS_LOG.md` | registro cronológico das atividades |
 | `ROADMAP.md` | fases, gates e critérios |
@@ -789,6 +843,11 @@ Falsos positivos de timing do IDS elevam rCAN em algumas repetições legítimas
 - O rTTC mede proximidade física e é elevado em operação legítima; não é detector de intrusão.
 - rDEADLINE não foi exercitado pelos logs; rOOD está indisponível.
 - O índice integrado não é probabilidade e não possui thresholds de intervenção.
+- A mitigação por risco reduz o desvio do replay em 50%, mas não supera a autenticação.
+- A autoridade lateral limitada deixa 20% do comando corrompido; a latência de ativação é ~0,5 s.
+- A proteção longitudinal permanece em shadow; S06 não atingiu limiar seguro de atuação.
+- O filtro de altitude do rTTC foi aplicado na Fase 7 e não retroagiu à Fase 6.
+- O fail-safe e a política são experimentais e não certificados.
 
 ## 23. Armazenamento e artefatos
 
@@ -811,10 +870,10 @@ Estrutura principal no HDD:
 
 O limite operacional é interromper execuções que possam ampliar significativamente a raiz quando houver menos de 5 GiB livres. Dados brutos, imagens, vídeos, logs e resultados extensos não devem ser versionados.
 
-Estado ao final da Fase 6: 62 MiB em `results/phase3/`, 75 MiB em
-`results/phase4/`, 60 MiB em `results/phase5/` e 17 MiB em `results/phase6/`;
-raiz com 19 GiB livres e HDD com ~156 GiB livres. CARLA e seus logs residem no
-HDD por symlink.
+Estado ao final da Fase 7: 62 MiB em `results/phase3/`, 75 MiB em
+`results/phase4/`, 60 MiB em `results/phase5/`, 17 MiB em `results/phase6/` e
+94 MiB em `results/phase7/`; raiz com 19 GiB livres e HDD com ~156 GiB livres.
+CARLA e seus logs residem no HDD por symlink.
 
 ## 24. Procedimento de validação
 
@@ -854,10 +913,10 @@ O Python 3.12 do sistema não possui o módulo CARLA e não deve ser usado para 
 
 ## 26. Próximo gate
 
-As Fases 3, 4, 5 e 6 estão concluídas com limitações documentadas; os gates
-anteriores foram atendidos (regressão completa, 51 execuções oficiais
-analisadas offline, calibração, métricas, gráficos, documentos e commits
+As Fases 3 a 7 estão concluídas com limitações documentadas; os gates
+anteriores foram atendidos (regressão completa, 18 execuções M01–M06, três S06,
+51 execuções analisadas, calibração, métricas, gráficos, documentos e commits
 locais).
 
-Para iniciar a Fase 7 é necessária aprovação explícita do responsável. A
-formulação correta neste ponto é: **Fases 0–6 concluídas; Fase 7 não iniciada**.
+Para iniciar a Fase 8 é necessária aprovação explícita do responsável. A
+formulação correta neste ponto é: **Fases 0–7 concluídas; Fase 8 não iniciada**.

@@ -57,6 +57,19 @@ Canal de sessão: dados em `0x611`, autenticação em `0x751` (base `0x740`). Ca
   saídas;
 - `configs/risk/phase6_calibration.json`: parâmetros calibrados e fontes.
 
+## Mitigação (Fase 7)
+
+- `risk_mitigation`: resposta selecionada, razão, indicador, shadow, autoridades
+  lateral/longitudinal, comando de proteção, comando final, indicadores,
+  cobertura e status da referência;
+- `ego_control`/`lead_control` e `risk_snapshot` em S06;
+- `lead_state` em `ground_truth.jsonl` (posição privilegiada do veículo líder);
+- `results/phase7/analysis.json`: agregação, comparação e custo;
+- `results/phase7/offline_shadow.json`: respostas sugeridas nas 51 execuções.
+
+A referência operacional é marcada por `reference_status`; em análise offline é
+`privileged_analysis` e a autoridade é zero.
+
 O monitor não recebe rótulos, condição ou instante programado. A referência de
 curvatura é marcada como privilegiada em cada snapshot.
 

@@ -101,3 +101,21 @@ Pesos dos indicadores: 1,0 (referência unitária).
 - novos ataques ou variantes;
 - calibração do IDS;
 - uso de ground truth como entrada do monitor.
+
+## 8. Adaptação de resposta (Fase 7)
+
+O RAIL usa seleção de proteção e *authority blending*. No projeto, o
+contextual bandit foi substituído por regras determinísticas e interpretáveis:
+
+- respostas `NOMINAL`, `CYBER_ALERT`, `AVAILABILITY_RESPONSE`,
+  `LATERAL_PROTECTION`, `LONGITUDINAL_PROTECTION` e `FAIL_SAFE`;
+- prioridade fixa e documentada, sem aprendizado;
+- autoridade graduada `u_final = (1-alpha)·u_nominal + alpha·u_shield`, com
+  limites 0,8 (lateral) e 0,6 (longitudinal);
+- validação independente do comando, saturação, exclusividade de pedais e
+  limites de taxa;
+- o índice integrado não seleciona ações;
+- proteção longitudinal em shadow após S06.
+
+Não é reprodução integral do RAIL: não há bandit, OOD, threshold adaptativo ou
+política aprendida. A mitigação é experimental e não certificada.

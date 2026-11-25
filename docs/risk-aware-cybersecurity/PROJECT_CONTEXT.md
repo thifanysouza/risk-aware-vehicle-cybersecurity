@@ -75,4 +75,11 @@ O índice integrado é dominado pelo risco físico e não possui thresholds. rOO
 permanece indisponível. Detalhes em `RISK_ASSESSMENT_RESULTS.md` e
 `PHASE_6_REPORT.md`.
 
-Nenhum shield, aprendizado por reforço ou Fase 7 foi iniciado.
+A Fase 7 implementou seleção determinística de respostas e autoridade graduada.
+No replay, a proteção lateral reduziu o desvio máximo em 50% (3,47 m → 1,74 m),
+mas não retornou ao baseline; a autenticação continuou mais eficaz (0,25 m) e a
+combinação autenticação+risco não acrescentou benefício físico. A proteção
+longitudinal permaneceu em shadow após validação segura em S06 (TTC mínimo
+~2 s, sem colisões). Nenhuma intervenção ocorreu em operação legítima.
+
+Nenhum aprendizado por reforço ou Fase 8 foi iniciado.
