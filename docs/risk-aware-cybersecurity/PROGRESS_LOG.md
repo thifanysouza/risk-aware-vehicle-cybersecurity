@@ -1,0 +1,170 @@
+# Registro de progresso
+
+## 24/11/2026 — Fase 0
+
+### Decisões
+
+- limitar a sessão a diagnóstico e documentação;
+- preservar worktree suja e HEAD destacado;
+- usar CARLA 0.9.15/Python 3.9 existentes como baseline recomendado;
+- tratar RAIL como referência metodológica;
+- não criar `vcan0`, instalar pacotes, criar branch ou executar ataques;
+- registrar discrepância da taxonomia SoK v5 antes de congelar os experimentos.
+
+### Comandos/consultas executados (resumo reproduzível)
+
+- Git: `git status --short --branch`, `git rev-parse`, `git log -1`, `git remote -v`, `git diff --stat`, `rg --files`.
+- Hardware/SO: `lscpu`, `free -h`, `lsblk`, `df -hT`, `lspci -nnk`, `nvidia-smi`, `modinfo`, `lsmod`, `ps`, `uname -a`, leitura de `/etc/os-release`.
+- Gráficos/CUDA: `nvcc --version`, inventário de ICDs Vulkan e `ldconfig`; `glxinfo`/`vulkaninfo` não encontrados.
+- Rede CAN: `ip -details link show`, consulta do módulo `vcan`, inventário de can-utils; primeira consulta falhou no sandbox e foi repetida, com autorização, somente leitura fora dele.
+- Ambiente: versões/imports Python, `pip check`, comparação de `requirements.txt`, `compileall` e `load_and_validate('data/carla.dbc')`.
+- CARLA: duas janelas controladas com `timeout`; 30 s não bastaram. Em 90 s, cliente 0.9.15 conectou na porta 2100, obteve Town10HD_Opt e configurações; servidor encerrado pelo timeout.
+- RAIL: clone raso temporário em `/tmp/rail-inspection.h6CyKj/RAIL`, sem instalação; commit e código inspecionados.
+- Fontes públicas: CARLA docs/release 0.9.15, SoK arXiv v5, USENIX RAIL e repositório RAIL.
+
+### Resultados
+
+- hardware amplamente suficiente; raiz criticamente cheia;
+- ambiente Python completo e consistente;
+- CARLA off-screen/RPC/mapa aprovados;
+- vcan suportado, mas interface não criada/testada;
+- nenhum teste automatizado no repositório;
+- fluxo de controle e pontos de integração mapeados;
+- RAIL completo incompatível como dependência direta.
+
+### Falhas e limitações
+
+- `nvidia-smi` e netlink falharam no sandbox; funcionaram fora dele, evidenciando limitação do sandbox.
+- primeiro teste CARLA: RPC não pronta em 30 s; segundo teste concluiu dentro de 90 s.
+- OpenGL/Vulkan não tiveram versão consultada por falta das ferramentas.
+- nenhuma medição de FPS/latência/sensores/CAN completo foi feita.
+
+### Arquivos criados
+
+Somente `AGENTS.md` e `docs/risk-aware-cybersecurity/*.md`. Nenhum arquivo funcional alterado.
+
+## 24/11/2026 — Fase 1, etapas 1.0–1.2
+
+### Armazenamento
+
+- Revalidado com `df`, `df -i`, `lsblk`, `findmnt`, `du`, `lsof`, `journalctl` e inventário Snap.
+- Raiz: ~1,3 GiB disponíveis; HDD: ~157 GiB disponíveis e gravável; inodes normais.
+- `du` visível (~47,7 GiB) diverge de `df` (~365 GiB usados). Cinco homes de outros usuários não são legíveis por `rescue`; `sudo -n` não está disponível. Arquivos apagados abertos visíveis são pequenos.
+- Candidatos foram medidos e registrados em `STORAGE_REPORT.md`; nenhuma remoção/movimentação ocorreu.
+- Gate: testes CARLA completos permanecem bloqueados até liberação aprovada de espaço.
+
+### Preservação Git
+
+- Commit base confirmado: `b59851eac20eb4f042e41c0ea0435cd02361da2e`.
+- Mudanças anteriores: `.gitignore`, `1_up_environment.sh`, `2_down_environment.sh`, `reproduction/`. Mudanças Fase 0: `AGENTS.md` e `docs/`.
+- Ignorados relevantes: `.run/`, `.venv`, `carla-0-9-15`, caches bytecode. Nenhum arquivo com nome indicativo de credencial/segredo no conjunto alterado.
+- Backup verificável criado no HDD em `/mnt/yes-carla/project-backups/yes-carla-can_phase1_prebranch_20261124/`; quatro checksums SHA-256 aprovados.
+- Branch `feature/risk-aware-cybersecurity` criada sem commit/stash; status antes/depois idêntico.
+
+### Bibliografia
+
+- SoK v5 adotado: replay I4; desabilitação direta e overwhelming sob A1; A2 Sybil Exhaustion; DI2 Patching & Implementation e DI4 Message Authentication.
+- Três cenários mantidos provisoriamente; nenhuma implementação iniciada.
+
+### Arquivos alterados nesta etapa
+
+- Criado `STORAGE_REPORT.md`.
+- Atualizados `PROJECT_CONTEXT.md`, `REPOSITORY_ANALYSIS.md`, `ENVIRONMENT_REPORT.md` e este log.
+- Nenhum código funcional alterado.
+
+## 24/11/2026 — Fase 1, retomada 1.0 e validação parcial 1.3–1.8
+
+### Limpeza controlada
+
+- Cache pip removido pelo mecanismo oficial: 465 arquivos, 2.235,8 MB.
+- Quatro `.crdownload` antigos totalizando 1.517.125.632 B removidos após confirmação de ausência de descritores abertos.
+- Instalador `chatgpt_amd64.deb` movido ao HDD; SHA-256 idêntico antes/depois.
+- Clone RAIL limpo movido ao HDD, preservando commit `58363ad49f1dd65c9135ff7d733f24a5f474cd4c`.
+- Miniconda incompleto de 799.480.325 B removido somente após verificar ausência de uso, serviços e configurações. `/home/rescue/miniconda3` e `/mnt/yes-carla/n4s_env` preservados.
+- Journal e Snap ficaram pendentes: `sudo` exige senha; `snap list --all` não respondeu em 8 s.
+- Raiz: 1,20 → 6,08 GiB livres. HDD: 155,55 GiB livres ao final.
+
+### Organização do HDD
+
+- Criada `/mnt/yes-carla/risk-aware-cybersecurity/` com backups, references, datasets, logs, results, recordings, benchmarks, cache e temp.
+- Escrita de 128 MiB com `fdatasync`: 83,1 MB/s; arquivo temporário removido.
+- Logs, caches e temporários dos testes CARLA foram direcionados ao HDD; crescimento da raiz durante o baseline <2 MiB.
+
+### CARLA e GUI
+
+- CARLA servidor/cliente 0.9.15, Town10HD_Opt e cinco ticks: PASS.
+- Veículo: comando throttle, 69,122 m, 1,492 m/s; nova consulta confirmou zero atores.
+- Sincronismo 20 Hz: 40 frames contíguos; configurações restauradas.
+- GNSS/IMU/radar: 39 amostras a 20 Hz; RGB: 37 amostras a ~19,46 Hz; frames e timestamps consistentes.
+- X11/Tk/Pygame: PASS, tela 1920×1080 e surface 320×180.
+- Teardown limpou porta, processos, GPU e atores, mas o CARLA reportou SIGSEGV após Ctrl-C; nenhum core dump foi criado.
+
+### Testes e falhas
+
+- Criados `reproduction/phase1/carla_baseline_probe.py` e `tests/test_baseline_characterization.py`.
+- 16 testes `unittest`, 0,028 s, todos executados com sucesso como caracterização.
+- Reproduzidos: `KeyError` em ID desconhecido; formato incompatível de IDs no IDS; falso positivo temporal com tráfego regular; payloads de luz decodificam como zero.
+- `vcan0` não criada: `sudo -n modprobe vcan` retornou `sudo: a password is required`. CAN integrado, ataques/IDS ao vivo e GUI completa ficaram bloqueados.
+
+### Benchmark
+
+- Off-screen renderizado: CPU CARLA 333,6%, GPU 88%, VRAM 5.353 MiB.
+- No-rendering: CPU 175,9%; regime estabilizado ~56,4 W e 33,4% GPU.
+- Veículo + sensores: CPU 233,2%, GPU 52%, VRAM 5.470 MiB; 1.000 ticks/50 s simulados em 9,533 s.
+- Artefatos brutos em `/mnt/yes-carla/risk-aware-cybersecurity/{logs/baseline,benchmarks}/phase1-20261124/`.
+
+### Decisão de gate
+
+Fase 1 **parcialmente concluída**. Não avançar à Fase 2 antes de validar SocketCAN/CAN–CARLA ou obter aceitação formal dessa limitação e decidir sobre correções B1–B4.
+
+## 24/11/2026 — Fase 1, correção do baseline
+
+### Estado administrativo
+
+- Confirmado por código e scripts: somente `vcan0`; nenhuma `vcan1` ou regra de encaminhamento.
+- Nome livre, nenhum processo CAN e nenhuma interface CAN física.
+- Operador recebeu bloco único para `modprobe vcan` e criação temporária de `vcan0`.
+- `vcan0` continuou ausente durante esta execução; atividades ao vivo ficaram bloqueadas sem impedir trabalho independente.
+
+### Correções sequenciais
+
+- B1: 2 erros reproduzidos; validação de ID/DLC antes do decode; 3/3 específicos e 17/17 regressão.
+- B2: ID legítimo reproduziu falha; normalização inteira; 6/6 detector e 19/19 regressão.
+- B3: falso positivo periódico reproduzido; intervalos por ID e janela calibrada; 13/13 detector e 26/26 regressão.
+- B4: 8 falhas de luz reproduzidas; DBC 32 bits e payloads formais; 5/5 ataques e 27/27 regressão.
+- Descoberta final parcial: 31 testes, 27 PASS e 4 SKIP por ausência de `vcan0`.
+
+### IDS offline
+
+- Log dividido temporalmente: 4.106 mensagens de calibração (60%) e 2.650 legítimas de avaliação (40%).
+- Legítimo: FPR 0; DoS desconhecido: F1 1,0; hand brake: F1 0,787/latência 0,10 s; high beam: recall 0.
+- Unidade: mensagem. Rótulos usados apenas na métrica. Resultado não substitui teste ao vivo.
+
+### Encerramento CARLA
+
+- Servidor vazio/off-screen confirmado em 0.9.15/Town10HD_Opt.
+- SIGTERM ao PID exato encerrou em ~1,8 s, mas UE4 retornou 139/SIGSEGV, igual ao Ctrl-C.
+- Porta, processo e GPU foram liberados; nenhum core persistido. B5 classificada como limitação residual isolada.
+
+### Reprodutibilidade
+
+- Criados `BASELINE_FIXES.md` e `BASELINE_COMPARISON.md`.
+- Patch funcional isolado no HDD: SHA-256 `9242a12d90f9b31cb47543222b1412888942f61cc9359eb2b8819fbeda6dafdb`.
+- Status da identidade: `corrected-unit-tested-can-integration-pending`.
+
+## 24/11/2026 — Fase 1, validação integrada final
+
+- `vcan0` confirmada `UP,LOWER_UP`, `link/can`, tipo 280; nenhuma interface física.
+- Quatro testes SocketCAN PASS: sockets independentes, tipo virtual, timestamp do kernel e continuidade após ID desconhecido.
+- CARLA 0.9.15/Town10HD_Opt, síncrono 20 Hz, low/off-screen renderizado, RGB 320×180.
+- Fluxo completo comprovado: 65,273 m sob comando legítimo; handbrake aplicado; high beam no ator.
+- Ataques limitados: handbrake 12 frames, high beam 3, DoS 20. Ground truth por janelas não sobrepostas, nunca fornecido ao IDS.
+- IDS após incluir fuzzy: 31 TP, 71 TN, 33 FP, 11 FN; precision 0,4844, recall 0,7381, F1 0,5849. High beam e fuzzy não detectados.
+- Tempo: 3,000 s simulado/3,062 s real; SocketCAN usa relógio de parede e CARLA usa tempo simulado.
+- GUI original abriu Pygame/X11 e sockets, mas bootstrap síncrono exigiu ticks externos; B9 documentada.
+- Regressão final: 31 PASS, 0 FAIL, 0 SKIP; `compileall`, `pip check` e `git diff --check` aprovados.
+- Atores, clientes, porta e processos liberados; run final código 130/1, sem perda de artefatos.
+- Evidência JSON SHA-256 `99b0d598f254e5693dabf16feb82aff309531af2752a91ffb96fb0689c32c0ff`.
+- Fuzzy original ao vivo: 7 frames em 5 s, IDs `0x60C/0x60D`, todos decodificados, zero alertas; SHA-256 `f24a38d3b72db9e27c0581504d9e0c33f844737c244fcc265c875c70c64ee079`.
+- Commit funcional B1–B4: `fbe6019ce5351b41915a64ec59d7bf96232af607`.
+- Baseline Corrigido definitivo (código, testes e probes): `f14678d518740657d54289ef948a3f5e28d71f06`.
