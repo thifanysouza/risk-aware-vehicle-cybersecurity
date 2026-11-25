@@ -49,5 +49,13 @@ trajetória quando não havia prevenção, o IDS temporal detectou 6/6 eventos c
 nenhuma das 376 mensagens legítimas por execução. Detalhes em
 `REPLAY_RESULTS.md` e `PHASE_3_REPORT.md`.
 
-Nenhum indicador de risco, shield, aprendizado por reforço ou Fase 4 foi
+A Fase 4 modelou A1 com uma ECU sintética de assistência longitudinal em shadow
+mode. Nas 18 execuções oficiais, a solicitação não autorizada tornou a
+assistência indisponível por 2,0 s sem controle de acesso, o IDS da Fase 2
+detectou a mensagem mas não evitou a indisponibilidade, e a política
+deny-by-default rejeitou 100% das solicitações não autenticadas. A manutenção
+legítima permaneceu disponível e uma identidade autenticada sem permissão foi
+corretamente negada. Detalhes em `ECU_DISABLING_RESULTS.md`.
+
+Nenhum indicador de risco, shield, aprendizado por reforço ou Fase 5 foi
 iniciado.

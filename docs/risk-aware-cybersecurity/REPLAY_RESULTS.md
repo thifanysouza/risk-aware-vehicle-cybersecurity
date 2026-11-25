@@ -10,6 +10,21 @@ Consolidação: `reproduction/phase3/analyze_replay_results.py`.
 Figuras: `results/phase3/figures/fig1..fig5.png`, geradas exclusivamente dos
 logs reais por `reproduction/phase3/plot_replay_results.py`.
 
+## 0. Convenção de contagens
+
+Todas as contagens são **por execução**, salvo indicação explícita de total
+agregado:
+
+- detecção em E03: 6 TP, 0 FN, 19 FP e 357 TN por execução; agregado das três
+  repetições: 18 TP, 0 FN, 57 FP e 1.071 TN;
+- prevenção em E04: 6 eventos configurados por execução, 6 bloqueados;
+  agregado: 18/18;
+- disponibilidade: 376/376 quadros legítimos por execução; agregado: 1.128/1.128;
+- a figura `fig4_detection_prevention.png` agrega as três repetições no painel
+  de detecção e mostra a média por execução no painel de prevenção.
+
+O total agregado nunca é usado como se fosse uma única execução.
+
 ## 1. Integridade
 
 - 15/15 execuções com `status=complete`;

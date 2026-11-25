@@ -214,3 +214,18 @@ Fase 1 **parcialmente concluída**. Não avançar à Fase 2 antes de validar Soc
 - 62 MiB em `results/phase3/` (20 execuções, `analysis.json/csv`, 5 figuras). CARLA encerrado com SIGTERM em ~2 s; sem processos residuais, porta 2000 liberada, GPU liberada, sem atores órfãos. `vcan0` permanece ativa para o operador.
 - Documentos concluídos: `REPLAY_EXPERIMENT.md`, `MESSAGE_AUTHENTICATION.md`, `REPLAY_RESULTS.md`, `PHASE_3_REPORT.md`; atualizados `ROADMAP.md`, `PROJECT_CONTEXT.md`, `DATA_SCHEMA.md` e este guia.
 - Consolidação documental da Fase 3 versionada em `a3fee92`; gate e integração em `eb257a6`.
+
+## 25/11/2026 — Fase 4, ECU sintética e controle de acesso diagnóstico
+
+- Verificação direcionada: branch e HEAD `996a6fc`, 64 testes PASS, `vcan0` virtual, raiz 15 GiB, HDD 156 GiB, artefatos das Fases 3 íntegros. Nenhuma fase anterior foi repetida.
+- Convenção de contagens da Fase 3 esclarecida em `REPLAY_RESULTS.md` (por execução; agregados explícitos).
+- Implementados `experimental/diagnostic.py`, `experimental/ecu.py`, `experimental/access_control.py` e `experimental/diagnostic_gateway.py`; a primitiva de autenticação da Fase 3 foi reutilizada com bases separadas por credencial.
+- ECU sintética em shadow mode com estados `OPERATIONAL`, `MAINTENANCE`, `UNAVAILABLE` e `RECOVERING`; política deny-by-default, grants de uso único com TTL de 0,5 s, duplicatas, expiração e separação controle/manutenção.
+- `tests/test_ecu_diagnostic.py`: 24 testes novos. Regressão total: 88 testes, 88 PASS, 0 SKIP, 0 FAIL.
+- Cenário S04 e condições E06–E11; smoke por condição executado. Duas tentativas E07 incompletas por falha de schema de logging foram preservadas e excluídas das métricas.
+- 18 execuções oficiais `r01–r03` com `SHA256SUMS` e proveniência verificados; nenhuma execução oficial invalidada.
+- Resultados: E07/E08 com 75% de disponibilidade, 2,0 s indisponível e 1 alteração indevida; E08 detecta 1/1 mensagem mas não previne; E09 rejeita 6/6 por execução; E10 aceita 4/4 legítimas por execução; E11 autentica e nega; zero alterações indevidas com controle de acesso.
+- Latência: autenticação 32,6–42,0 µs; política 4,6–7,1 µs. Overhead: 1–4 quadros de 8 bytes por execução. CPU 5,2–6,6% de um núcleo; RSS 67–69 MiB.
+- Comandos veiculares idênticos nas 18 execuções; diferenças físicas são não determinismo do CARLA, não efeito da ECU em shadow.
+- 75 MiB em `results/phase4/` (18 oficiais, 12 smoke válidos, 2 incompletos, análise e 6 figuras). CARLA encerrado em ~2 s, sem processos residuais, porta 2000 e GPU liberadas. `vcan0` permanece ativa.
+- Documentos: `ECU_DISABLING_THREAT_MODEL.md`, `ECU_DISABLING_EXPERIMENT.md`, `DIAGNOSTIC_ACCESS_CONTROL.md`, `ECU_DISABLING_RESULTS.md`, `PHASE_4_REPORT.md`; atualizados `PROJECT_MASTER_GUIDE.md`, `PROJECT_CONTEXT.md`, `ROADMAP.md`, `DATA_SCHEMA.md` e este log.

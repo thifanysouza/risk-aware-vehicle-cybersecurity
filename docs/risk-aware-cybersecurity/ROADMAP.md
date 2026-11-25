@@ -42,3 +42,18 @@ Gate atual: **Fase 2 concluída com limitações documentadas**. A Fase 3 aguard
 
 Gate atual: **Fase 3 concluída com limitações documentadas**. A Fase 4
 (A1, ECU Functionality Disabling) aguarda aprovação explícita.
+
+## Estado atual da Fase 4
+
+- ECU sintética de quatro estados e serviço diagnóstico fictício: concluídos;
+- autenticação, frescor, autorização, grants e validação de estado: concluídos;
+- cenário S04 e seis condições E06–E11: validados;
+- 18 execuções oficiais com logs íntegros: concluídas;
+- E09 rejeitou 100% das solicitações não autenticadas; E10 preservou a manutenção legítima;
+- E11 separou autenticação de autorização;
+- métricas e seis figuras derivadas dos logs reais: concluídas;
+- regressão: 88 testes, 88 PASS, 0 SKIP;
+- artefatos: 75 MiB no HDD; raiz com 19 GiB livres; CARLA encerrado e auditado.
+
+Gate atual: **Fase 4 concluída com limitações documentadas**. A Fase 5
+(Sybil Exhaustion, A2, sujeita a confirmação) aguarda aprovação explícita.

@@ -23,7 +23,11 @@ Até o momento:
 - replay, autenticação, integridade, contador, sessão, timeout e bloqueio de CAN físico possuem testes isolados;
 - a matriz oficial de três repetições por condição E01–E05 foi executada com logs íntegros;
 - detecção e prevenção foram avaliadas separadamente: E04 bloqueou 18/18 replays antes da atuação, E05 aceitou 376/376 mensagens legítimas;
-- métricas, cinco gráficos e a documentação conclusiva da Fase 3 foram produzidos.
+- métricas, cinco gráficos e a documentação conclusiva da Fase 3 foram produzidos;
+- a Fase 4 implementou uma ECU sintética de assistência, um serviço diagnóstico fictício e controle de acesso deny-by-default;
+- E07/E08 demonstraram indisponibilidade não autorizada de 2,0 s; E09 rejeitou 100% das solicitações não autenticadas;
+- E10 preservou 4/4 operações legítimas de manutenção; E11 separou autenticação de autorização;
+- 18 execuções oficiais, seis figuras e a documentação conclusiva da Fase 4 foram produzidos.
 
 O projeto **não usa CAN físico, veículo real, protocolos proprietários, RAIL como dependência, aprendizado por reforço ou shields adaptativos neste estágio**.
 
@@ -40,6 +44,8 @@ O projeto **não usa CAN físico, veículo real, protocolos proprietários, RAIL
 | HEAD definitivo da Fase 2 | `4045598a8b12673023c1e766000cfd5ea07189dd` | infraestrutura validada e documentada |
 | Primitivas da Fase 3 | `96cf8cd` | replay limitado, autenticação/frescor e testes isolados |
 | Gate, campanha e análise da Fase 3 | `eb257a6` | gate de controle, executor, campanha, métricas e gráficos |
+| Código das execuções da Fase 4 | `eb257a6` + árvore suja | extensão da Fase 4 ainda não commitada durante a campanha |
+| Consolidação da Fase 4 | ver `PROGRESS_LOG.md` | ECU, controle de acesso, campanha, análise e documentação |
 
 O desenvolvimento e o versionamento permanecem exclusivamente locais. Nenhum push foi executado. O remoto `origin` já existia no repositório original e não foi alterado.
 
@@ -68,6 +74,9 @@ O objetivo geral é implementar e avaliar ataques CAN e contramedidas no Yes, CA
 
 1. **Fase 3 — I4, Impersonation and Replay (concluída)**  
    Reprodução controlada de mensagens legítimas antigas e defesa DI4 baseada em autenticação e frescor. Resultados em `REPLAY_RESULTS.md`.
+
+1a. **Fase 4 — A1, ECU Functionality Disabling (concluída)**
+   Indisponibilidade de uma assistência sintética por solicitação diagnóstica não autorizada, com autenticação, autorização e validação de estado. Resultados em `ECU_DISABLING_RESULTS.md`.
 
 2. **Fase 4 — A1, ECU Functionality Disabling**  
    Indisponibilidade de funcionalidade crítica por uma ECU diagnóstica sintética, com autenticação e controle de acesso.
@@ -392,11 +401,25 @@ Principais resultados:
 - overhead de 376 quadros e 3.008 bytes por execução legítima; validação média de ~57–64 µs;
 - cinco figuras e documentos conclusivos gerados a partir dos logs reais.
 
+### Fase 4 — A1 e controle de acesso diagnóstico: concluída com limitações
+
+Principais resultados:
+
+- ECU sintética de quatro estados (`OPERATIONAL`, `MAINTENANCE`, `UNAVAILABLE`, `RECOVERING`) em shadow mode;
+- serviço diagnóstico fictício em duas fases (REQUEST/EXECUTE) com grant de uso único e TTL de 0,5 s;
+- política deny-by-default com perfis `control` e `maintenance` e regras por estado;
+- E07/E08: A1 aceito sem defesa, 2,0 s de indisponibilidade e 1 alteração indevida por execução;
+- E08: IDS detecta o quadro de solicitação, mas não previne a mudança de estado;
+- E09: 6/6 solicitações não autenticadas rejeitadas por execução (18/18 agregado); disponibilidade 100%;
+- E10: 4/4 operações legítimas aceitas por execução (12/12 agregado), zero falso bloqueio;
+- E11: identidade autenticada e operação negada; estado preservado;
+- latência de autenticação de 32,6–42,0 µs e de política de 4,6–7,1 µs;
+- 18 execuções oficiais, seis figuras e documentos conclusivos.
+
 ### Fases futuras
 
 | Fase | Objetivo | Estado |
 |---|---|---|
-| 4 | ECU Functionality Disabling, A1 | não iniciada |
 | 5 | Sybil Exhaustion, A2, sujeito a confirmação | não iniciada |
 | 6 | `rCURV`, `rTTC`, `rCAN`, `rDEADLINE` | não iniciada |
 | 7 | shields e seleção de resposta | não iniciada |
@@ -430,7 +453,9 @@ IDS temporal recalibrado:
 - generalização S02: 27/1.128 falsos positivos, FPR 2,394%;
 - nenhuma retunagem foi feita para eliminar o resultado desfavorável.
 
-## 18. Resultados da Fase 3
+## 18. Resultados das Fases 3 e 4
+
+### Fase 3 — replay e autenticação
 
 Detalhes, denominadores e limitações em `REPLAY_RESULTS.md`; cinco figuras em
 `/mnt/yes-carla/risk-aware-cybersecurity/results/phase3/figures/`.
@@ -453,6 +478,23 @@ Overhead de autenticação:
 
 Esses bytes e mensagens em `vcan0` não equivalem diretamente à ocupação de um barramento CAN físico.
 
+### Fase 4 — A1 e controle de acesso
+
+Detalhes, denominadores e limitações em `ECU_DISABLING_RESULTS.md`; seis
+figuras em `/mnt/yes-carla/risk-aware-cybersecurity/results/phase4/figures/`.
+
+| Condição | Resultado consolidado (3 repetições) |
+|---|---|
+| E06 | 100% operacional; nenhuma solicitação diagnóstica |
+| E07 | 75% operacional; 2,0 s indisponível; 1 alteração indevida por execução |
+| E08 | 75% operacional; 2,0 s indisponível; IDS detecta 1/1 mensagem, não previne |
+| E09 | 100% operacional; 6/6 solicitações não autenticadas rejeitadas |
+| E10 | 68,75% operacional (manutenção autorizada); 4/4 operações legítimas aceitas |
+| E11 | 100% operacional; autenticada, mas não autorizada: 1/1 rejeitada |
+
+Autenticação: 32,6–42,0 µs; política: 4,6–7,1 µs; 1 a 4 quadros adicionais de
+8 bytes por execução; CPU 5,2–6,6% de um núcleo; RSS 67–69 MiB.
+
 ## 19. Evolução dos testes
 
 | Marco | Resultado |
@@ -461,6 +503,7 @@ Esses bytes e mensagens em `vcan0` não equivalem diretamente à ocupação de u
 | Fase 2 concluída | 46 PASS |
 | Primeira regressão completa da Fase 3 | 59 PASS |
 | Gate revisado e concluído | 64 testes, 60 PASS, 4 SKIP (`vcan0`) |
+| Fase 4 concluída | 88 testes, 88 PASS, 0 SKIP |
 
 ## 20. Guia de diretórios e arquivos
 
@@ -513,6 +556,10 @@ Esses bytes e mensagens em `vcan0` não equivalem diretamente à ocupação de u
 | `experimental/replay.py` | plano limitado, fixture e guarda de `vcan` |
 | `experimental/authentication.py` | HMAC, sessão, contador, frescor e pendências |
 | `experimental/control.py` | gate de decode/aplicação, rejeição de quadros e fail-safe |
+| `experimental/diagnostic.py` | protocolo diagnóstico fictício, requisições e decisões |
+| `experimental/ecu.py` | ECU sintética de quatro estados e configuração diagnóstica |
+| `experimental/access_control.py` | política deny-by-default, grants, TTL e duplicatas |
+| `experimental/diagnostic_gateway.py` | autenticação → autorização → transição de estado |
 
 ### Configurações
 
@@ -522,6 +569,8 @@ Esses bytes e mensagens em `vcan0` não equivalem diretamente à ocupação de u
 | `configs/experiments/S02.json` | cenário legítimo com curva |
 | `configs/experiments/S03.json` | base do cenário de replay |
 | `configs/experiments/S03_replay.json` | captura, janela, intervalo e limite do replay |
+| `configs/experiments/S04.json` | cenário de disponibilidade da ECU |
+| `configs/experiments/S04_diagnostic.json` | agenda diagnóstica, TTL, timeout e recuperação |
 | `configs/ids/phase2_temporal_20hz.json` | baseline temporal validado a 20 Hz |
 
 ### Reprodução e probes
@@ -536,6 +585,10 @@ Esses bytes e mensagens em `vcan0` não equivalem diretamente à ocupação de u
 | `reproduction/phase3/run_campaign.py` | 15 execuções oficiais com verificação entre condições |
 | `reproduction/phase3/analyze_replay_results.py` | consolidação das métricas de replay |
 | `reproduction/phase3/plot_replay_results.py` | cinco figuras derivadas dos logs |
+| `reproduction/phase4/run_ecu_experiment.py` | executor S04 e condições E06–E11 |
+| `reproduction/phase4/run_campaign.py` | 18 execuções oficiais com verificação entre condições |
+| `reproduction/phase4/analyze_ecu_results.py` | métricas de disponibilidade, segurança, detecção e overhead |
+| `reproduction/phase4/plot_ecu_results.py` | seis figuras derivadas dos logs |
 
 ### Testes
 
@@ -545,6 +598,7 @@ Esses bytes e mensagens em `vcan0` não equivalem diretamente à ocupação de u
 | `tests/integration/test_socketcan_integration.py` | quatro testes reais em `vcan0` |
 | `tests/test_experimental_infrastructure.py` | configuração, tempo, logger, proveniência, calibração e unidades |
 | `tests/test_replay_authentication.py` | replay, autenticação, frescor, timeout, contador, vcan e gate de controle |
+| `tests/test_ecu_diagnostic.py` | ECU, transições, política, grants, protocolo, gateway e separação de credenciais |
 
 ### Documentação especializada
 
@@ -570,6 +624,11 @@ Esses bytes e mensagens em `vcan0` não equivalem diretamente à ocupação de u
 | `REPLAY_EXPERIMENT.md` | protocolo e métricas pré-registradas |
 | `MESSAGE_AUTHENTICATION.md` | formato, verificação, estados e limitações da autenticação |
 | `REPLAY_RESULTS.md` | resultados consolidados das 15 execuções oficiais |
+| `ECU_DISABLING_THREAT_MODEL.md` | ameaça A1 e critérios da Fase 4 |
+| `ECU_DISABLING_EXPERIMENT.md` | protocolo S04 e métricas pré-registradas |
+| `DIAGNOSTIC_ACCESS_CONTROL.md` | protocolo, política, grants e limitações |
+| `ECU_DISABLING_RESULTS.md` | resultados das 18 execuções oficiais |
+| `PHASE_4_REPORT.md` | consolidação da Fase 4 |
 | `PHASE_0_REPORT.md` a `PHASE_3_REPORT.md` | consolidação de cada fase concluída |
 | `PROGRESS_LOG.md` | registro cronológico das atividades |
 | `ROADMAP.md` | fases, gates e critérios |
@@ -610,6 +669,10 @@ Esses bytes e mensagens em `vcan0` não equivalem diretamente à ocupação de u
 - Três repetições são validação funcional inicial, não avaliação estatística definitiva.
 - O CARLA não foi fisicamente determinístico entre processos com comandos idênticos; a dispersão de E01 é usada como envelope de ruído.
 - A prevenção de E04 cobre os eventos de replay configurados, não segurança geral.
+- A A1 da Fase 4 é um modelo sintético de uma assistência em shadow mode; não desabilita sistema automotivo real.
+- A ECU sintética não atua no veículo: a indisponibilidade é lógica e registrada, não física.
+- O IDS da Fase 2 não observa o estado interno da ECU; detecção de mensagem não é detecção de indisponibilidade.
+- O vínculo canal↔credencial do controle de acesso é uma construção experimental, não SecOC.
 
 ## 23. Armazenamento e artefatos
 
@@ -632,9 +695,9 @@ Estrutura principal no HDD:
 
 O limite operacional é interromper execuções que possam ampliar significativamente a raiz quando houver menos de 5 GiB livres. Dados brutos, imagens, vídeos, logs e resultados extensos não devem ser versionados.
 
-Estado ao final da Fase 3: 62 MiB em `results/phase3/` (20 execuções, análise e
-figuras), raiz com 15 GiB livres e HDD com ~156 GiB livres. CARLA e seus logs
-residem no HDD por symlink.
+Estado ao final da Fase 4: 62 MiB em `results/phase3/` e 75 MiB em
+`results/phase4/`, raiz com 19 GiB livres e HDD com ~156 GiB livres. CARLA e
+seus logs residem no HDD por symlink.
 
 ## 24. Procedimento de validação
 
@@ -674,10 +737,9 @@ O Python 3.12 do sistema não possui o módulo CARLA e não deve ser usado para 
 
 ## 26. Próximo gate
 
-A Fase 3 está concluída com limitações documentadas; os itens do gate anterior
-foram atendidos (gate revisado, regressão completa, 15 execuções oficiais,
+As Fases 3 e 4 estão concluídas com limitações documentadas; os gates
+anteriores foram atendidos (regressão completa, 15 e 18 execuções oficiais,
 métricas, gráficos, documentos, teardown e commits locais).
 
-Para iniciar a Fase 4 (A1, ECU Functionality Disabling) é necessária aprovação
-explícita do responsável. A formulação correta neste ponto é: **Fases 0–3
-concluídas; Fase 4 não iniciada**.
+Para iniciar a Fase 5 é necessária aprovação explícita do responsável. A
+formulação correta neste ponto é: **Fases 0–4 concluídas; Fase 5 não iniciada**.

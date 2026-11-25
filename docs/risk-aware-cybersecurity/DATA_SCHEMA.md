@@ -27,8 +27,15 @@ Todo registro possui `schema_version`, UUID `event_id`, `run_id`, `scenario_id`,
 | `validation_decision` | decisão do gate (pendente, autenticado, rejeitado ou expirado), com motivo e latência |
 | `communication_failsafe` | controle neutro com frenagem limitada por silêncio autenticado |
 | `replay_event` | evento de replay configurado, apenas em `ground_truth.jsonl` |
+| `diagnostic_request` | quadro diagnóstico recebido e decodificado |
+| `access_decision` | decisão de autenticação/autorização, com motivo e latência |
+| `ecu_transition` | transição de estado da ECU sintética |
+| `ecu_state` | observação por tick do estado, disponibilidade e demanda em shadow mode |
+| `diagnostic_truth` | evento adversarial ou legítimo agendado, apenas em `ground_truth.jsonl` |
 
 Quadros de autenticação usam o campo `frame_role=authentication`; quadros de dados usam `frame_role=data`. `event_status` distingue `transmitted`, `pending`, `authenticated`, `rejected`, `expired` e `submitted_before_tick`.
+
+Convenção temporal: eventos CAN e decisões usam o tempo absoluto de simulação do CARLA e devem ser associados por `simulation_frame`; `ecu_state` e `ecu_transition` usam tempo relativo ao cenário (0–8 s). O tempo monotônico do processo é sempre absoluto. A normalização é feita na análise e nas figuras.
 
 
 ## Unidades e coordenadas

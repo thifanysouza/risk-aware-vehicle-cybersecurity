@@ -60,6 +60,10 @@ controle neutro com frenagem limitada.
 | E04 | trajetória dentro do envelope de E01 | bloqueia 18/18 antes da atuação |
 | E05 | trajetória dentro do envelope de E01 | 376/376 legítimas aceitas; zero falso bloqueio |
 
+Convenção: os valores de E04 são 6 eventos por execução (18 no total de três
+repetições); os de E05 são 376 por execução (1.128 no total). Detalhes em
+`REPLAY_RESULTS.md`, seção 0.
+
 Overhead da autenticação: 376 quadros e 3.008 bytes adicionais por execução
 legítima; validação média de ~57–64 µs e P95 de ~81–101 µs; processamento
 HMAC médio de ~11–12 µs. Nenhum timeout de segurança.
