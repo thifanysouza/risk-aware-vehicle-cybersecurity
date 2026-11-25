@@ -65,6 +65,7 @@ Gate atual: **Fase 4 concluída com limitações documentadas**. A Fase 5
 - cenário S05 e condições E12–E17: validados;
 - 18 execuções oficiais sobre o commit `001af47`: concluídas com logs íntegros;
 - E13/E14: A2 efetivo, atendimento legítimo em 50%, recuperação em 0,80 s;
+- disponibilidade de capacidade expressa como fração temporal, não como média de slots livres;
 - E14: IDS detecta 6/6, precision 0,75, FPR 0,53%, sem prevenção;
 - E15/E16: 100% do atendimento legítimo, zero falso bloqueio;
 - E17: 8/12 atendidas, 2 rejeições por cota e 2 por capacidade;

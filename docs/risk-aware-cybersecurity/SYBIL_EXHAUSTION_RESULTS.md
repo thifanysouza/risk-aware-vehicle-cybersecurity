@@ -22,7 +22,7 @@ indicados como tal.
 
 ## 2. Disponibilidade de recursos
 
-| Condição | Capacidade | Ocupação máx. | Tempo saturado | Slots livres (ticks) |
+| Condição | Capacidade | Ocupação máx. | Tempo saturado | Tempo com capacidade disponível |
 |---|---:|---:|---:|---:|
 | E12 | 6 | 2 | 0,00 s | 100% |
 | E13 | 6 | 6 | 0,75 s | 90,6% |
@@ -30,6 +30,11 @@ indicados como tal.
 | E15 | 6 | 2 | 0,00 s | 100% |
 | E16 | 6 | 2 | 0,00 s | 100% |
 | E17 | 6 | 6 | 4,65 s | 41,9% |
+
+A coluna "tempo com capacidade disponível" é a fração dos ticks em que havia ao
+menos um slot livre; não é a quantidade média de slots livres. Os valores de
+90,6% e 41,9% correspondem a 7,25 s e 3,35 s de oito segundos,
+respectivamente.
 
 Em E13/E14, seis sessões Sybil ocupam toda a capacidade entre 1,0 e 2,25 s. Em
 E15 as mesmas seis requisições são rejeitadas e a ocupação fica em 2/6. Em E17
@@ -121,7 +126,8 @@ mensagens de controle.
 - modelo abstrato de A2, não protocolo comercial;
 - gerenciador em shadow mode;
 - credencial de frota compartilhada; identidade por cliente autenticada pelo
-  payload, não por chave exclusiva;
+  payload, não por chave exclusiva. A credencial compartilhada não garante
+  identificação criptograficamente independente de cada cliente autorizado;
 - tag HMAC de 32 bits;
 - sem priorização entre clientes legítimos sob saturação;
 - o IDS não observa o estado interno;

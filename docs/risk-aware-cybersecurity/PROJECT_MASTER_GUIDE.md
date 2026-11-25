@@ -519,7 +519,7 @@ Autenticação: 32,6–42,0 µs; política: 4,6–7,1 µs; 1 a 4 quadros adicion
 Detalhes e denominadores em `SYBIL_EXHAUSTION_RESULTS.md`; seis figuras em
 `/mnt/yes-carla/risk-aware-cybersecurity/results/phase5/figures/`.
 
-| Condição | Slots disponíveis | Atendimento legítimo | Sybil |
+| Condição | Tempo com capacidade | Atendimento legítimo | Sybil |
 |---|---:|---:|---:|
 | E12 | 100% | 2/2 | — |
 | E13 | 90,6% (0,75 s saturado) | 1/2 | 6/6 admitidas |
