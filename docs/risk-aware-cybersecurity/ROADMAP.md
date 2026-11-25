@@ -120,7 +120,25 @@ iniciada e aguarda aprovação explícita.
 - M06 vs M01: +0,007 m (sem intervenções);
 - 12 figuras, 6 tabelas e análise por blocos: concluídas;
 - regressão: 177 testes, 177 PASS, 0 SKIP;
-- artefatos: ~110 MiB no HDD; CARLA encerrado e auditado.
+- artefatos: 184 MiB no HDD; CARLA encerrado e auditado.
 
-Gate atual: **Fase 8 concluída com limitações documentadas**. A Fase 9 não foi
+Gate atual: **Fase 8 concluída com limitações documentadas**. A Fase 9 foi
+aprovada e concluída no escopo de demonstração.
+
+## Estado atual da Fase 9
+
+- aplicação web local offline, sem dependências externas: concluída;
+- reprodução sincronizada de replay, ECU e sessões: concluída;
+- indicadores, resposta, autoridade e timeline no mesmo relógio: concluídos;
+- comparação de estratégias com escala comum e tempo simulado: concluída;
+- resultados consolidados, Q1–Q5, proveniência e limitações: concluídos;
+- sequência guiada de oito passos: concluída;
+- interface em inglês, identidade azul, 1920×1080 e 1366×768 sem scrolling global: validada;
+- 168 artefatos indexados, 167 reproduzíveis; uma smoke preservada sem
+  `vehicle_state` é explicitamente não reproduzível;
+- 9 capturas reais: produzidas;
+- regressão: 189 testes, 189 PASS, 0 SKIP;
+- nenhuma campanha, ataque, defesa ou threshold novo; nenhum push.
+
+Gate atual: **Fase 9 concluída com limitações documentadas**. A Fase 10 não foi
 iniciada e aguarda aprovação explícita.

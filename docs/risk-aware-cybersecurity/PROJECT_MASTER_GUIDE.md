@@ -44,7 +44,14 @@ Até o momento:
 - a Fase 8 auditou a proveniência, congelou o protocolo e executou 60/60 runs válidos em 10 blocos;
 - a campanha ampliada corrigiu a estimativa exploratória: mitigação lateral reduz 31,2% (IC95% 23,5–38,0), inferior à autenticação (95,5%);
 - M05 não acrescenta benefício físico a M03; M06 não sofre intervenções;
-- 12 figuras, 6 tabelas e análise estatística por blocos foram produzidas.
+- 12 figuras, 6 tabelas e análise estatística por blocos foram produzidas;
+- a Fase 9 construiu um demonstrador web local, offline e read-only, com reprodução
+  sincronizada, comparação de estratégias, resultados consolidados e sequência guiada;
+- a interface indexa 168 artefatos, dos quais 167 são reproduzíveis; uma smoke S06
+  sem `vehicle_state` permanece preservada e é marcada como não reproduzível;
+- 9 capturas reais documentam 1920×1080, 1366×768, ECU, Sybil, comparação,
+  resultados e modo de apresentação;
+- a regressão final da Fase 9 tem 189 testes, 189 PASS, 0 SKIP, 0 FAIL.
 
 O projeto **não usa CAN físico, veículo real, protocolos proprietários, RAIL como dependência, aprendizado por reforço ou shields adaptativos neste estágio**.
 
@@ -71,6 +78,8 @@ O projeto **não usa CAN físico, veículo real, protocolos proprietários, RAIL
 | Documentação da Fase 7 | ver `PROGRESS_LOG.md` | política, autoridade, validação, resultados e relatório |
 | Protocolo e campanha da Fase 8 | `4d9b44e` | auditoria, protocolo e 60 execuções bloqueadas |
 | Documentação da Fase 8 | ver `PROGRESS_LOG.md` | resultados consolidados, estatística e validade |
+| Interface da Fase 9 | `9b8d29f` | servidor offline, UI, comparação, resultados e testes |
+| Documentação da Fase 9 | ver `PROGRESS_LOG.md` | arquitetura, guia, guião, relatório e capturas |
 
 O desenvolvimento e o versionamento permanecem exclusivamente locais. Nenhum push foi executado. O remoto `origin` já existia no repositório original e não foi alterado.
 
@@ -490,11 +499,30 @@ Principais resultados:
 - 12 figuras, 6 tabelas e análise por blocos;
 - 177 testes.
 
+### Fase 9 — demonstrador interativo: concluída
+
+Principais resultados:
+
+- aplicação web local sem dependências externas, servida pela biblioteca padrão;
+- reprodução sincronizada de trajetória, CAN, risco, resposta, autoridade,
+  defesa, ECU, sessões e timeline com um único relógio;
+- três modos: Experiment Playback, Strategy Comparison e Scientific Results;
+- três cenários: Replay (M01–M06), ECU disabling (E07–E11) e Sybil (E13–E17);
+- comparação M02×M04, M02×M03, M03×M05, E07×E09, E13×E15 e E13×E17;
+- sequência guiada de oito passos, sem avanço automático;
+- 168 artefatos indexados, 167 reproduzíveis; uma smoke preservada sem
+  `vehicle_state` é explicitamente não reproduzível;
+- interface integralmente em inglês, identidade azul, sem estética de “painel
+  hacker”;
+- 1920×1080 e 1366×768 sem scrolling global; 9 capturas reais;
+- 189 testes, 189 PASS, 0 SKIP, 0 FAIL;
+- nenhuma campanha, ataque, defesa ou threshold novo; nenhum push.
+
 ### Fases futuras
 
 | Fase | Objetivo | Estado |
 |---|---|---|
-| 9 | interface de demonstração | não iniciada |
+| 9 | interface de demonstração | concluída |
 | 10 | documentação final e consolidação | não iniciada |
 
 ## 17. Resultados verificados das fases concluídas
@@ -644,6 +672,7 @@ M04 vs M02: −1,006 m (31,2%; IC95% 23,5–38,0%). M03 vs M02: −3,011 m
 | Fase 6 concluída | 135 testes, 135 PASS, 0 SKIP |
 | Fase 7 concluída | 168 testes, 168 PASS, 0 SKIP |
 | Fase 8 concluída | 177 testes, 177 PASS, 0 SKIP |
+| Fase 9 concluída | 189 testes, 189 PASS, 0 SKIP |
 
 ## 20. Guia de diretórios e arquivos
 
@@ -835,6 +864,11 @@ M04 vs M02: −1,006 m (31,2%; IC95% 23,5–38,0%). M03 vs M02: −3,011 m
 | `BASELINE_COMPARISON_FINAL.md` | comparação final com baseline |
 | `THREATS_TO_VALIDITY.md` | ameaças à validade |
 | `PHASE_8_REPORT.md` | consolidação da Fase 8 |
+| `DEMONSTRATOR_ARCHITECTURE.md` | arquitetura, endpoints e modelo temporal do demonstrador |
+| `DEMONSTRATOR_USER_GUIDE.md` | início, controles, modos, recuperação e limitações |
+| `DEMO_SCRIPT.md` | sequência de apresentação, seleções e perguntas prováveis |
+| `PHASE_9_REPORT.md` | consolidação da Fase 9 |
+| `screenshots/` | capturas reais da interface em 1920×1080 e 1366×768 |
 | `RESULTS_SUMMARY.md` | resumo para demonstração |
 | `PHASE_0_REPORT.md` a `PHASE_3_REPORT.md` | consolidação de cada fase concluída |
 | `PROGRESS_LOG.md` | registro cronológico das atividades |
@@ -962,10 +996,10 @@ O Python 3.12 do sistema não possui o módulo CARLA e não deve ser usado para 
 
 ## 26. Próximo gate
 
-As Fases 3 a 8 estão concluídas com limitações documentadas; os gates
+As Fases 3 a 9 estão concluídas com limitações documentadas; os gates
 anteriores foram atendidos (regressão completa, 60 execuções confirmatórias,
 51 funcionais, 21 exploratórias, auditoria, protocolo, métricas, gráficos,
-documentos e commits locais).
+demonstrador offline, capturas, documentos e commits locais).
 
-Para iniciar a Fase 9 é necessária aprovação explícita do responsável. A
-formulação correta neste ponto é: **Fases 0–8 concluídas; Fase 9 não iniciada**.
+Para iniciar a Fase 10 é necessária aprovação explícita do responsável. A
+formulação correta neste ponto é: **Fases 0–9 concluídas; Fase 10 não iniciada**.

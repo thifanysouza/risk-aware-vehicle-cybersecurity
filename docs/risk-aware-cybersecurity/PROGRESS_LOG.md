@@ -292,3 +292,44 @@ Fase 1 **parcialmente concluída**. Não avançar à Fase 2 antes de validar Soc
 - 12 figuras PNG/PDF, 6 tabelas, `analysis.json/csv`, `run_metrics.csv`, `condition_summary.csv`, `primary_contrasts.csv`, `PROVENANCE.json` e `FIGURE_INDEX.md`.
 - Testes: 9 novos de estatística/agregação; total 177 PASS, 0 SKIP, 0 FAIL.
 - CARLA encerrado em ~2 s; sem processos residuais; porta e GPU liberadas; `vcan0` permanece ativa. Artefatos: 184 MiB.
+
+## 25/11/2026 — Fase 9, demonstrador interativo
+
+- Verificação inicial: HEAD documental `8e29a7e`, 177 testes PASS, CARLA
+  desligado, `vcan0` virtual, artefatos das Fases 3–8 presentes no HDD.
+- Escopo: somente visualização e reprodução offline; nenhum ataque, IDS, defesa,
+  indicador, threshold, autoridade ou campanha novo. Proteção longitudinal
+  permaneceu em shadow.
+- Tecnologia: servidor HTTP da biblioteca padrão do Python 3.9 + HTML/CSS/JS
+  estáticos + SVG; sem frameworks, CDN, Node.js ou instalação de pacotes.
+- Implementados `reproduction/phase9/server.py`, `static/index.html`,
+  `static/style.css`, `static/core.js`, `static/app.js` e `static/selftest.html`.
+- Endpoints: `/api/health`, `/api/index`, `/api/run/{id}`, `/api/reference`,
+  `/api/results`, `/api/provenance`, `/api/compare` e `/figures/*`.
+- Modelo temporal único: `vehicle_state` como relógio mestre; todos os eventos
+  ancorados por frame. Corrigido um desvio em que decisões de sessão usavam
+  tempo relativo ao cenário e produziam instantes negativos.
+- Interface: três modos; três cenários; trajetória reconstruída; CAN
+  pretendido/recebido/aplicado; rCAN/rDEADLINE/rCURV/rTTC e índices com
+  cobertura; response manager com escada de estados; autoridade; pipeline de
+  validação; timeline; proveniência; comparação; resultados; sequência guiada.
+- Dados: 168 artefatos indexados (111 oficiais, 21 exploratórios, 36 smokes);
+  167 reproduzíveis. A smoke `S06-r00-20261125T193547Z-ac47251c` não possui
+  `vehicle_state`, permanece preservada e foi marcada como não reproduzível.
+  Execuções oficiais são o padrão; smoke/exploratório exige opção explícita.
+- Corrigida a janela de replay para vir de `ground_truth.jsonl` por frame;
+  rejeições finais separadas de decisões `pending`; ausência de risco exibida
+  como “not recorded”, nunca como zero.
+- Validação visual: 1920×1080 e 1366×768 sem scrolling global; 9 capturas reais
+  em `docs/risk-aware-cybersecurity/screenshots/`.
+- Testes: 12 novos em `tests/test_phase9_demonstrator.py` (carregamento,
+  manifesto/hashes, frame–tick, replay, risco ausente, cobertura parcial,
+  referência, artefato sem `vehicle_state`, assets, HTTP sem CARLA/`vcan0`,
+  comparação e autoteste de reprodução no navegador). Total: **189 testes,
+  189 PASS, 0 FAIL, 0 SKIP**. Autoteste `core.js`: 19/19 PASS.
+- Documentos: `DEMONSTRATOR_ARCHITECTURE.md`, `DEMONSTRATOR_USER_GUIDE.md`,
+  `DEMO_SCRIPT.md`, `PHASE_9_REPORT.md`; atualizados este log, `ROADMAP.md` e
+  `PROJECT_MASTER_GUIDE.md`.
+- Versionamento: interface em `9b8d29f`; documentação/capturas no commit
+  documental desta entrega. Nenhum push; `origin` inalterado.
+- CARLA não foi iniciado. Nenhum processo, ator ou interface órfã foi criado.

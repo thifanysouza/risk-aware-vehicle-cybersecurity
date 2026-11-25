@@ -1140,7 +1140,12 @@ async function showDemoStep(step) {
   $("#conditionSelect").value = item.condition;
   populateRuns();
   const options = $$("#runSelect option");
-  if (options.length) $("#runSelect").value = options[0].value;
+  const candidates = state.index
+    .filter((entry) => entry.condition === item.condition && entry.run_type === "official" && entry.playable !== false && entry.phase === "phase8")
+    .sort((a, b) => (a.max_lateral_deviation_m || 0) - (b.max_lateral_deviation_m || 0));
+  const chosen = candidates.length ? candidates[Math.floor((candidates.length - 1) / 2)] : null;
+  if (chosen && options.some((option) => option.value === chosen.run_id)) $("#runSelect").value = chosen.run_id;
+  else if (options.length) $("#runSelect").value = options[0].value;
   await loadSelectedRun();
   pause();
   seek(item.tick);
