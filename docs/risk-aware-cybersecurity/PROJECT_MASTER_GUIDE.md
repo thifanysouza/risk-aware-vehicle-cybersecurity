@@ -40,7 +40,11 @@ Até o momento:
 - a Fase 7 implementou seleção determinística de respostas, autoridade graduada e validação independente de comandos;
 - a proteção lateral reduziu o desvio do replay em 50% em M04; a autenticação (M03) permaneceu mais eficaz;
 - M05 não superou M03 fisicamente; M06 não teve intervenções; a proteção longitudinal permaneceu em shadow;
-- 18 execuções M01–M06 e três S06 foram concluídas, com nove figuras e documentação.
+- 18 execuções M01–M06 e três S06 foram concluídas, com nove figuras e documentação;
+- a Fase 8 auditou a proveniência, congelou o protocolo e executou 60/60 runs válidos em 10 blocos;
+- a campanha ampliada corrigiu a estimativa exploratória: mitigação lateral reduz 31,2% (IC95% 23,5–38,0), inferior à autenticação (95,5%);
+- M05 não acrescenta benefício físico a M03; M06 não sofre intervenções;
+- 12 figuras, 6 tabelas e análise estatística por blocos foram produzidas.
 
 O projeto **não usa CAN físico, veículo real, protocolos proprietários, RAIL como dependência, aprendizado por reforço ou shields adaptativos neste estágio**.
 
@@ -65,6 +69,8 @@ O projeto **não usa CAN físico, veículo real, protocolos proprietários, RAIL
 | Documentação da Fase 6 | ver `PROGRESS_LOG.md` | arquitetura, adaptação RAIL, resultados e relatório |
 | Mitigação da Fase 7 | `2f669da` | resposta, autoridade, shields, S06, M01–M06 e testes |
 | Documentação da Fase 7 | ver `PROGRESS_LOG.md` | política, autoridade, validação, resultados e relatório |
+| Protocolo e campanha da Fase 8 | `4d9b44e` | auditoria, protocolo e 60 execuções bloqueadas |
+| Documentação da Fase 8 | ver `PROGRESS_LOG.md` | resultados consolidados, estatística e validade |
 
 O desenvolvimento e o versionamento permanecem exclusivamente locais. Nenhum push foi executado. O remoto `origin` já existia no repositório original e não foi alterado.
 
@@ -472,11 +478,22 @@ Principais resultados:
 - 18 execuções M01–M06 e três S06; 168 testes;
 - gerenciador de resposta ~6,5 µs por tick.
 
+### Fase 8 — avaliação consolidada: concluída com limitações
+
+Principais resultados:
+
+- 60/60 execuções válidas em 10 blocos × M01–M06;
+- M04 vs M02: −1,006 m (31,2%; IC95% 23,5–38,0%);
+- M03 vs M02: −3,011 m (95,5%; IC95% 93,3–97,3%);
+- M05 vs M03: +0,026 m (sem benefício adicional);
+- M06 vs M01: +0,007 m (sem intervenções);
+- 12 figuras, 6 tabelas e análise por blocos;
+- 177 testes.
+
 ### Fases futuras
 
 | Fase | Objetivo | Estado |
 |---|---|---|
-| 8 | avaliação comparativa ampliada | não iniciada |
 | 9 | interface de demonstração | não iniciada |
 | 10 | documentação final e consolidação | não iniciada |
 
@@ -506,7 +523,7 @@ IDS temporal recalibrado:
 - generalização S02: 27/1.128 falsos positivos, FPR 2,394%;
 - nenhuma retunagem foi feita para eliminar o resultado desfavorável.
 
-## 18. Resultados das Fases 3 a 7
+## 18. Resultados das Fases 3 a 8
 
 ### Fase 3 — replay e autenticação
 
@@ -600,6 +617,20 @@ M04 reduz 50,0% do desvio vs M02. M05 é igual a M03. M06 não intervém.
 S06: TTC mínimo 1,96–2,04 s, gap 9,94 m, zero colisões, shield longitudinal em
 shadow.
 
+### Fase 8 — avaliação consolidada
+
+| Condição | Desvio máx. (m) | Yaw final (°) |
+|---|---:|---:|
+| M01 | 0,10 ± 0,06 | −2,58 ± 0,33 |
+| M02 | 3,16 ± 0,38 | 18,77 ± 2,35 |
+| M03 | 0,15 ± 0,12 | −2,24 ± 0,73 |
+| M04 | 2,15 ± 0,34 | 10,39 ± 2,03 |
+| M05 | 0,17 ± 0,12 | −2,36 ± 0,76 |
+| M06 | 0,11 ± 0,07 | −2,41 ± 0,49 |
+
+M04 vs M02: −1,006 m (31,2%; IC95% 23,5–38,0%). M03 vs M02: −3,011 m
+(95,5%). M05 vs M03: +0,026 m. M06 vs M01: +0,007 m.
+
 ## 19. Evolução dos testes
 
 | Marco | Resultado |
@@ -612,6 +643,7 @@ shadow.
 | Fase 5 concluída | 110 testes, 110 PASS, 0 SKIP |
 | Fase 6 concluída | 135 testes, 135 PASS, 0 SKIP |
 | Fase 7 concluída | 168 testes, 168 PASS, 0 SKIP |
+| Fase 8 concluída | 177 testes, 177 PASS, 0 SKIP |
 
 ## 20. Guia de diretórios e arquivos
 
@@ -729,6 +761,11 @@ shadow.
 | `reproduction/phase7/run_mitigation_experiment.py` | executor M01–M06 |
 | `reproduction/phase7/analyze_mitigation.py` | agregação, comparação e custo |
 | `reproduction/phase7/figures.py` | nove figuras derivadas dos logs |
+| `reproduction/phase8/audit.py` | auditoria de proveniência das Fases 3–7 |
+| `reproduction/phase8/run_campaign.py` | 10 blocos × M01–M06 com ordem reproduzível |
+| `reproduction/phase8/analyze.py` | métricas, contrastes e bootstrap |
+| `reproduction/phase8/figures.py` | 12 figuras consolidadas |
+| `reproduction/phase8/stats.py` | utilitários estatísticos testáveis |
 
 ### Testes
 
@@ -743,6 +780,7 @@ shadow.
 | `tests/test_risk_monitor.py` | indicadores, Noisy-OR, cobertura, causalidade, reset e sensibilidade |
 | `tests/test_mitigation.py` | respostas, autoridade, validação, fail-safe, reset e determinismo |
 | `tests/test_deadline_fixtures.py` | fixtures temporais de rDEADLINE |
+| `tests/test_phase8_stats.py` | redução relativa, contraste pareado, bootstrap e sumário |
 
 ### Documentação especializada
 
@@ -791,6 +829,13 @@ shadow.
 | `SHIELD_VALIDATION.md` | validação complementar e shadow |
 | `MITIGATION_RESULTS.md` | resultados M01–M06 e offline |
 | `PHASE_7_REPORT.md` | consolidação da Fase 7 |
+| `EVALUATION_PROTOCOL.md` | protocolo congelado da Fase 8 |
+| `CONSOLIDATED_RESULTS.md` | resultados e respostas Q1–Q5 |
+| `STATISTICAL_ANALYSIS.md` | contrastes, bootstrap e limitações |
+| `BASELINE_COMPARISON_FINAL.md` | comparação final com baseline |
+| `THREATS_TO_VALIDITY.md` | ameaças à validade |
+| `PHASE_8_REPORT.md` | consolidação da Fase 8 |
+| `RESULTS_SUMMARY.md` | resumo para demonstração |
 | `PHASE_0_REPORT.md` a `PHASE_3_REPORT.md` | consolidação de cada fase concluída |
 | `PROGRESS_LOG.md` | registro cronológico das atividades |
 | `ROADMAP.md` | fases, gates e critérios |
@@ -848,6 +893,10 @@ shadow.
 - A proteção longitudinal permanece em shadow; S06 não atingiu limiar seguro de atuação.
 - O filtro de altitude do rTTC foi aplicado na Fase 7 e não retroagiu à Fase 6.
 - O fail-safe e a política são experimentais e não certificados.
+- A campanha ampliada (10 blocos) reduziu a estimativa de eficácia da mitigação de 50% para 31,2%; a diferença é limitação de amostra pequena, não erro de cálculo.
+- A mitigação integrada (M05) não acrescenta benefício físico à autenticação (M03).
+- A referência primária é a média M01 da campanha; não é entrada operacional.
+- Dez blocos não sustentam generalização para outras máquinas, mapas ou seeds.
 
 ## 23. Armazenamento e artefatos
 
@@ -872,7 +921,7 @@ O limite operacional é interromper execuções que possam ampliar significativa
 
 Estado ao final da Fase 7: 62 MiB em `results/phase3/`, 75 MiB em
 `results/phase4/`, 60 MiB em `results/phase5/`, 17 MiB em `results/phase6/` e
-94 MiB em `results/phase7/`; raiz com 19 GiB livres e HDD com ~156 GiB livres.
+94 MiB em `results/phase7/` e ~110 MiB em `results/phase8/`; raiz com 19 GiB livres e HDD com ~156 GiB livres.
 CARLA e seus logs residem no HDD por symlink.
 
 ## 24. Procedimento de validação
@@ -913,10 +962,10 @@ O Python 3.12 do sistema não possui o módulo CARLA e não deve ser usado para 
 
 ## 26. Próximo gate
 
-As Fases 3 a 7 estão concluídas com limitações documentadas; os gates
-anteriores foram atendidos (regressão completa, 18 execuções M01–M06, três S06,
-51 execuções analisadas, calibração, métricas, gráficos, documentos e commits
-locais).
+As Fases 3 a 8 estão concluídas com limitações documentadas; os gates
+anteriores foram atendidos (regressão completa, 60 execuções confirmatórias,
+51 funcionais, 21 exploratórias, auditoria, protocolo, métricas, gráficos,
+documentos e commits locais).
 
-Para iniciar a Fase 8 é necessária aprovação explícita do responsável. A
-formulação correta neste ponto é: **Fases 0–7 concluídas; Fase 8 não iniciada**.
+Para iniciar a Fase 9 é necessária aprovação explícita do responsável. A
+formulação correta neste ponto é: **Fases 0–8 concluídas; Fase 9 não iniciada**.

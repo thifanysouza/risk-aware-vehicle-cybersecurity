@@ -277,3 +277,18 @@ Fase 1 **parcialmente concluída**. Não avançar à Fase 2 antes de validar Soc
 - Gerenciador de resposta: 6,5 µs de média e 8,6 µs P95 em 8.160 atualizações.
 - Nove figuras, `analysis.json`, `offline_shadow.json` e `rcan_analysis.json` no HDD; 94 MiB.
 - CARLA encerrado em ~2 s; sem processos residuais; porta e GPU liberadas; `vcan0` permanece ativa.
+
+## 25/11/2026 — Fase 8, avaliação experimental consolidada
+
+- Verificação inicial: HEAD `7e5e428`, 168 testes PASS, `vcan0` virtual, raiz 19 GiB, HDD 156 GiB, módulo CARLA disponível.
+- Auditoria de proveniência: 15/18/18 runs oficiais válidos nas Fases 3/4/5; 2 smokes inválidas da Fase 4 preservadas; Fase 7 com 18 M + 3 S06 oficiais e smokes preservados; IDs únicos e checksums íntegros.
+- Reconstrução da Fase 7: runs sobre `b1c2aa2` sujo; arquivos-chave byte a byte idênticos a `2f669da`; sem hash por arquivo nos manifestos, a reconstrução é de alta confiança, não criptograficamente provada; campanha anterior classificada como exploratória.
+- Protocolo congelado em `4d9b44e` antes da campanha; IDS, indicadores, thresholds e autoridade inalterados; longitudinal desabilitado; índice integrado não atua.
+- Campanha ampliada: 10 blocos × M01–M06, ordem aleatória reproduzível, 60/60 válidas, zero inválidas; cada bloco com seed registrada; 160 ticks e sensores completos.
+- Resultados: M01 0,10 ± 0,06 m; M02 3,16 ± 0,38; M03 0,15 ± 0,12; M04 2,15 ± 0,34; M05 0,17 ± 0,12; M06 0,11 ± 0,07.
+- Contrastes: M04−M02 −1,006 m (31,2%; IC95% 23,5–38,0); M03−M02 −3,011 m (95,5%); M05−M03 +0,026 m; M06−M01 +0,007 m. A estimativa exploratória de 50% não se confirmou.
+- M04: 24 ticks de proteção lateral, autoridade 0,8; M05 sem atuação física; M06 zero intervenções; zero colisões, invasões e fail-safe.
+- IDS: E03 precision 0,24, recall 1,0, FPR 5,05%; E08 1/1; E14 precision 0,75, FPR 0,53%.
+- 12 figuras PNG/PDF, 6 tabelas, `analysis.json/csv`, `run_metrics.csv`, `condition_summary.csv`, `primary_contrasts.csv`, `PROVENANCE.json` e `FIGURE_INDEX.md`.
+- Testes: 9 novos de estatística/agregação; total 177 PASS, 0 SKIP, 0 FAIL.
+- CARLA encerrado em ~2 s; sem processos residuais; porta e GPU liberadas; `vcan0` permanece ativa. Artefatos: ~110 MiB.

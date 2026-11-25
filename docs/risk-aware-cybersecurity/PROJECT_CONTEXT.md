@@ -82,4 +82,10 @@ combinação autenticação+risco não acrescentou benefício físico. A proteç
 longitudinal permaneceu em shadow após validação segura em S06 (TTC mínimo
 ~2 s, sem colisões). Nenhuma intervenção ocorreu em operação legítima.
 
-Nenhum aprendizado por reforço ou Fase 8 foi iniciado.
+A Fase 8 consolidou a avaliação com 60 execuções em 10 blocos. A autenticação
+eliminou o replay (95,5% de redução) e a mitigação lateral por risco reduziu o
+desvio em 31,2%, sem retornar ao baseline; a mitigação integrada não acrescentou
+benefício físico à autenticação e não houve intervenções em operação legítima.
+A proveniência foi auditada e as limitações estatísticas documentadas.
+
+Nenhum aprendizado por reforço ou Fase 9 foi iniciado.

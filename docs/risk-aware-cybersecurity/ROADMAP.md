@@ -108,3 +108,19 @@ Gate atual: **Fase 6 concluída com limitações documentadas**. A Fase 7
 
 Gate atual: **Fase 7 concluída com limitações documentadas**. A Fase 8 não foi
 iniciada e aguarda aprovação explícita.
+
+## Estado atual da Fase 8
+
+- auditoria de proveniência das Fases 3–7: concluída;
+- protocolo experimental congelado antes da campanha: concluído;
+- 60/60 execuções válidas (10 blocos × M01–M06): concluídas;
+- M04 vs M02: −1,006 m (31,2%; IC95% 23,5–38,0%);
+- M03 vs M02: −3,011 m (95,5%);
+- M05 vs M03: +0,026 m (sem benefício adicional);
+- M06 vs M01: +0,007 m (sem intervenções);
+- 12 figuras, 6 tabelas e análise por blocos: concluídas;
+- regressão: 177 testes, 177 PASS, 0 SKIP;
+- artefatos: ~110 MiB no HDD; CARLA encerrado e auditado.
+
+Gate atual: **Fase 8 concluída com limitações documentadas**. A Fase 9 não foi
+iniciada e aguarda aprovação explícita.
