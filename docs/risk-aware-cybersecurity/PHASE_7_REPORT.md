@@ -64,7 +64,7 @@ positivos do IDS. Nenhuma intervenção física.
 | M01 | 0,16 m | baseline |
 | M02 | 3,47 m | replay efetivo |
 | M03 | 0,25 m | autenticação elimina o replay |
-| M04 | 1,74 m | **50,0% de redução** vs M02 |
+| M04 | 1,74 m | **50,0% de redução exploratória** vs M02 (não confirmada; Fase 8: 31,2%) |
 | M05 | 0,25 m | igual a M03; sem benefício adicional |
 | M06 | 0,27 m | sem intervenção |
 
@@ -87,7 +87,7 @@ desvio acima do baseline.
 - shadow: zero atuação;
 - alertas cibernéticos legítimos: 4 runs com FP do IDS, sem física;
 - gerenciador: 6,5 µs de média, 8,6 µs P95;
-- monitor: ~33–40 µs por tick.
+- monitor: 33–40 µs por tick no replay E01–E05; 28–40 µs nas médias por condição das 51 execuções (agregado 31,4 µs).
 
 ## 10. Testes
 
@@ -98,7 +98,7 @@ desvio acima do baseline.
 
 - política determinística, não aprendida; não é o RAIL integral;
 - autoridade linear não garante segurança;
-- mitigação parcial (50%) e latência de ativação;
+- mitigação parcial (50% exploratório; 31,2% confirmatório) e latência de ativação;
 - proteção longitudinal em shadow;
 - referência operacional só no executor fechado;
 - filtro de altitude não retroagiu à Fase 6;

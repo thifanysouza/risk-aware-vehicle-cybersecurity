@@ -76,7 +76,7 @@ permanece indisponível. Detalhes em `RISK_ASSESSMENT_RESULTS.md` e
 `PHASE_6_REPORT.md`.
 
 A Fase 7 implementou seleção determinística de respostas e autoridade graduada.
-No replay, a proteção lateral reduziu o desvio máximo em 50% (3,47 m → 1,74 m),
+No replay, a proteção lateral reduziu o desvio máximo em 50% na fase exploratória (3,47 m → 1,74 m; confirmatório: 31,2%),
 mas não retornou ao baseline; a autenticação continuou mais eficaz (0,25 m) e a
 combinação autenticação+risco não acrescentou benefício físico. A proteção
 longitudinal permaneceu em shadow após validação segura em S06 (TTC mínimo
@@ -88,4 +88,14 @@ desvio em 31,2%, sem retornar ao baseline; a mitigação integrada não acrescen
 benefício físico à autenticação e não houve intervenções em operação legítima.
 A proveniência foi auditada e as limitações estatísticas documentadas.
 
-Nenhum aprendizado por reforço ou Fase 9 foi iniciado.
+A Fase 9 construiu um demonstrador web local, offline e read-only, com
+reprodução sincronizada, comparação de estratégias, resultados científicos e
+sequência guiada. A interface indexa 168 artefatos, dos quais 167 são
+reproduzíveis; não abre CAN físico e não altera logs.
+
+A Fase 10 consolidou a auditoria final, as referências, o relatório técnico em
+inglês, a reprodutibilidade, o material de apresentação, o índice de artefatos e
+o pacote portátil. A release local é `risk-aware-cybersecurity-v1.0`.
+
+Nenhum aprendizado por reforço, CAN físico, rOOD ou validação veicular foi
+implementado. As fases 0–10 estão concluídas com limitações documentadas.

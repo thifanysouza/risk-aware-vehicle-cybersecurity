@@ -63,7 +63,7 @@ comando quando `alpha > 0` ou em fail-safe.
 
 ## 6. Custos
 
-Monitor: ~33–40 µs por tick (Fase 6). Gerenciador: ~6,5 µs de média e ~8,6 µs
+Monitor: 33–40 µs por tick no replay E01–E05; 28–40 µs nas médias por condição das 51 execuções (agregado 31,4 µs). Gerenciador: ~6,5 µs de média e ~8,6 µs
 de P95 em 8.160 atualizações. Total abaixo de 0,1% do período de 50 ms.
 
 ## 7. Limitações

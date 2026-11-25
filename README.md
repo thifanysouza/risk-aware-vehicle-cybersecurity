@@ -4,6 +4,13 @@
 
 This work was accepted for the Salão de Ferramentas of the Simpósio Brasileiro de Redes de Computadores e Sistemas Distribuídos (SBRC) 2026 and is currently under revision by the Artifact Technical Committee.
 
+> **Project extension (2026):** this repository also contains the completed
+> *Risk-Aware Cybersecurity* extension (Phases 0–10), with replay, ECU-disabling
+> and Sybil-exhaustion experiments, a RAIL-inspired risk monitor, selective
+> mitigation, a final technical report and an offline demonstrator. See
+> [Risk-Aware Cybersecurity extension](#risk-aware-cybersecurity-extension-2026)
+> and [`docs/risk-aware-cybersecurity/`](docs/risk-aware-cybersecurity/).
+
 ## Architecture overview
 
 The project architecture and its main modules are presented in the following figure:
@@ -591,3 +598,206 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+---
+
+# Risk-Aware Cybersecurity extension (2026)
+
+This section documents the extension built on top of the original **Yes, CARLA
+CAN** platform. The original README, installation instructions and credits are
+preserved above. The extension is versioned locally as
+`risk-aware-cybersecurity-v1.0`; it was not pushed to any remote.
+
+## Overview
+
+The extension studies cyber-physical security in a controlled, synthetic
+automotive testbed. It keeps the original CARLA + virtual SocketCAN
+infrastructure and adds three experimentally separated scenarios derived from
+the SoK taxonomy:
+
+- **Replay (I4)** — stale steering frames are replayed into the vehicle;
+- **ECU functionality disabling (A1)** — an unauthenticated diagnostic request
+  attempts to disable a synthetic assistance ECU;
+- **Sybil exhaustion (A2)** — synthetic identities consume a six-slot session
+  manager.
+
+For each scenario the project evaluates detection, protocol prevention,
+cyber-physical risk and selective mitigation. The scientific work is documented
+in the reports listed below; this README is the entry point, not a substitute
+for them.
+
+## Objectives
+
+1. Preserve and validate the original platform.
+2. Separate detection, prevention, risk assessment and physical mitigation.
+3. Implement bounded, reproducible models of I4, A1 and A2.
+4. Compare protocol defences with a RAIL-inspired risk response.
+5. Keep longitudinal protection in shadow.
+6. Produce a block-randomized confirmatory campaign and reproducible analysis.
+7. Provide an offline demonstrator for academic presentation.
+
+## Contributions
+
+| ID | Contribution | Main result |
+|---|---|---|
+| C1 | Replay and authentication | authentication blocks 18/18 replays |
+| C2 | ECU disabling and access control | 18/18 unauthorized requests rejected; maintenance preserved 4/4 |
+| C3 | Sybil exhaustion and sessions | 6/6 Sybil sessions rejected; 2/2 legitimate sessions admitted |
+| C4 | Risk monitor (rCAN, rDEADLINE, rCURV, rTTC) | separates attempted from consequential replay; rTTC is physical |
+| C5 | Risk-aware lateral mitigation | 31.2% relative reduction; 1.006 m absolute |
+| C6 | Infrastructure and demonstrator | 168 artifacts indexed; 167 replayable; offline UI |
+
+## Architecture
+
+```text
+CARLA 0.9.15
+   │ sensors / vehicle state
+   ▼
+Original Yes, CARLA CAN modules ──► vcan0 (virtual SocketCAN)
+   │                                  │
+   │                                  ├─ attack / replay
+   │                                  ├─ protocol validation
+   │                                  ├─ IDS
+   │                                  └─ risk monitor
+   ▼
+experimental/                     reproduction/
+├── replay / authentication       ├── phase3  replay
+├── ECU / access control          ├── phase4  A1
+├── sessions / admission          ├── phase5  A2
+├── risk monitor                  ├── phase6  risk
+└── mitigation / authority        ├── phase7  mitigation (exploratory)
+                                  ├── phase8  confirmatory campaign
+                                  └── phase9  offline demonstrator
+```
+
+The demonstrator is a separate local web application. It reads recorded JSONL
+and never connects to CARLA or SocketCAN.
+
+## Scenarios and conditions
+
+| Scenario | Conditions | Purpose |
+|---|---|---|
+| Replay | M01–M06, E01–E05 | legitimate, IDS, authentication, risk mitigation |
+| A1 ECU disabling | E06–E12 | unauthorized disablement, access control, authorization |
+| A2 Sybil | E13–E17 | exhaustion, IDS, session admission, legitimate pressure |
+| S06 following | 3 exploratory runs | longitudinal shadow only |
+
+See [`docs/risk-aware-cybersecurity/CONSOLIDATED_RESULTS.md`](docs/risk-aware-cybersecurity/CONSOLIDATED_RESULTS.md)
+for the full condition matrix.
+
+## Main results
+
+- **Authentication:** 18/18 replays blocked; **95.5%** relative reduction
+  versus unprotected replay (M03−M02 = −3.011 m).
+- **Risk-aware lateral mitigation:** **31.2%** relative reduction;
+  **−1.006 m**, 95% CI **[−1.265; −0.724] m** (M04−M02).
+- **Integrated mitigation:** M05−M03 = **+0.026 m**, CI includes zero; no
+  measured physical gain over authentication.
+- **Legitimate operation with mitigation:** M06−M01 = **+0.007 m**; zero
+  physical interventions in 10/10 M06 runs.
+- **IDS:** E03 precision 0.24 / FPR 5.05%; E08 1/1; E14 precision 0.75 /
+  FPR 0.53%.
+- **Campaign:** 60/60 valid confirmatory runs, 10 blocks; zero collisions,
+  lane invasions or fail-safe events.
+- **Tests:** 189 Python tests and 19 JavaScript self-tests.
+
+The exploratory 50% estimate from three Phase 7 runs is historical and is **not**
+a main result. M05 without measurable benefit is not proof of equivalence.
+Zero collisions is not a general safety guarantee.
+
+## Repository structure
+
+```text
+.
+├── README.md                         original project + this extension
+├── LICENSE                           MIT, original copyright preserved
+├── requirements.txt                  original dependencies
+├── experimental/                     replay, auth, ECU, sessions, risk, mitigation
+├── reproduction/
+│   ├── phase1 … phase8               experiments and analyses
+│   └── phase9/                       offline demonstrator
+├── tests/                            189 Python tests
+├── configs/                          experimental configuration
+├── data/                             DBC and original data
+└── docs/risk-aware-cybersecurity/     final dossier, reports, figures, screenshots
+```
+
+Large datasets, CARLA, logs and the portable package are kept on the HDD
+(`/mnt/yes-carla/risk-aware-cybersecurity/`), not in Git.
+
+## Tests
+
+```bash
+cd "/home/rescue/Área de trabalho/yes-carla-can"
+.venv/bin/python -m unittest discover -v
+```
+
+Expected: **189 tests, 189 PASS, 0 FAIL, 0 SKIP**.
+
+The tests that need no CARLA or `vcan0` include the full risk, mitigation,
+statistics and demonstrator suites. See
+[`docs/risk-aware-cybersecurity/REPRODUCIBILITY_GUIDE.md`](docs/risk-aware-cybersecurity/REPRODUCIBILITY_GUIDE.md).
+
+## Demonstrator
+
+```bash
+.venv/bin/python reproduction/phase9/server.py
+# open http://127.0.0.1:8765
+```
+
+The server binds to loopback. It requires no CARLA, no `vcan0`, no root and no
+internet. A quick presentation is in
+[`docs/risk-aware-cybersecurity/QUICK_DEMO_GUIDE.md`](docs/risk-aware-cybersecurity/QUICK_DEMO_GUIDE.md).
+
+## Documentation
+
+| Document | Content |
+|---|---|
+| [`FINAL_TECHNICAL_REPORT.md`](docs/risk-aware-cybersecurity/FINAL_TECHNICAL_REPORT.md) | full English technical report |
+| [`PHASE_10_REPORT.md`](docs/risk-aware-cybersecurity/PHASE_10_REPORT.md) | final phase closure |
+| [`SCIENTIFIC_CONSOLIDATION.md`](docs/risk-aware-cybersecurity/SCIENTIFIC_CONSOLIDATION.md) | Q1–Q5 consolidation |
+| [`CONTRIBUTION_TRACEABILITY.md`](docs/risk-aware-cybersecurity/CONTRIBUTION_TRACEABILITY.md) | C1–C6 traceability |
+| [`CONSOLIDATED_RESULTS.md`](docs/risk-aware-cybersecurity/CONSOLIDATED_RESULTS.md) | result tables |
+| [`STATISTICAL_ANALYSIS.md`](docs/risk-aware-cybersecurity/STATISTICAL_ANALYSIS.md) | blocks, bootstrap and effect sizes |
+| [`THREATS_TO_VALIDITY.md`](docs/risk-aware-cybersecurity/THREATS_TO_VALIDITY.md) | validity limits |
+| [`REPRODUCIBILITY_GUIDE.md`](docs/risk-aware-cybersecurity/REPRODUCIBILITY_GUIDE.md) | environment and commands |
+| [`REFERENCES.md`](docs/risk-aware-cybersecurity/REFERENCES.md) / [`references.bib`](docs/risk-aware-cybersecurity/references.bib) | verified references |
+| [`PRESENTATION_OUTLINE.md`](docs/risk-aware-cybersecurity/PRESENTATION_OUTLINE.md) | slide structure |
+| [`DEFENSE_QA.md`](docs/risk-aware-cybersecurity/DEFENSE_QA.md) | anticipated questions |
+| [`ARTIFACT_INDEX.md`](docs/risk-aware-cybersecurity/ARTIFACT_INDEX.md) | artifact map |
+| [`FINAL_AUDIT.md`](docs/risk-aware-cybersecurity/FINAL_AUDIT.md) | final audit and discrepancies |
+
+## Limitations
+
+- CARLA is non-deterministic; 10 blocks do not establish generalization.
+- `vcan0` is virtual: no physical arbitration or bitrate.
+- ECU and session models are synthetic and shadow-only.
+- The curvature reference is privileged offline and has zero operational
+  authority.
+- The IDS has false positives; rDEADLINE was not exercised; rOOD is absent.
+- Replay is limited to steering; no physical vehicle was used.
+- The demonstrator replays recorded data, not live simulation.
+- One preserved S06 smoke has no `vehicle_state` and is not replayable.
+
+## References and credits
+
+Main scientific references:
+
+- K. Serag et al., *SoK: Kicking CAN Down the Road*, arXiv:2510.02960v5,
+  2026; to appear NDSS 2027.
+- D. Wasif et al., *RAIL: Risk-Aware Human-in-the-Loop Framework with Adaptive
+  Intrusion Response for Autonomous Vehicles*, VehicleSec 26, 2026.
+- A. Dosovitskiy et al., *CARLA: An Open Urban Driving Simulator*, CoRL 2017.
+- L. Luz, *Yes, CARLA CAN*, MIT, 2025–2026.
+
+Full entries and licenses: [`REFERENCES.md`](docs/risk-aware-cybersecurity/REFERENCES.md).
+
+The original project and its MIT copyright notice are preserved. RAIL was used
+as a methodological reference; its code was not installed or redistributed.
+CARLA is not redistributed. No credentials or personal data are included.
+
+## License
+
+This extension is distributed under the same MIT terms as the original
+repository. See [`LICENSE`](LICENSE). The original copyright and credits remain
+in force.

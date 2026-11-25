@@ -28,7 +28,7 @@ Configurações equivalentes: S03, 8 s, 20 Hz, mesmo replay de 4,5–5,5 s.
 | M05 | −2,38 ± 0,00 | 0,25 ± 0,00 | 0,004 |
 | M06 | −2,02 ± 1,16 | 0,27 ± 0,16 | 0,004 |
 
-- M04 reduz o desvio em **50,0%** frente a M02 (3,47 → 1,74 m), mas não
+- M04 reduz o desvio em **50,0% exploratório** frente a M02 (3,47 → 1,74 m); a Fase 8 confirmou 31,2%, mas não
   retorna ao baseline (0,16 m);
 - M05 é fisicamente idêntico a M03: a autenticação já elimina o replay; a
   resposta por risco não acrescenta benefício físico;
@@ -75,7 +75,7 @@ Nenhuma intervenção física foi aplicada no modo shadow.
 
 | Componente | Média | P95 |
 |---|---:|---:|
-| monitor de risco | ~33–40 µs | ~55 µs |
+| monitor de risco (replay E01–E05) | ~33–40 µs | ~50,7 µs |
 | gerenciador de resposta | 6,5 µs | 8,6 µs |
 | total por tick | <50 µs | <65 µs |
 
@@ -97,7 +97,7 @@ período de 50 ms.
 ## 8. Limitações
 
 - avaliação offline não prova correção contrafactual;
-- M04 é parcial: 50% de redução, sem retorno ao baseline;
+- M04 é parcial: 50% exploratório / 31,2% confirmatório, sem retorno ao baseline;
 - M05 não supera M03 fisicamente;
 - o shield longitudinal permanece shadow;
 - referência operacional disponível apenas no executor fechado;

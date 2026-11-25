@@ -135,7 +135,9 @@ Leituras principais:
 
 ## 9. Custo computacional
 
-- 33–40 µs por tick na média das execuções; P95 por execução até ~55 µs;
+- 33–40 µs por tick no subconjunto de replay E01–E05; nas 51 execuções, as
+  médias por condição variam de 28,0 a 40,3 µs, com média agregada de 31,4 µs;
+  P95 por execução até ~50,7 µs;
 - replay completo das 51 execuções em ~1,6 s; análise com sensibilidade em
   ~6 s;
 - sem dependência de NumPy no caminho de execução.

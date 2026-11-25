@@ -17,7 +17,9 @@ repetições são validação funcional.
   baixa velocidade);
 - replay do IDS idêntico ao vivo nas nove execuções com IDS habilitado;
 - nenhum uso de rótulo, condição ou instante programado como entrada;
-- processamento médio de 33–40 µs por tick (P95 até ~55 µs).
+- processamento de 33–40 µs por tick no subconjunto de replay E01–E05; nas 51
+  execuções, médias por condição de 28,0–40,3 µs e média agregada de 31,4 µs
+  (P95 por execução até ~50,7 µs).
 
 ## 2. Resumo por condição
 

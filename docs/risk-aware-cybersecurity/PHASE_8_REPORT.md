@@ -83,7 +83,7 @@ modificados; proteção longitudinal desabilitada; índice integrado não atua.
 
 ## 9. Overhead
 
-Monitor ~33–40 µs; gerenciador 6,5 µs (P95 8,6 µs); autenticação 32–64 µs;
+Monitor 33–40 µs no replay E01–E05 (28–40 µs nas médias por condição das 51 execuções; agregado 31,4 µs); gerenciador 6,5 µs (P95 8,6 µs); autenticação 32–64 µs;
 sessões 36–43 µs; abaixo de 0,2% do período de 50 ms.
 
 ## 10. Figuras e tabelas

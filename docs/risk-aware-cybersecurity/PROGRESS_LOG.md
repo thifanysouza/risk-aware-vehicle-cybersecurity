@@ -333,3 +333,42 @@ Fase 1 **parcialmente concluída**. Não avançar à Fase 2 antes de validar Soc
 - Versionamento: interface em `923eceb`; documentação/capturas no commit
   documental desta entrega. Nenhum push; `origin` inalterado.
 - CARLA não foi iniciado. Nenhum processo, ator ou interface órfã foi criado.
+
+## 25/11/2026 — Fase 10, consolidação final e entrega
+
+- Verificação inicial: HEAD `70a60a9`, 189 testes PASS, 19/19 JS, CARLA
+  desligado, 168 artefatos indexados, 167 reproduzíveis.
+- Auditoria: commits `70a60a9`, `8e29a7e`, `4d9b44e`, `2f669da` e `923eceb`
+  acessíveis; hashes de `analysis.json`, CSVs, manifesto e figuras conferem com
+  `PROVENANCE.json`; servidor em loopback.
+- Contagens confirmadas: 51 funcionais, 21 exploratórias, 60 confirmatórias;
+  60/60 válidas; zero inválidas.
+- Inconsistência corrigida: “33–40 µs” refere-se ao subconjunto replay E01–E05;
+  nas 51 execuções, médias por condição de 28,0–40,3 µs e agregado de 31,4 µs;
+  P95 por execução até 50,7 µs. Documentos afetados anotados sem alterar dados.
+- Resultados históricos de 50% marcados explicitamente como exploratórios nos
+  textos antigos; 31,2% permanece o resultado confirmatório.
+- Documentos produzidos: `FINAL_TECHNICAL_REPORT.md`,
+  `SCIENTIFIC_CONSOLIDATION.md`, `CONTRIBUTION_TRACEABILITY.md`,
+  `REFERENCES.md`, `references.bib`, `FINAL_AUDIT.md`,
+  `REPRODUCIBILITY_GUIDE.md`, `ARTIFACT_INDEX.md`, `QUICK_DEMO_GUIDE.md`,
+  `PRESENTATION_OUTLINE.md`, `DEFENSE_QA.md`, `PHASE_10_REPORT.md`,
+  `PROJECT_FINAL_REPORT.md`.
+- README original preservado; seção de extensão acrescentada com créditos,
+  licença, resultados, estrutura, testes, demonstrador e links relativos.
+- Figuras-chave copiadas para `docs/risk-aware-cybersecurity/figures/` (9 PNG),
+  além das 9 capturas da interface.
+- Pacote portátil em
+  `/mnt/yes-carla/risk-aware-cybersecurity/delivery/risk-aware-cybersecurity-demo-v1.0/`:
+  10 M01 de referência, medianas M02–M06, E03/E04/E09/E15/E17, risco offline,
+  12 PNG + 12 PDF, capturas, guias, manifesto e `SHA256SUMS`.
+- Validação do pacote: `sha256sum -c` OK; servidor independente em
+  `127.0.0.1:8770` com 20 runs oficiais, 10 referências M01, M04 com 160 ticks,
+  replay e `LATERAL_PROTECTION`; HTTP 200 para interface e figura.
+- Regressão final: 189 testes, 189 PASS, 0 FAIL, 0 SKIP; autoteste JS 19/19.
+- Release local: tag anotada `risk-aware-cybersecurity-v1.0`; nenhum push,
+  nenhum release remoto, `origin` inalterado.
+- CARLA não foi iniciado; nenhuma campanha, ataque, defesa, indicador, threshold
+  ou autoridade foi alterado.
+- Alterações locais preexistentes preservadas: `.gitignore`,
+  `1_up_environment.sh`, `2_down_environment.sh`, `reproduction/environment/`.

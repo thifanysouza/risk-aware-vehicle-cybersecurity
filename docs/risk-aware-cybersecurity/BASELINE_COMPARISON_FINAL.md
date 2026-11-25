@@ -38,7 +38,7 @@ quando a prevenção específica está ausente e existe referência operacional.
 
 | Mecanismo | Custo por tick | Observação |
 |---|---:|---|
-| IDS temporal | incluído no monitor | ~33–40 µs no monitor |
+| IDS temporal | incluído no monitor | monitor: 33–40 µs no replay E01–E05; 28–40 µs nas médias das 51 execuções |
 | Autenticação | 32–64 µs | 376 quadros/3.008 B |
 | Controle de acesso | 33–42 µs | 1–4 quadros extras |
 | Admissão de sessões | 36–43 µs | 2–12 quadros |

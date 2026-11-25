@@ -140,5 +140,25 @@ aprovada e concluída no escopo de demonstração.
 - regressão: 189 testes, 189 PASS, 0 SKIP;
 - nenhuma campanha, ataque, defesa ou threshold novo; nenhum push.
 
-Gate atual: **Fase 9 concluída com limitações documentadas**. A Fase 10 não foi
-iniciada e aguarda aprovação explícita.
+Gate atual: **Fase 9 concluída com limitações documentadas**. A Fase 10 foi
+aprovada e concluída no escopo de consolidação e entrega.
+
+## Estado atual da Fase 10
+
+- auditoria final de código, configurações, testes, dependências, documentação,
+  artefatos, manifestos, proveniência, armazenamento e interface: concluída;
+- hashes dos artefatos consolidados: conferidos;
+- 51 funcionais + 21 exploratórias + 60 confirmatórias: preservadas;
+- inconsistência de overhead corrigida (33–40 µs = replay E01–E05; 28–40 µs nas
+  51 execuções; agregado 31,4 µs);
+- referências oficiais e licenças: verificadas;
+- relatório técnico em inglês; Q1–Q5; C1–C6; auditoria; reprodução; índice de
+  artefatos; guia rápido; outline de apresentação; defesa Q&A: produzidos;
+- README original preservado e extensão documentada;
+- pacote portátil validado em diretório independente: 20 runs, 10 referências;
+- regressão: 189 testes, 189 PASS, 0 SKIP; 19/19 JS;
+- release local: `risk-aware-cybersecurity-v1.0`; nenhum push.
+
+Gate final: **Fases 0–10 concluídas**. Não há fase seguinte aprovada. O
+desenvolvimento é encerrado formalmente; continuação científica exige novo
+escopo e aprovação explícita.

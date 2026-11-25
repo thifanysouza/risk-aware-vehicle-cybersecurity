@@ -93,7 +93,9 @@ em que o IDS estava habilitado (E03: 25; E08: 1; E14: 8).
 
 ## 7. Custo
 
-O monitor processa um tick em aproximadamente 33–40 µs (média por execução),
+O monitor processa um tick em aproximadamente 33–40 µs no subconjunto de replay
+E01–E05 (média por condição); nas 51 execuções, as médias por condição são
+28,0–40,3 µs, com média agregada de 31,4 µs.
 muito abaixo do período de 50 ms. O replay do IDS e a leitura dos logs dominam
 o custo offline.
 

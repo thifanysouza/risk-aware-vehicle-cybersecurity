@@ -38,7 +38,7 @@ Até o momento:
 - rTTC elevou-se em operação legítima por proximidade física; rDEADLINE e rOOD permaneceram indisponíveis/não exercitados;
 - 51 execuções oficiais foram analisadas offline, com nove figuras e calibração legítima documentada;
 - a Fase 7 implementou seleção determinística de respostas, autoridade graduada e validação independente de comandos;
-- a proteção lateral reduziu o desvio do replay em 50% em M04; a autenticação (M03) permaneceu mais eficaz;
+- a proteção lateral reduziu o desvio do replay em 50% na fase exploratória; a campanha confirmatória produziu 31,2%; a autenticação (M03) permaneceu mais eficaz;
 - M05 não superou M03 fisicamente; M06 não teve intervenções; a proteção longitudinal permaneceu em shadow;
 - 18 execuções M01–M06 e três S06 foram concluídas, com nove figuras e documentação;
 - a Fase 8 auditou a proveniência, congelou o protocolo e executou 60/60 runs válidos em 10 blocos;
@@ -51,7 +51,10 @@ Até o momento:
   sem `vehicle_state` permanece preservada e é marcada como não reproduzível;
 - 9 capturas reais documentam 1920×1080, 1366×768, ECU, Sybil, comparação,
   resultados e modo de apresentação;
-- a regressão final da Fase 9 tem 189 testes, 189 PASS, 0 SKIP, 0 FAIL.
+- a regressão final da Fase 9 tem 189 testes, 189 PASS, 0 SKIP, 0 FAIL;
+- a Fase 10 consolidou auditoria, referências, relatório técnico, reprodutibilidade,
+  material de apresentação, índice de artefatos e pacote portátil validado;
+- a release local é `risk-aware-cybersecurity-v1.0`; o desenvolvimento é encerrado.
 
 O projeto **não usa CAN físico, veículo real, protocolos proprietários, RAIL como dependência, aprendizado por reforço ou shields adaptativos neste estágio**.
 
@@ -80,6 +83,8 @@ O projeto **não usa CAN físico, veículo real, protocolos proprietários, RAIL
 | Documentação da Fase 8 | ver `PROGRESS_LOG.md` | resultados consolidados, estatística e validade |
 | Interface da Fase 9 | `923eceb` | servidor offline, UI, comparação, resultados e testes |
 | Documentação da Fase 9 | ver `PROGRESS_LOG.md` | arquitetura, guia, guião, relatório e capturas |
+| Consolidação da Fase 10 | ver `PROGRESS_LOG.md` | auditoria, referências, relatório final e entrega |
+| Release local | tag `risk-aware-cybersecurity-v1.0` | versão final, sem push |
 
 O desenvolvimento e o versionamento permanecem exclusivamente locais. Nenhum push foi executado. O remoto `origin` já existia no repositório original e não foi alterado.
 
@@ -481,7 +486,7 @@ Principais resultados:
 
 - política determinística com seis respostas, persistência de 0,3 s e histerese de 1,0 s;
 - autoridade lateral máxima 0,8 e longitudinal 0,6, com rampas e validação independente;
-- proteção lateral atuante em M04: redução de 50% do desvio vs M02, sem retorno ao baseline;
+- proteção lateral atuante em M04: redução exploratória de 50%; confirmatória de 31,2%, sem retorno ao baseline;
 - autenticação (M03) elimina o replay; M05 não acrescenta benefício físico;
 - M06 sem intervenções; proteção longitudinal em shadow após S06;
 - 18 execuções M01–M06 e três S06; 168 testes;
@@ -518,12 +523,28 @@ Principais resultados:
 - 189 testes, 189 PASS, 0 SKIP, 0 FAIL;
 - nenhuma campanha, ataque, defesa ou threshold novo; nenhum push.
 
+### Fase 10 — consolidação final: concluída
+
+- auditoria final de código, configurações, testes, dependências, documentação,
+  artefatos, manifestos, proveniência, armazenamento e interface;
+- hashes de `analysis.json`, CSVs, manifesto e figuras conferidos;
+- 51 funcionais + 21 exploratórias + 60 confirmatórias preservadas;
+- inconsistência de overhead corrigida: 33–40 µs é o subconjunto replay E01–E05;
+  nas 51 execuções, 28–40 µs por condição e 31,4 µs agregado;
+- referências bibliográficas verificadas nas fontes oficiais;
+- relatório técnico em inglês, Q1–Q5, rastreabilidade C1–C6, guia de reprodução,
+  índice de artefatos, guia rápido, outline de 16 slides e defesa Q&A;
+- README original preservado e extensão documentada;
+- pacote portátil validado em diretório independente (20 runs, 10 referências);
+- regressão 189 PASS e 19/19 JS;
+- release local `risk-aware-cybersecurity-v1.0`; nenhum push.
+
 ### Fases futuras
 
 | Fase | Objetivo | Estado |
 |---|---|---|
 | 9 | interface de demonstração | concluída |
-| 10 | documentação final e consolidação | não iniciada |
+| 10 | documentação final e consolidação | concluída |
 
 ## 17. Resultados verificados das fases concluídas
 
@@ -628,7 +649,7 @@ Detalhes em `RISK_ASSESSMENT_RESULTS.md`; nove figuras em
 | E17 | 0,000 | 0,0 | 0,118 | 0,000 | 0,258 | 0,258 |
 
 Falsos positivos de timing do IDS elevam rCAN em algumas repetições legítimas
-(E05, E06, E11, E12). Processamento de ~33–40 µs por tick.
+(E05, E06, E11, E12). Processamento de 33–40 µs por tick no replay E01–E05; 28–40 µs nas médias por condição das 51 execuções (agregado 31,4 µs).
 
 ### Fase 7 — mitigação
 
@@ -641,7 +662,7 @@ Falsos positivos de timing do IDS elevam rCAN em algumas repetições legítimas
 | M05 | −2,38 ± 0,00 | 0,25 ± 0,00 |
 | M06 | −2,02 ± 1,16 | 0,27 ± 0,16 |
 
-M04 reduz 50,0% do desvio vs M02. M05 é igual a M03. M06 não intervém.
+M04 reduz 31,2% do desvio vs M02 na campanha confirmatória (50,0% exploratório). M05 não supera M03. M06 não intervém.
 S06: TTC mínimo 1,96–2,04 s, gap 9,94 m, zero colisões, shield longitudinal em
 shadow.
 
@@ -673,6 +694,7 @@ M04 vs M02: −1,006 m (31,2%; IC95% 23,5–38,0%). M03 vs M02: −3,011 m
 | Fase 7 concluída | 168 testes, 168 PASS, 0 SKIP |
 | Fase 8 concluída | 177 testes, 177 PASS, 0 SKIP |
 | Fase 9 concluída | 189 testes, 189 PASS, 0 SKIP |
+| Fase 10 concluída | 189 testes, 189 PASS, 0 SKIP; 19/19 JS |
 
 ## 20. Guia de diretórios e arquivos
 
@@ -868,6 +890,18 @@ M04 vs M02: −1,006 m (31,2%; IC95% 23,5–38,0%). M03 vs M02: −3,011 m
 | `DEMONSTRATOR_USER_GUIDE.md` | início, controles, modos, recuperação e limitações |
 | `DEMO_SCRIPT.md` | sequência de apresentação, seleções e perguntas prováveis |
 | `PHASE_9_REPORT.md` | consolidação da Fase 9 |
+| `FINAL_TECHNICAL_REPORT.md` | relatório técnico final em inglês |
+| `PHASE_10_REPORT.md` | encerramento da Fase 10 |
+| `PROJECT_FINAL_REPORT.md` | entrega executiva |
+| `SCIENTIFIC_CONSOLIDATION.md` | Q1–Q5 |
+| `CONTRIBUTION_TRACEABILITY.md` | C1–C6 |
+| `FINAL_AUDIT.md` | auditoria e correções |
+| `REPRODUCIBILITY_GUIDE.md` | reprodução |
+| `REFERENCES.md` / `references.bib` | bibliografia verificada |
+| `QUICK_DEMO_GUIDE.md` | demonstração 3/5/10 min |
+| `PRESENTATION_OUTLINE.md` | 16 slides |
+| `DEFENSE_QA.md` | perguntas de avaliação |
+| `ARTIFACT_INDEX.md` | índice de artefatos |
 | `screenshots/` | capturas reais da interface em 1920×1080 e 1366×768 |
 | `RESULTS_SUMMARY.md` | resumo para demonstração |
 | `PHASE_0_REPORT.md` a `PHASE_3_REPORT.md` | consolidação de cada fase concluída |
@@ -922,7 +956,7 @@ M04 vs M02: −1,006 m (31,2%; IC95% 23,5–38,0%). M03 vs M02: −3,011 m
 - O rTTC mede proximidade física e é elevado em operação legítima; não é detector de intrusão.
 - rDEADLINE não foi exercitado pelos logs; rOOD está indisponível.
 - O índice integrado não é probabilidade e não possui thresholds de intervenção.
-- A mitigação por risco reduz o desvio do replay em 50%, mas não supera a autenticação.
+- A mitigação por risco reduz o desvio do replay em 31,2% (confirmatório; 50% exploratório), mas não supera a autenticação.
 - A autoridade lateral limitada deixa 20% do comando corrompido; a latência de ativação é ~0,5 s.
 - A proteção longitudinal permanece em shadow; S06 não atingiu limiar seguro de atuação.
 - O filtro de altitude do rTTC foi aplicado na Fase 7 e não retroagiu à Fase 6.
@@ -996,10 +1030,11 @@ O Python 3.12 do sistema não possui o módulo CARLA e não deve ser usado para 
 
 ## 26. Próximo gate
 
-As Fases 3 a 9 estão concluídas com limitações documentadas; os gates
-anteriores foram atendidos (regressão completa, 60 execuções confirmatórias,
-51 funcionais, 21 exploratórias, auditoria, protocolo, métricas, gráficos,
-demonstrador offline, capturas, documentos e commits locais).
+As Fases 0 a 10 estão concluídas com limitações documentadas; os gates foram
+atendidos (regressão completa, 60 execuções confirmatórias, 51 funcionais, 21
+exploratórias, auditoria, protocolo, métricas, gráficos, demonstrador offline,
+capturas, relatório final, pacote portátil e commits locais).
 
-Para iniciar a Fase 10 é necessária aprovação explícita do responsável. A
-formulação correta neste ponto é: **Fases 0–9 concluídas; Fase 10 não iniciada**.
+A entrega é identificada pela tag local `risk-aware-cybersecurity-v1.0`. Não há
+fase seguinte aprovada; qualquer continuação científica exige novo escopo e
+aprovação explícita.
