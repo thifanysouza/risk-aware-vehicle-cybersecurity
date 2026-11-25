@@ -27,7 +27,12 @@ Até o momento:
 - a Fase 4 implementou uma ECU sintética de assistência, um serviço diagnóstico fictício e controle de acesso deny-by-default;
 - E07/E08 demonstraram indisponibilidade não autorizada de 2,0 s; E09 rejeitou 100% das solicitações não autenticadas;
 - E10 preservou 4/4 operações legítimas de manutenção; E11 separou autenticação de autorização;
-- 18 execuções oficiais, seis figuras e a documentação conclusiva da Fase 4 foram produzidos.
+- 18 execuções oficiais, seis figuras e a documentação conclusiva da Fase 4 foram produzidos;
+- a Fase 5 implementou um gerenciador de sessões com capacidade, cotas, TTL e admissão autenticada;
+- E13/E14 demonstraram esgotamento por seis identidades Sybil e queda do atendimento legítimo a 50%;
+- E15 rejeitou 6/6 sessões Sybil e preservou 100% do atendimento legítimo; E16 teve zero falso bloqueio;
+- E17 caracterizou demanda legítima elevada com cotas e capacidade explícitas;
+- 18 execuções oficiais, seis figuras e a documentação conclusiva da Fase 5 foram produzidos.
 
 O projeto **não usa CAN físico, veículo real, protocolos proprietários, RAIL como dependência, aprendizado por reforço ou shields adaptativos neste estágio**.
 
@@ -46,6 +51,8 @@ O projeto **não usa CAN físico, veículo real, protocolos proprietários, RAIL
 | Gate, campanha e análise da Fase 3 | `eb257a6` | gate de controle, executor, campanha, métricas e gráficos |
 | Código das execuções da Fase 4 | `996a6fc` + árvore suja | extensão da Fase 4 ainda não commitada durante a campanha |
 | Consolidação da Fase 4 | `a9dcf2d` (código), `376acd9` (documentação) | ECU, controle de acesso, campanha, análise e documentação |
+| Código das execuções da Fase 5 | `001af47` | gerenciador de sessões, gateway, S05, campanha e testes |
+| Documentação da Fase 5 | ver `PROGRESS_LOG.md` | protocolo, resultados, relatório e inventário RAIL |
 
 O desenvolvimento e o versionamento permanecem exclusivamente locais. Nenhum push foi executado. O remoto `origin` já existia no repositório original e não foi alterado.
 
@@ -416,11 +423,23 @@ Principais resultados:
 - latência de autenticação de 32,6–42,0 µs e de política de 4,6–7,1 µs;
 - 18 execuções oficiais, seis figuras e documentos conclusivos.
 
+### Fase 5 — A2 e gerenciamento de sessões: concluída com limitações
+
+Principais resultados:
+
+- gerenciador de sessões em memória com capacidade 6, cota 2 por cliente, TTL de 1,0 s e estados `FREE/ACTIVE/EXPIRED/CLOSED`;
+- admissão autenticada por HMAC, limite global, cotas, duplicatas e liberação de recursos;
+- E13/E14: seis identidades Sybil ocupam toda a capacidade; atendimento legítimo cai a 50%; recuperação em 0,80 s;
+- E14: IDS detecta 6/6 quadros Sybil (recall 1,0, precision 0,75, FPR 0,53%), mas não previne;
+- E15: 6/6 sessões Sybil rejeitadas e 2/2 legítimas atendidas;
+- E16: zero falso bloqueio e aceitação 100%;
+- E17: 8/12 requisições legítimas atendidas, 2 rejeições por cota e 2 por capacidade, sem bloqueio indiscriminado;
+- admissão de 9,7–11,6 µs; autenticação de 35,9–38,6 µs; 2–12 quadros adicionais.
+
 ### Fases futuras
 
 | Fase | Objetivo | Estado |
 |---|---|---|
-| 5 | Sybil Exhaustion, A2, sujeito a confirmação | não iniciada |
 | 6 | `rCURV`, `rTTC`, `rCAN`, `rDEADLINE` | não iniciada |
 | 7 | shields e seleção de resposta | não iniciada |
 | 8 | avaliação comparativa ampliada | não iniciada |
@@ -453,7 +472,7 @@ IDS temporal recalibrado:
 - generalização S02: 27/1.128 falsos positivos, FPR 2,394%;
 - nenhuma retunagem foi feita para eliminar o resultado desfavorável.
 
-## 18. Resultados das Fases 3 e 4
+## 18. Resultados das Fases 3, 4 e 5
 
 ### Fase 3 — replay e autenticação
 
@@ -495,6 +514,24 @@ figuras em `/mnt/yes-carla/risk-aware-cybersecurity/results/phase4/figures/`.
 Autenticação: 32,6–42,0 µs; política: 4,6–7,1 µs; 1 a 4 quadros adicionais de
 8 bytes por execução; CPU 5,2–6,6% de um núcleo; RSS 67–69 MiB.
 
+### Fase 5 — A2 e sessões
+
+Detalhes e denominadores em `SYBIL_EXHAUSTION_RESULTS.md`; seis figuras em
+`/mnt/yes-carla/risk-aware-cybersecurity/results/phase5/figures/`.
+
+| Condição | Slots disponíveis | Atendimento legítimo | Sybil |
+|---|---:|---:|---:|
+| E12 | 100% | 2/2 | — |
+| E13 | 90,6% (0,75 s saturado) | 1/2 | 6/6 admitidas |
+| E14 | 90,6% (0,75 s saturado) | 1/2 | 6/6 admitidas |
+| E15 | 100% | 2/2 | 0/6 admitidas |
+| E16 | 100% | 2/2 | — |
+| E17 | 41,9% (4,65 s saturado) | 8/12 | — |
+
+E14: TP 6, FN 0, FP 2, TN 376; precision 0,75; recall 1,0; FPR 0,53%.
+Admissão de 9,7–11,6 µs; autenticação de 35,9–38,6 µs; CPU 5,0–6,3%;
+RSS 66–69 MiB.
+
 ## 19. Evolução dos testes
 
 | Marco | Resultado |
@@ -504,6 +541,7 @@ Autenticação: 32,6–42,0 µs; política: 4,6–7,1 µs; 1 a 4 quadros adicion
 | Primeira regressão completa da Fase 3 | 59 PASS |
 | Gate revisado e concluído | 64 testes, 60 PASS, 4 SKIP (`vcan0`) |
 | Fase 4 concluída | 88 testes, 88 PASS, 0 SKIP |
+| Fase 5 concluída | 110 testes, 110 PASS, 0 SKIP |
 
 ## 20. Guia de diretórios e arquivos
 
@@ -560,6 +598,8 @@ Autenticação: 32,6–42,0 µs; política: 4,6–7,1 µs; 1 a 4 quadros adicion
 | `experimental/ecu.py` | ECU sintética de quatro estados e configuração diagnóstica |
 | `experimental/access_control.py` | política deny-by-default, grants, TTL e duplicatas |
 | `experimental/diagnostic_gateway.py` | autenticação → autorização → transição de estado |
+| `experimental/sessions.py` | gerenciador de sessões, capacidade, cotas, TTL e protocolo |
+| `experimental/session_gateway.py` | autenticação de frota → admissão de sessão |
 
 ### Configurações
 
@@ -571,6 +611,8 @@ Autenticação: 32,6–42,0 µs; política: 4,6–7,1 µs; 1 a 4 quadros adicion
 | `configs/experiments/S03_replay.json` | captura, janela, intervalo e limite do replay |
 | `configs/experiments/S04.json` | cenário de disponibilidade da ECU |
 | `configs/experiments/S04_diagnostic.json` | agenda diagnóstica, TTL, timeout e recuperação |
+| `configs/experiments/S05.json` | cenário de disponibilidade de sessões |
+| `configs/experiments/S05_sessions.json` | capacidade, cotas, TTL e agenda de sessões |
 | `configs/ids/phase2_temporal_20hz.json` | baseline temporal validado a 20 Hz |
 
 ### Reprodução e probes
@@ -589,6 +631,10 @@ Autenticação: 32,6–42,0 µs; política: 4,6–7,1 µs; 1 a 4 quadros adicion
 | `reproduction/phase4/run_campaign.py` | 18 execuções oficiais com verificação entre condições |
 | `reproduction/phase4/analyze_ecu_results.py` | métricas de disponibilidade, segurança, detecção e overhead |
 | `reproduction/phase4/plot_ecu_results.py` | seis figuras derivadas dos logs |
+| `reproduction/phase5/run_session_experiment.py` | executor S05 e condições E12–E17 |
+| `reproduction/phase5/run_campaign.py` | 18 execuções oficiais com hash do executor |
+| `reproduction/phase5/analyze_session_results.py` | disponibilidade, atendimento, detecção e overhead |
+| `reproduction/phase5/plot_session_results.py` | seis figuras derivadas dos logs |
 
 ### Testes
 
@@ -599,6 +645,7 @@ Autenticação: 32,6–42,0 µs; política: 4,6–7,1 µs; 1 a 4 quadros adicion
 | `tests/test_experimental_infrastructure.py` | configuração, tempo, logger, proveniência, calibração e unidades |
 | `tests/test_replay_authentication.py` | replay, autenticação, frescor, timeout, contador, vcan e gate de controle |
 | `tests/test_ecu_diagnostic.py` | ECU, transições, política, grants, protocolo, gateway e separação de credenciais |
+| `tests/test_session_manager.py` | capacidade, cotas, TTL, duplicatas, gateway e alta demanda |
 
 ### Documentação especializada
 
@@ -629,6 +676,12 @@ Autenticação: 32,6–42,0 µs; política: 4,6–7,1 µs; 1 a 4 quadros adicion
 | `DIAGNOSTIC_ACCESS_CONTROL.md` | protocolo, política, grants e limitações |
 | `ECU_DISABLING_RESULTS.md` | resultados das 18 execuções oficiais |
 | `PHASE_4_REPORT.md` | consolidação da Fase 4 |
+| `SYBIL_EXHAUSTION_THREAT_MODEL.md` | ameaça A2 e critérios da Fase 5 |
+| `SYBIL_EXHAUSTION_EXPERIMENT.md` | protocolo S05 e métricas pré-registradas |
+| `SECURE_SESSION_MANAGEMENT.md` | modelo, admissão, cotas e limitações |
+| `SYBIL_EXHAUSTION_RESULTS.md` | resultados das 18 execuções oficiais |
+| `PHASE_5_REPORT.md` | consolidação da Fase 5 |
+| `RAIL_DATA_INVENTORY.md` | inventário de dados para a futura adaptação do RAIL |
 | `PHASE_0_REPORT.md` a `PHASE_3_REPORT.md` | consolidação de cada fase concluída |
 | `PROGRESS_LOG.md` | registro cronológico das atividades |
 | `ROADMAP.md` | fases, gates e critérios |
@@ -673,6 +726,9 @@ Autenticação: 32,6–42,0 µs; política: 4,6–7,1 µs; 1 a 4 quadros adicion
 - A ECU sintética não atua no veículo: a indisponibilidade é lógica e registrada, não física.
 - O IDS da Fase 2 não observa o estado interno da ECU; detecção de mensagem não é detecção de indisponibilidade.
 - O vínculo canal↔credencial do controle de acesso é uma construção experimental, não SecOC.
+- O gerenciador de sessões da Fase 5 é abstrato e shadow-only, não um protocolo automotivo de sessões.
+- A Fase 5 usa credencial de frota compartilhada; a identidade por cliente é autenticada pelo payload, não por chave exclusiva.
+- A saturação de E17 é demanda legítima elevada, não ataque; rejeições por cota/capacidade não são falsos bloqueios.
 
 ## 23. Armazenamento e artefatos
 
@@ -695,9 +751,9 @@ Estrutura principal no HDD:
 
 O limite operacional é interromper execuções que possam ampliar significativamente a raiz quando houver menos de 5 GiB livres. Dados brutos, imagens, vídeos, logs e resultados extensos não devem ser versionados.
 
-Estado ao final da Fase 4: 62 MiB em `results/phase3/` e 75 MiB em
-`results/phase4/`, raiz com 19 GiB livres e HDD com ~156 GiB livres. CARLA e
-seus logs residem no HDD por symlink.
+Estado ao final da Fase 5: 62 MiB em `results/phase3/`, 75 MiB em
+`results/phase4/` e 60 MiB em `results/phase5/`; raiz com 19 GiB livres e HDD
+com ~156 GiB livres. CARLA e seus logs residem no HDD por symlink.
 
 ## 24. Procedimento de validação
 
@@ -737,9 +793,9 @@ O Python 3.12 do sistema não possui o módulo CARLA e não deve ser usado para 
 
 ## 26. Próximo gate
 
-As Fases 3 e 4 estão concluídas com limitações documentadas; os gates
-anteriores foram atendidos (regressão completa, 15 e 18 execuções oficiais,
-métricas, gráficos, documentos, teardown e commits locais).
+As Fases 3, 4 e 5 estão concluídas com limitações documentadas; os gates
+anteriores foram atendidos (regressão completa, 15, 18 e 18 execuções
+oficiais, métricas, gráficos, documentos, teardown e commits locais).
 
-Para iniciar a Fase 5 é necessária aprovação explícita do responsável. A
-formulação correta neste ponto é: **Fases 0–4 concluídas; Fase 5 não iniciada**.
+Para iniciar a Fase 6 é necessária aprovação explícita do responsável. A
+formulação correta neste ponto é: **Fases 0–5 concluídas; Fase 6 não iniciada**.

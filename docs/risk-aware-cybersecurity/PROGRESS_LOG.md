@@ -230,3 +230,17 @@ Fase 1 **parcialmente concluída**. Não avançar à Fase 2 antes de validar Soc
 - 75 MiB em `results/phase4/` (18 oficiais, 12 smoke válidos, 2 incompletos, análise e 6 figuras). CARLA encerrado em ~2 s, sem processos residuais, porta 2000 e GPU liberadas. `vcan0` permanece ativa.
 - Documentos: `ECU_DISABLING_THREAT_MODEL.md`, `ECU_DISABLING_EXPERIMENT.md`, `DIAGNOSTIC_ACCESS_CONTROL.md`, `ECU_DISABLING_RESULTS.md`, `PHASE_4_REPORT.md`; atualizados `PROJECT_MASTER_GUIDE.md`, `PROJECT_CONTEXT.md`, `ROADMAP.md`, `DATA_SCHEMA.md` e este log.
 - Fase 4 consolidada em `a9dcf2d` (código) e `376acd9` (documentação). Os manifestos das execuções registraram `996a6fc` com árvore suja; esses dois commits contêm o código e os documentos da fase. O executor em `a9dcf2d` é byte a byte igual ao usado na campanha.
+
+## 25/11/2026 — Fase 5, Sybil Exhaustion e gerenciamento de sessões
+
+- Verificação: HEAD `aaec86b`, 88 testes PASS, `vcan0` virtual, raiz 19 GiB, HDD 156 GiB, artefatos das Fases 3 e 4 íntegros.
+- Reconstruibilidade da Fase 4 verificada: os manifestos registram `996a6fc` com árvore suja (não `eb257a6`); o executor em `a9dcf2d` é byte a byte igual ao usado e os hashes de configuração coincidem. A documentação da Fase 4 foi corrigida no commit `0d9bf76`.
+- Implementados `experimental/sessions.py` (capacidade, cotas, TTL, duplicatas, estados) e `experimental/session_gateway.py` (autenticação de frota antes da admissão). A primitiva HMAC da Fase 3 foi reutilizada com base `0x740`.
+- `tests/test_session_manager.py`: 22 testes novos. Regressão total: 110 testes, 110 PASS, 0 SKIP, 0 FAIL.
+- Código experimental commitado antes da campanha: `001af47`, árvore limpa; o manifesto registra `HEAD`, hash do executor e hashes de configuração.
+- Cenário S05, seis condições e smoke por condição. 18 execuções oficiais `r01–r03` com `SHA256SUMS`, contagens e proveniência verificados; o hash do executor foi validado pela campanha.
+- Resultados: E13/E14 com 6/6 sessões Sybil admitidas, atendimento legítimo 1/2 e recuperação em 0,80 s; E14 detecta 6/6 quadros com precision 0,75 e FPR 0,53%, sem prevenir; E15 rejeita 6/6 Sybil e atende 2/2 legítimas; E16 sem falso bloqueio; E17 atende 8/12 com 2 rejeições por cota e 2 por capacidade.
+- Latência de admissão 9,7–11,6 µs; autenticação 35,9–38,6 µs; 2–12 quadros adicionais de 8 bytes; CPU 5,0–6,3%; RSS 66–69 MiB.
+- Comandos veiculares idênticos nas 18 execuções; diferenças de distância são não determinismo do CARLA.
+- 60 MiB em `results/phase5/` (18 oficiais, 6 smoke, análise e 6 figuras). CARLA encerrado em ~2 s; porta 2000 e GPU liberadas; `vcan0` permanece ativa.
+- Documentos: `SYBIL_EXHAUSTION_THREAT_MODEL.md`, `SYBIL_EXHAUSTION_EXPERIMENT.md`, `SECURE_SESSION_MANAGEMENT.md`, `SYBIL_EXHAUSTION_RESULTS.md`, `PHASE_5_REPORT.md`, `RAIL_DATA_INVENTORY.md`; atualizados `PROJECT_MASTER_GUIDE.md`, `PROJECT_CONTEXT.md`, `ROADMAP.md`, `DATA_SCHEMA.md` e este log.

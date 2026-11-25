@@ -57,5 +57,14 @@ deny-by-default rejeitou 100% das solicitações não autenticadas. A manutenç�
 legítima permaneceu disponível e uma identidade autenticada sem permissão foi
 corretamente negada. Detalhes em `ECU_DISABLING_RESULTS.md`.
 
-Nenhum indicador de risco, shield, aprendizado por reforço ou Fase 5 foi
+A Fase 5 modelou A2 com um gerenciador abstrato de sessões em shadow mode. Nas
+18 execuções oficiais, seis identidades Sybil esgotaram a capacidade e
+reduziram o atendimento legítimo a 50% sem defesa; o IDS detectou os quadros,
+mas não evitou a indisponibilidade. A admissão autenticada com cotas e TTL
+rejeitou 100% das sessões Sybil e preservou 100% do atendimento legítimo, sem
+falsos bloqueios. Sob demanda legítima elevada, os limites foram aplicados de
+forma explícita e recuperável. Detalhes em `SYBIL_EXHAUSTION_RESULTS.md` e
+`PHASE_5_REPORT.md`.
+
+Nenhum indicador de risco, shield, aprendizado por reforço ou Fase 6 foi
 iniciado.

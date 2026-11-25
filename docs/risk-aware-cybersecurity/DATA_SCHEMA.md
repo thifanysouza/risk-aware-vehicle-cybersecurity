@@ -32,10 +32,17 @@ Todo registro possui `schema_version`, UUID `event_id`, `run_id`, `scenario_id`,
 | `ecu_transition` | transição de estado da ECU sintética |
 | `ecu_state` | observação por tick do estado, disponibilidade e demanda em shadow mode |
 | `diagnostic_truth` | evento adversarial ou legítimo agendado, apenas em `ground_truth.jsonl` |
+| `session_request` | requisição de sessão recebida e decodificada |
+| `admission_decision` | decisão de admissão de sessão, com motivo, capacidade e latência |
+| `session_transition` | criação, expiração ou fechamento de sessão |
+| `session_state` | observação por tick de capacidade, ocupação e slots livres |
+| `session_truth` | requisição Sybil ou legítima agendada, apenas em `ground_truth.jsonl` |
 
 Quadros de autenticação usam o campo `frame_role=authentication`; quadros de dados usam `frame_role=data`. `event_status` distingue `transmitted`, `pending`, `authenticated`, `rejected`, `expired` e `submitted_before_tick`.
 
-Convenção temporal: eventos CAN e decisões usam o tempo absoluto de simulação do CARLA e devem ser associados por `simulation_frame`; `ecu_state` e `ecu_transition` usam tempo relativo ao cenário (0–8 s). O tempo monotônico do processo é sempre absoluto. A normalização é feita na análise e nas figuras.
+Convenção temporal: eventos CAN e decisões usam o tempo absoluto de simulação do CARLA e devem ser associados por `simulation_frame`; `ecu_state`, `ecu_transition`, `session_state`, `session_request`, `admission_decision` e `session_transition` usam tempo relativo ao cenário (0–8 s). O tempo monotônico do processo é sempre absoluto. A normalização é feita na análise e nas figuras.
+
+Canal de sessão: dados em `0x611`, autenticação em `0x751` (base `0x740`). Capacidade, cotas, TTL e estados internos são ground truth privilegiado; o IDS recebe apenas quadros CAN observáveis, sem quadros de autenticação.
 
 
 ## Unidades e coordenadas

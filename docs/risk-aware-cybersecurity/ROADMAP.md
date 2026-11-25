@@ -57,3 +57,21 @@ Gate atual: **Fase 3 concluída com limitações documentadas**. A Fase 4
 
 Gate atual: **Fase 4 concluída com limitações documentadas**. A Fase 5
 (Sybil Exhaustion, A2, sujeita a confirmação) aguarda aprovação explícita.
+
+## Estado atual da Fase 5
+
+- gerenciador de sessões com capacidade, cotas, TTL e estados: concluído;
+- admissão autenticada e gateway de sessão: concluídos e testados;
+- cenário S05 e condições E12–E17: validados;
+- 18 execuções oficiais sobre o commit `001af47`: concluídas com logs íntegros;
+- E13/E14: A2 efetivo, atendimento legítimo em 50%, recuperação em 0,80 s;
+- E14: IDS detecta 6/6, precision 0,75, FPR 0,53%, sem prevenção;
+- E15/E16: 100% do atendimento legítimo, zero falso bloqueio;
+- E17: 8/12 atendidas, 2 rejeições por cota e 2 por capacidade;
+- métricas e seis figuras derivadas dos logs reais: concluídas;
+- regressão: 110 testes, 110 PASS, 0 SKIP;
+- artefatos: 60 MiB no HDD; raiz com 19 GiB livres; CARLA encerrado e auditado;
+- inventário de dados para o RAIL: `RAIL_DATA_INVENTORY.md`.
+
+Gate atual: **Fase 5 concluída com limitações documentadas**. A Fase 6
+(indicadores de risco) não foi iniciada e aguarda aprovação explícita.
