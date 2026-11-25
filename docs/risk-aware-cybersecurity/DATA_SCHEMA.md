@@ -1,12 +1,12 @@
 # Esquema de dados experimental
 
-Versão do esquema: `1.0`. Os dados extensos ficam em `/mnt/yes-carla/risk-aware-cybersecurity/results/phase2/<run_id>/`.
+Versão do esquema: `1.0`. Os dados extensos ficam em `/mnt/yes-carla/risk-aware-cybersecurity/results/phase2/<run_id>/` e `/mnt/yes-carla/risk-aware-cybersecurity/results/phase3/<run_id>/`.
 
 ## Arquivos
 
-- `manifest.json`: configuração canônica, hash, seed, repetição, baseline e política temporal.
-- `events.jsonl`: controles, CAN, estados, rejeições e ausências; não contém rótulo de ataque.
-- `ground_truth.jsonl`: proveniência das emissões controladas e comando pretendido, separado da entrada do IDS.
+- `manifest.json`: configuração canônica, hash, seed, repetição, baseline, política temporal, condição experimental, `HEAD` do código e parâmetros de autenticação (sem chave).
+- `events.jsonl`: controles, CAN, estados, decisões de validação, rejeições e ausências; não contém rótulo de ataque.
+- `ground_truth.jsonl`: proveniência das emissões controladas, eventos de replay e comando pretendido, separado da entrada do IDS.
 - `sensors/*.jsonl`: GNSS, IMU, radar, RGB e eventos de segurança habilitados.
 - `summary.json`: contagens, durações e métricas claramente definidas.
 - `SHA256SUMS`: integridade de todos os arquivos anteriores.
@@ -24,6 +24,12 @@ Todo registro possui `schema_version`, UUID `event_id`, `run_id`, `scenario_id`,
 | `vehicle_state` | resposta privilegiada observada após o tick |
 | `sensor` / `sensor_missing` | dado do callback ou ausência explícita |
 | `emission_truth` | proveniência fora do conjunto fornecido ao IDS |
+| `validation_decision` | decisão do gate (pendente, autenticado, rejeitado ou expirado), com motivo e latência |
+| `communication_failsafe` | controle neutro com frenagem limitada por silêncio autenticado |
+| `replay_event` | evento de replay configurado, apenas em `ground_truth.jsonl` |
+
+Quadros de autenticação usam o campo `frame_role=authentication`; quadros de dados usam `frame_role=data`. `event_status` distingue `transmitted`, `pending`, `authenticated`, `rejected`, `expired` e `submitted_before_tick`.
+
 
 ## Unidades e coordenadas
 

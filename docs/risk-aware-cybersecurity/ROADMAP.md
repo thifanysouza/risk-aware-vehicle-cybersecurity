@@ -28,3 +28,17 @@ Gates: congelar a revisão do SoK antes da Fase 3; não iniciar dois experimento
 - artefatos: 22 MiB no HDD; raiz permaneceu acima de 5 GiB.
 
 Gate atual: **Fase 2 concluída com limitações documentadas**. A Fase 3 aguarda aprovação explícita.
+
+## Estado atual da Fase 3
+
+- modelo de ameaça I4, cenário S03 e replay limitado: concluídos;
+- autenticação/frescor com HMAC, sessão e contador: concluída e testada;
+- gate de decode/aplicação e fail-safe de comunicação: concluídos;
+- E01–E05 com três repetições oficiais e logs íntegros: concluídos;
+- detecção (E03) e prevenção (E04) avaliadas separadamente: concluídas;
+- métricas consolidadas e cinco figuras derivadas dos logs reais: concluídas;
+- regressão: 64 testes, 60 PASS, 4 SKIP (`vcan0`);
+- artefatos: 62 MiB no HDD; raiz com 15 GiB livres; CARLA encerrado e auditado.
+
+Gate atual: **Fase 3 concluída com limitações documentadas**. A Fase 4
+(A1, ECU Functionality Disabling) aguarda aprovação explícita.

@@ -309,18 +309,27 @@ def fig_detection_prevention(analysis, output):
         if not selected:
             continue
         names.append(condition)
-        prevented.append(sum(r["prevention"]["rejected_replay_frames"] for r in selected))
-        released.append(sum(r["prevention"]["released_replay_frames"] for r in selected))
+        prevented.append(
+            sum(r["prevention"]["rejected_replay_frames"] for r in selected) / len(selected)
+        )
+        released.append(
+            sum(r["prevention"]["released_replay_frames"] for r in selected) / len(selected)
+        )
     index = range(len(names))
     right.bar(index, released, color=ATTACK, label="released (attack effective)")
     right.bar(index, prevented, bottom=released, color="#aed6f1", label="blocked before application")
     right.set_xticks(list(index))
     right.set_xticklabels(names)
-    right.set_ylabel("configured replay frames")
-    right.set_title("Prevention by condition")
-    right.set_ylim(0, 7.2)
-    right.legend(fontsize=7, loc="center right")
+    right.set_ylabel("configured replay frames per run")
+    right.set_title("Prevention by condition (mean of repetitions)")
+    right.set_ylim(0, 7.6)
     for position, (blocked, passed) in enumerate(zip(prevented, released)):
+        if passed:
+            right.text(position, passed / 2, "released", ha="center", va="center",
+                       fontsize=7, color="white")
+        if blocked:
+            right.text(position, passed + blocked / 2, "blocked", ha="center", va="center",
+                       fontsize=7, color="#1b2631")
         right.text(position, blocked + passed, f"{blocked}/{blocked + passed}",
                    ha="center", va="bottom", fontsize=7)
 

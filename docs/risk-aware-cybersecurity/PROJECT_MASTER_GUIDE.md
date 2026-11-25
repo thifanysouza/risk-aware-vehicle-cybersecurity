@@ -1,0 +1,683 @@
+# Guia mestre e estado consolidado do projeto
+
+Data da consolidação: 25/11/2026  
+Projeto: **Risk-Aware Cybersecurity in Yes, CARLA CAN**  
+Repositório local: `/home/rescue/Área de trabalho/yes-carla-can`  
+Branch: `feature/risk-aware-cybersecurity`
+
+Este documento é um ponto de entrada para compreender o projeto, sua arquitetura, terminologia, arquivos, decisões metodológicas, fases concluídas, resultados verificados e trabalho ainda pendente. Os relatórios especializados continuam sendo as fontes detalhadas de evidência.
+
+## 1. Resumo executivo
+
+O projeto estende o **Yes, CARLA CAN** para estudar ataques e defesas de cibersegurança veicular exclusivamente em ambiente simulado. O sistema combina CARLA 0.9.15, Python 3.9.25, SocketCAN virtual (`vcan0`), DBC sintético, sensores simulados e logging experimental sincronizado.
+
+Até o momento:
+
+- a máquina e o ambiente foram diagnosticados e considerados adequados;
+- o baseline original foi reproduzido, corrigido, testado e versionado localmente;
+- a integração completa CAN–CARLA foi validada;
+- foi criada uma infraestrutura experimental sincronizada e reproduzível;
+- os cenários legítimos S01 e S02 foram executados em três repetições;
+- o IDS temporal foi recalibrado exclusivamente com tráfego legítimo;
+- a Fase 3 implementou replay limitado, autenticação/frescor e um gate de controle testado;
+- replay, autenticação, integridade, contador, sessão, timeout e bloqueio de CAN físico possuem testes isolados;
+- a matriz oficial de três repetições por condição E01–E05 foi executada com logs íntegros;
+- detecção e prevenção foram avaliadas separadamente: E04 bloqueou 18/18 replays antes da atuação, E05 aceitou 376/376 mensagens legítimas;
+- métricas, cinco gráficos e a documentação conclusiva da Fase 3 foram produzidos.
+
+O projeto **não usa CAN físico, veículo real, protocolos proprietários, RAIL como dependência, aprendizado por reforço ou shields adaptativos neste estágio**.
+
+## 2. Estado de versionamento
+
+| Referência | Hash | Finalidade |
+|---|---|---|
+| Commit original de referência | `b59851eac20eb4f042e41c0ea0435cd02361da2e` | base anterior às correções do projeto |
+| Correções funcionais B1–B4 | `fbe6019ce5351b41915a64ec59d7bf96232af607` | correções mínimas do baseline |
+| Baseline Corrigido definitivo | `f14678d518740657d54289ef948a3f5e28d71f06` | baseline científico principal |
+| HEAD documental da Fase 1 | `047c9abcc862b0d1b4494f2665d32fce51690086` | conclusão da Fase 1 |
+| Modelo experimental da Fase 2 | `6ee4227fd1cd3cfcd199192e9a8325d9c86225bf` | configuração, logging, tempo e proveniência |
+| Executor sincronizado da Fase 2 | `22e3817cb6d3d316f38690ecea04a62d8cae8c50` | cenários CARLA–CAN e análises |
+| HEAD definitivo da Fase 2 | `4045598a8b12673023c1e766000cfd5ea07189dd` | infraestrutura validada e documentada |
+| Primitivas da Fase 3 | `96cf8cd` | replay limitado, autenticação/frescor e testes isolados |
+| Gate, campanha e análise da Fase 3 | `eb257a6` | gate de controle, executor, campanha, métricas e gráficos |
+
+O desenvolvimento e o versionamento permanecem exclusivamente locais. Nenhum push foi executado. O remoto `origin` já existia no repositório original e não foi alterado.
+
+### Mudanças locais preservadas
+
+As seguintes mudanças existiam antes das extensões científicas e permanecem fora dos commits do projeto:
+
+- `.gitignore`;
+- `1_up_environment.sh`;
+- `2_down_environment.sh`;
+- `reproduction/environment/`.
+
+Esses arquivos permanecem preservados e não foram incorporados aos commits
+científicos.
+
+A integração da Fase 3, antes não versionada, foi revisada, testada e
+incorporada ao commit `eb257a6`: `experimental/control.py`,
+`reproduction/phase3/run_replay_experiment.py`, análise/gráficos e a ampliação
+de `tests/test_replay_authentication.py`.
+
+## 3. Objetivo científico
+
+O objetivo geral é implementar e avaliar ataques CAN e contramedidas no Yes, CARLA CAN, incorporando posteriormente avaliação de risco ciberfísico inspirada metodologicamente no RAIL.
+
+### Experimentos planejados
+
+1. **Fase 3 — I4, Impersonation and Replay (concluída)**  
+   Reprodução controlada de mensagens legítimas antigas e defesa DI4 baseada em autenticação e frescor. Resultados em `REPLAY_RESULTS.md`.
+
+2. **Fase 4 — A1, ECU Functionality Disabling**  
+   Indisponibilidade de funcionalidade crítica por uma ECU diagnóstica sintética, com autenticação e controle de acesso.
+
+3. **Fase 5 — A2, Sybil Exhaustion**  
+   Proposta metodológica atual para substituir provisoriamente Request Overwhelming e cobrir uma terceira categoria taxonômica. A escolha deve ser confirmada antes da Fase 5.
+
+### Indicadores futuros
+
+- `rCURV`: inconsistências de curvatura/trajetória;
+- `rTTC`: risco associado ao tempo até colisão;
+- `rCAN`: evidências de anomalias CAN propostas pelo projeto;
+- `rDEADLINE`: atrasos e perdas de deadlines propostas pelo projeto.
+
+Nenhum desses indicadores foi implementado até o momento.
+
+## 4. Referências e taxonomia
+
+- Yes, CARLA CAN: repositório de base.
+- **SoK v5**: referência taxonômica oficial.
+- RAIL: referência metodológica para monitoramento de risco, seleção de resposta e mitigação.
+- CARLA 0.9.15: simulador preservado por compatibilidade com o baseline.
+
+Decisões taxonômicas verificadas na v5:
+
+- Replay: `I4 — Impersonation and Replay`;
+- ECU Functionality Disabling: `A1`;
+- Request Overwhelming: variante de `A1`;
+- Sybil Exhaustion: `A2`;
+- DI2: Patching & Implementation;
+- DI4: Message Authentication.
+
+Autenticação/frescor, ACL diagnóstica, rate limiting, filas, indicadores e shields devem ser apresentados como adaptações do projeto quando não corresponderem literalmente a mecanismos da taxonomia.
+
+## 5. Ambiente validado
+
+| Componente | Estado |
+|---|---|
+| CPU | Intel Core i9-13900K |
+| RAM | 32 GiB |
+| GPU | NVIDIA RTX 3090, 24 GiB VRAM |
+| CARLA | 0.9.15 operacional |
+| Python | 3.9.25 no ambiente `.venv` |
+| Mapa principal | Town10HD_Opt |
+| SocketCAN | `vcan0` validada |
+| Frequência simulada | 20 Hz, `fixed_delta_seconds=0.05` |
+| Execução | low/off-screen; `no_rendering_mode` sem RGB |
+| Sensores prioritários | GNSS, IMU e radar; RGB opcional 320×180 |
+| Armazenamento de artefatos | HDD em `/mnt/yes-carla/risk-aware-cybersecurity/` |
+
+O computador é adequado para executar o simulador, IDSs, logging, indicadores futuros e modelos tradicionais. Isso não deve ser confundido com uma conclusão sobre treinamento de modelos profundos ou aprendizado por reforço.
+
+## 6. Arquitetura original do Yes, CARLA CAN
+
+O fluxo original confirmado no código é:
+
+```text
+teclado
+  → carla.VehicleControl local
+  → agenda periódica
+  → codificação DBC
+  → python-can / vcan0
+  → CAN_Network.recv_msg
+  → decode DBC
+  → estado de controle persistente
+  → apply_control
+  → veículo CARLA
+```
+
+### Componentes originais principais
+
+- `vehicle_controls_module.py`: captura teclado e publica comandos.
+- `CAN_Network` em `can_network/network.py`: transporte, encode/decode e estado recebido.
+- `data/carla.dbc`: definição formal das mensagens.
+- `CARLA_client_module.py`: mundo, veículo, sensores e aplicação do controle.
+- `cyberattacks_module.py` e `attacks/`: ataques originais.
+- `intrusion_detection_module.py` e `defense/`: IDS original.
+- `gui/`: HUD, câmeras e controles da interface.
+- `sensors/`: wrappers de sensores CARLA.
+
+## 7. DBC e mensagens
+
+O DBC sintético utiliza IDs no intervalo `0x600–0x60D`.
+
+| Mensagem | ID | Período original |
+|---|---:|---:|
+| THROTTLE | `0x600` | 100 ms |
+| BRAKE | `0x601` | 100 ms |
+| STEER | `0x602` | 100 ms |
+| REVERSE | `0x603` | 200 ms |
+| HAND_BRAKE | `0x604` | 200 ms |
+| AUTOPILOT | `0x605` | 500 ms, sender original não implementado |
+| MANUAL_TRANSMISSION | `0x606` | 500 ms |
+| GEAR | `0x607` | 200 ms |
+| DOORS | `0x60C` | orientada a evento |
+| GENERAL_LIGHTS | `0x60D` | orientada a evento |
+
+O DBC é sintético e não representa identificadores de veículo comercial.
+
+## 8. Arquitetura experimental adicionada
+
+```text
+configuração + seed
+  → controlador determinístico
+  → intended_control
+  → encode DBC
+  → can_tx / vcan0
+  → can_rx + timestamp SocketCAN
+  → associação causal ao frame
+  → validação/decisão experimental
+  → decode / received_control
+  → control_applied antes do tick
+  → vehicle_state e sensores depois do tick
+  → JSONL + manifesto + checksums no HDD
+```
+
+A infraestrutura diferencia explicitamente:
+
+1. comando pretendido pelo controlador;
+2. mensagem CAN transmitida;
+3. mensagem CAN recebida;
+4. comando resultante do decode;
+5. comando submetido ao veículo;
+6. resposta física observada.
+
+Essa separação evita considerar transmissão CAN como prova automática de sucesso de ataque.
+
+## 9. Bases temporais
+
+As seguintes bases não são tratadas como equivalentes:
+
+- frame discreto do CARLA;
+- tempo simulado do CARLA;
+- timestamp fornecido pelos sensores;
+- timestamp SocketCAN fornecido pelo kernel;
+- relógio monotônico do processo;
+- relógio civil UTC.
+
+A política `next_tick_apply` associa uma mensagem recebida depois do snapshot `F` e antes do próximo tick ao frame `F+1`. O comando é submetido antes do tick alvo e o estado físico é observado depois dele.
+
+Execução acelerada não é usada para avaliar o IDS temporal, pois SocketCAN e sua agenda seguem tempo real.
+
+## 10. Ground truth e proveniência
+
+Cada emissão controlada recebe um `emission_id` que não é inserido no payload. A associação usa ID, payload e janela monotônica e pode resultar em:
+
+- `matched`: associação única;
+- `ambiguous`: mais de uma emissão possível;
+- `unknown`: nenhuma emissão controlada compatível.
+
+Os rótulos ficam em `ground_truth.jsonl`. O IDS recebe somente dados observáveis do frame CAN. Em um único `vcan0`, mensagens idênticas concorrentes podem ser intrinsecamente ambíguas; o sistema não atribui origem arbitrária.
+
+O estado obtido diretamente da API do CARLA é marcado como ground truth privilegiado. Ele não deve ser considerado automaticamente disponível para uma defesa real.
+
+## 11. Logging experimental
+
+Estrutura por run:
+
+```text
+<run_id>/
+├── manifest.json
+├── events.jsonl
+├── ground_truth.jsonl
+├── sensors/
+│   ├── gnss.jsonl
+│   ├── imu.jsonl
+│   └── radar.jsonl
+├── summary.json
+└── SHA256SUMS
+```
+
+Campos comuns incluem:
+
+- `schema_version`, `event_id`, `run_id`, `scenario_id`;
+- `simulation_frame`, `simulation_time`;
+- `monotonic_time`, `socketcan_timestamp`, `wall_time_utc`;
+- `event_type`, `event_status`, `rejection_reason`;
+- `can_id`, `dlc`, `payload`, `decoded_signals`;
+- `intended_control`, `received_control`, `applied_control`;
+- `vehicle_state`, `sensor_reference` e dados do sensor.
+
+O logger usa JSONL line-buffered e realiza `flush/fsync` controlado no encerramento. `fsync` dentro do loop de 20 Hz foi rejeitado porque perturbava artificialmente os intervalos CAN.
+
+## 12. Sensores e unidades
+
+### Estado privilegiado do veículo
+
+- posição: m;
+- orientação: graus;
+- velocidade: m/s;
+- aceleração: m/s²;
+- velocidade angular do ator: grau/s;
+- coordenadas CARLA/Unreal: `x/y` horizontais e `z` para cima, sistema canhoto.
+
+### Sensores
+
+- GNSS: latitude/longitude em graus e altitude em m;
+- IMU: acelerômetro em m/s², giroscópio em rad/s e bússola em rad;
+- radar: azimute/altitude em rad, profundidade em m e velocidade relativa em m/s;
+- RGB: frame, timestamp, dimensões e caminho opcional;
+- colisão e invasão de faixa: eventos de segurança.
+
+## 13. Cenários
+
+### S01 — linha reta
+
+- duração: 6 s;
+- aceleração longitudinal seguida de frenagem;
+- objetivo: validar controle longitudinal e sincronização.
+
+### S02 — curva
+
+- duração: 8 s;
+- steering positivo seguido de steering negativo e frenagem;
+- objetivo: validar controle lateral e criar referência de trajetória.
+
+### S03 — replay em curva
+
+- derivado do S02;
+- captura de `STEER` legítimo em aproximadamente 2,5 s;
+- reprodução entre 4,5 e 5,5 s, quando o comando legítimo possui sinal oposto;
+- seis eventos, intervalo de 0,2 s;
+- replay desabilitado por padrão;
+- somente fixtures produzidas pelo executor sintético;
+- recusa explícita de interface que não seja `vcanN` virtual.
+
+## 14. Defesa experimental de replay
+
+A defesa atual preserva o quadro de dados e envia um quadro acompanhante de autenticação CAN clássica.
+
+```text
+session_id:16 | counter:16 | HMAC-SHA-256 truncado:32
+```
+
+O MAC cobre:
+
+- versão do protocolo;
+- sessão;
+- contador;
+- CAN ID protegido;
+- DLC;
+- payload.
+
+Características:
+
+- chave efêmera de teste, nunca registrada ou transmitida;
+- estado de contador independente por CAN ID;
+- contador estritamente crescente;
+- dado permanece pendente até a autenticação;
+- MAC, sessão e frescor são verificados antes do decode/aplicação;
+- duplicata, contador antigo, MAC inválido, sessão incorreta, timeout e ambiguidade são rejeitados;
+- ausência prolongada de comando válido aciona comportamento de comunicação fail-safe limitado.
+
+A tag de 32 bits é um compromisso de prova de conceito para caber no CAN clássico. O mecanismo não é apresentado como protocolo certificado, AUTOSAR SecOC ou solução comercial.
+
+## 15. Condições da Fase 3
+
+| Condição | Replay | IDS temporal | Autenticação/frescor |
+|---|---|---|---|
+| E01 | não | não | não |
+| E02 | sim | não | não |
+| E03 | sim | sim | não |
+| E04 | sim | não | sim |
+| E05 | não | não | sim |
+
+E03 mede detecção, não prevenção. E04 mede prevenção antes da atuação. O IDS temporal não foi recalibrado usando resultados de replay.
+
+## 16. Andamento por fase
+
+### Fase 0 — diagnóstico e ambientação: concluída
+
+Principais resultados:
+
+- hardware e SO inventariados;
+- CARLA 0.9.15 e Python 3.9.25 preservados;
+- compatibilidade local off-screen confirmada;
+- arquitetura do repositório analisada;
+- RAIL avaliado como referência metodológica, não dependência;
+- armazenamento cheio identificado como risco crítico;
+- SoK v5 adotado e divergências taxonômicas registradas.
+
+### Fase 1 — baseline: concluída com limitações documentadas
+
+Principais resultados:
+
+- limpeza controlada e estrutura no HDD;
+- branch local e backup verificável;
+- CARLA, sensores, GUI, modo síncrono e CAN virtual validados;
+- fluxo CAN–CARLA comprovado por resposta física;
+- ataques originais caracterizados;
+- IDS original avaliado;
+- 31 testes aprovados;
+- B1–B4 corrigidas;
+- Baseline Corrigido definido em `f14678d...`.
+
+### Fase 2 — instrumentação e reprodutibilidade: concluída
+
+Principais resultados:
+
+- logger JSONL incremental e checksums;
+- associação causal CAN→frame;
+- intended/tx/rx/decode/applied/state separados;
+- ground truth isolado do IDS;
+- S01 e S02, três repetições cada;
+- calibração e validação legítimas separadas;
+- 46 testes aprovados;
+- 22 MiB de artefatos no HDD;
+- HEAD definitivo `4045598...`.
+
+### Fase 3 — replay e autenticação: concluída com limitações documentadas
+
+Principais resultados:
+
+- modelo de ameaça, S03 e replay limitado validados;
+- autenticação/frescor com HMAC, sessão, contador e pendências;
+- gate de controle revisado: dado pendente até validação, decode somente após aceitação e fail-safe de 0,25 s;
+- 15 execuções oficiais `r01–r03` com logs íntegros e checksums verificados;
+- E02/E03: replay aplicado, steer até 0,3957 e desvio de ~3 m;
+- E03: 6/6 replays detectados com latência 0 s, 19 FP (FPR 5,05%), sem prevenção;
+- E04: 18/18 replays bloqueados antes da atuação; trajetória dentro do envelope de E01;
+- E05: 376/376 mensagens legítimas aceitas, zero falso bloqueio;
+- overhead de 376 quadros e 3.008 bytes por execução legítima; validação média de ~57–64 µs;
+- cinco figuras e documentos conclusivos gerados a partir dos logs reais.
+
+### Fases futuras
+
+| Fase | Objetivo | Estado |
+|---|---|---|
+| 4 | ECU Functionality Disabling, A1 | não iniciada |
+| 5 | Sybil Exhaustion, A2, sujeito a confirmação | não iniciada |
+| 6 | `rCURV`, `rTTC`, `rCAN`, `rDEADLINE` | não iniciada |
+| 7 | shields e seleção de resposta | não iniciada |
+| 8 | avaliação comparativa ampliada | não iniciada |
+| 9 | interface de demonstração | não iniciada |
+| 10 | documentação final e consolidação | não iniciada |
+
+## 17. Resultados verificados das fases concluídas
+
+### Baseline da Fase 1
+
+- CAN–CARLA validado;
+- handbrake e high beam efetivamente aplicados no ator;
+- DoS desconhecido registrado e rejeitado sem interromper receptor;
+- fuzzy original recebido/decodificado, sem detecção pelo IDS;
+- IDS agregado original corrigido: precision 48,44%, recall 73,81%, F1 58,49%;
+- high beam e fuzzy permaneceram limitações conhecidas do IDS.
+
+### Reprodutibilidade da Fase 2
+
+| Cenário | Frames | CAN RX | Resultado principal |
+|---|---:|---:|---|
+| S01 | 120/run | 282/run | distância e velocidade idênticas nas três runs |
+| S02 | 160/run | 376/run | variação da distância 1,373%; velocidade 0,355% |
+
+IDS temporal recalibrado:
+
+- calibração: S01-r04 e r05;
+- validação independente: S01-r06;
+- FPR S01: 0/282;
+- generalização S02: 27/1.128 falsos positivos, FPR 2,394%;
+- nenhuma retunagem foi feita para eliminar o resultado desfavorável.
+
+## 18. Resultados da Fase 3
+
+Detalhes, denominadores e limitações em `REPLAY_RESULTS.md`; cinco figuras em
+`/mnt/yes-carla/risk-aware-cybersecurity/results/phase3/figures/`.
+
+| Condição | Resultado consolidado (3 repetições) |
+|---|---|
+| E01 | 376/376 legítimas; referência de trajetória; yaw bimodal por não determinismo do CARLA |
+| E02 | 6/6 replays aplicados; steer até 0,3957; desvio ~2,98 ± 0,52 m da referência |
+| E03 | 6 TP, 0 FN, 19 FP, 357 TN por execução; recall 1,0; precision 0,24; FPR 5,05%; detecta e não previne |
+| E04 | 18/18 replays bloqueados; 376/376 legítimas; desvio 0,12 m, dentro do envelope de E01 |
+| E05 | 376/376 legítimas autenticadas; zero falso bloqueio; desvio 0,12 m |
+
+Overhead de autenticação:
+
+- 376 quadros e 3.008 bytes adicionais por execução legítima;
+- E04 acrescenta os 6 quadros de autenticação do replay (382 quadros, 3.056 bytes);
+- validação média de 57–64 µs e P95 de 81–101 µs;
+- processamento HMAC médio de 11–12 µs;
+- nenhum timeout de segurança e nenhum evento de fail-safe.
+
+Esses bytes e mensagens em `vcan0` não equivalem diretamente à ocupação de um barramento CAN físico.
+
+## 19. Evolução dos testes
+
+| Marco | Resultado |
+|---|---:|
+| Baseline Corrigido/Fase 1 | 31 PASS |
+| Fase 2 concluída | 46 PASS |
+| Primeira regressão completa da Fase 3 | 59 PASS |
+| Gate revisado e concluído | 64 testes, 60 PASS, 4 SKIP (`vcan0`) |
+
+## 20. Guia de diretórios e arquivos
+
+### Raiz do baseline
+
+| Arquivo/diretório | Finalidade |
+|---|---|
+| `README.md` | instruções originais do repositório |
+| `AGENTS.md` | regras permanentes de segurança, processo e reprodutibilidade |
+| `requirements.txt` | dependências Python preservadas |
+| `0_install_dependencies.sh` | instalação original; não executar indiscriminadamente |
+| `1_up_environment.sh` | inicialização local preexistente, com mudanças não versionadas |
+| `2_down_environment.sh` | teardown local preexistente, com mudanças não versionadas |
+| `CARLA_client_module.py` | cliente CARLA original |
+| `vehicle_controls_module.py` | controlador de teclado original |
+| `cyberattacks_module.py` | interface dos ataques originais |
+| `intrusion_detection_module.py` | inicialização do IDS original |
+
+### Rede CAN e DBC
+
+| Arquivo | Finalidade |
+|---|---|
+| `can_network/dbc.py` | carregamento e validação do DBC |
+| `can_network/network.py` | encode, transporte e decode do baseline |
+| `data/carla.dbc` | mensagens e agendas sintéticas |
+| `data/candump_csv_parser.py` | parser dos logs antigos |
+| `data/can_bus_data_analyzer.py` | estatísticas temporais antigas |
+| `data/*statistics.json` | calibração original preservada |
+
+### Ataques e defesa originais
+
+| Arquivo | Finalidade |
+|---|---|
+| `attacks/denial_of_service.py` | flood DoS original |
+| `attacks/reverse_engineering.py` | fuzzy/reverse engineering original |
+| `defense/id_time_intrusion_detection.py` | IDS de ID e timing corrigido |
+
+### Infraestrutura experimental
+
+| Arquivo | Responsabilidade |
+|---|---|
+| `experimental/config.py` | configurações canônicas e hashes |
+| `experimental/clock.py` | associação temporal CAN→frame |
+| `experimental/events.py` | envelope e validação de eventos |
+| `experimental/logger.py` | JSONL, flush, IDs únicos e checksums |
+| `experimental/provenance.py` | associação conservadora de emissão/recepção |
+| `experimental/serializers.py` | controles, estado e sensores com unidades |
+| `experimental/scenarios.py` | sequências determinísticas de comandos |
+| `experimental/calibration.py` | estatísticas temporais separadas por run |
+| `experimental/replay.py` | plano limitado, fixture e guarda de `vcan` |
+| `experimental/authentication.py` | HMAC, sessão, contador, frescor e pendências |
+| `experimental/control.py` | gate de decode/aplicação, rejeição de quadros e fail-safe |
+
+### Configurações
+
+| Arquivo | Finalidade |
+|---|---|
+| `configs/experiments/S01.json` | cenário legítimo longitudinal |
+| `configs/experiments/S02.json` | cenário legítimo com curva |
+| `configs/experiments/S03.json` | base do cenário de replay |
+| `configs/experiments/S03_replay.json` | captura, janela, intervalo e limite do replay |
+| `configs/ids/phase2_temporal_20hz.json` | baseline temporal validado a 20 Hz |
+
+### Reprodução e probes
+
+| Diretório/arquivo | Finalidade |
+|---|---|
+| `reproduction/phase1/` | probes CARLA, GUI, baseline integrado e IDS |
+| `reproduction/phase2/run_scenario.py` | executor legítimo sincronizado |
+| `reproduction/phase2/calibrate_ids.py` | calibração/validação separadas |
+| `reproduction/phase2/analyze_repetitions.py` | integridade e reprodutibilidade |
+| `reproduction/phase3/run_replay_experiment.py` | executor E01–E05 |
+| `reproduction/phase3/run_campaign.py` | 15 execuções oficiais com verificação entre condições |
+| `reproduction/phase3/analyze_replay_results.py` | consolidação das métricas de replay |
+| `reproduction/phase3/plot_replay_results.py` | cinco figuras derivadas dos logs |
+
+### Testes
+
+| Arquivo | Cobertura |
+|---|---|
+| `tests/test_baseline_characterization.py` | DBC, receptor, IDS, ataques e agendas originais |
+| `tests/integration/test_socketcan_integration.py` | quatro testes reais em `vcan0` |
+| `tests/test_experimental_infrastructure.py` | configuração, tempo, logger, proveniência, calibração e unidades |
+| `tests/test_replay_authentication.py` | replay, autenticação, frescor, timeout, contador, vcan e gate de controle |
+
+### Documentação especializada
+
+| Documento | Conteúdo |
+|---|---|
+| `PROJECT_CONTEXT.md` | contexto acadêmico e referências |
+| `HARDWARE_REPORT.md` | hardware e capacidade |
+| `ENVIRONMENT_REPORT.md` | SO, ferramentas e compatibilidade |
+| `STORAGE_REPORT.md` | armazenamento e limpeza controlada |
+| `REPOSITORY_ANALYSIS.md` | arquitetura original e fluxo de controle |
+| `RAIL_ANALYSIS.md` | metodologia RAIL e adaptações |
+| `BASELINE_VALIDATION.md` | evidências dos testes do baseline |
+| `BASELINE_ISSUES.md` | problemas B1–B10 e estado |
+| `BASELINE_FIXES.md` | correções B1–B4 |
+| `BASELINE_COMPARISON.md` | baseline original versus corrigido |
+| `BENCHMARK_REPORT.md` | benchmark leve da Fase 1 |
+| `EXPERIMENTAL_ARCHITECTURE.md` | arquitetura da Fase 2 |
+| `TEMPORAL_SYNCHRONIZATION.md` | relógios e política temporal |
+| `DATA_SCHEMA.md` | arquivos, campos, unidades e proveniência |
+| `SCENARIO_PROTOCOL.md` | S01/S02 e critérios de execução |
+| `IDS_CALIBRATION.md` | calibração temporal e FPR independente |
+| `REPLAY_THREAT_MODEL.md` | ameaça, defesa e critérios da Fase 3 |
+| `REPLAY_EXPERIMENT.md` | protocolo e métricas pré-registradas |
+| `MESSAGE_AUTHENTICATION.md` | formato, verificação, estados e limitações da autenticação |
+| `REPLAY_RESULTS.md` | resultados consolidados das 15 execuções oficiais |
+| `PHASE_0_REPORT.md` a `PHASE_3_REPORT.md` | consolidação de cada fase concluída |
+| `PROGRESS_LOG.md` | registro cronológico das atividades |
+| `ROADMAP.md` | fases, gates e critérios |
+| `PROJECT_MASTER_GUIDE.md` | este guia mestre |
+
+## 21. Definições essenciais
+
+| Termo | Definição neste projeto |
+|---|---|
+| Baseline Original | comportamento do repositório antes das correções B1–B4 |
+| Baseline Corrigido | baseline com apenas correções necessárias ao funcionamento original |
+| Ground truth | informação privilegiada usada somente para avaliar o experimento |
+| Proveniência | associação entre emissão controlada e observação CAN |
+| Detecção | geração de alerta; não impede necessariamente o comando |
+| Prevenção | rejeição antes da aplicação no veículo |
+| Frescor | garantia experimental de que o contador autenticado é novo na sessão |
+| Frame CARLA | passo discreto da simulação |
+| Frame CAN | mensagem transportada por SocketCAN; não confundir com frame CARLA |
+| `vcan0` | interface SocketCAN exclusivamente virtual usada nos testes |
+| Fixture de replay | mensagem legítima capturada pelo próprio executor e reproduzida de forma limitada |
+| Shield | mecanismo futuro que restringe ações com base em segurança ciberfísica; ainda não implementado |
+| Fail-safe de comunicação | estado limitado em caso de silêncio autenticado; não usa risco e não é apresentado como shield |
+| FPR | falsos positivos divididos pelo total de exemplos negativos |
+| Precision | TP/(TP+FP) |
+| Recall | TP/(TP+FN) |
+| F1 | média harmônica entre precision e recall |
+
+## 22. Problemas e limitações conhecidos
+
+- B1–B4 foram corrigidas e testadas.
+- O encerramento do CARLA pode produzir SIGSEGV residual, embora recursos sejam liberados.
+- A GUI original possui limitação de bootstrap em modo síncrono.
+- O IDS temporal permanece sensível a jitter; em S03 o FPR foi de 5,05% e não foi retunado.
+- Um único `vcan0` não identifica inequivocamente mensagens idênticas concorrentes.
+- `vcan` não modela bitrate, arbitragem e ocupação física de um CAN real.
+- O truncamento HMAC de 32 bits é uma limitação consciente da prova de conceito.
+- Estado e sensores do CARLA não representam automaticamente dados disponíveis a uma ECU real.
+- Três repetições são validação funcional inicial, não avaliação estatística definitiva.
+- O CARLA não foi fisicamente determinístico entre processos com comandos idênticos; a dispersão de E01 é usada como envelope de ruído.
+- A prevenção de E04 cobre os eventos de replay configurados, não segurança geral.
+
+## 23. Armazenamento e artefatos
+
+Estrutura principal no HDD:
+
+```text
+/mnt/yes-carla/risk-aware-cybersecurity/
+├── backups/
+├── references/
+├── datasets/
+├── logs/
+├── results/
+│   ├── phase2/
+│   └── phase3/
+├── recordings/
+├── benchmarks/
+├── cache/
+└── temp/
+```
+
+O limite operacional é interromper execuções que possam ampliar significativamente a raiz quando houver menos de 5 GiB livres. Dados brutos, imagens, vídeos, logs e resultados extensos não devem ser versionados.
+
+Estado ao final da Fase 3: 62 MiB em `results/phase3/` (20 execuções, análise e
+figuras), raiz com 15 GiB livres e HDD com ~156 GiB livres. CARLA e seus logs
+residem no HDD por symlink.
+
+## 24. Procedimento de validação
+
+Ordem recomendada para qualquer nova funcionalidade:
+
+1. confirmar branch, HEAD, status Git, espaço e `vcan0`;
+2. implementar contrato/configuração em módulo independente;
+3. escrever testes unitários sem CARLA;
+4. executar regressão independente do simulador;
+5. validar SocketCAN real somente em `vcan`;
+6. executar um probe CARLA curto;
+7. verificar checksums, contagens, proveniência e teardown;
+8. executar repetições oficiais;
+9. analisar logs e gerar gráficos;
+10. documentar limitações e somente então criar commit seletivo.
+
+Comando de regressão no ambiente correto:
+
+```bash
+.venv/bin/python -m unittest discover -v
+```
+
+O Python 3.12 do sistema não possui o módulo CARLA e não deve ser usado para esta suíte.
+
+## 25. Regras permanentes
+
+- trabalhar somente com CARLA, componentes sintéticos e SocketCAN virtual;
+- nunca usar interface CAN física;
+- não instalar, atualizar ou remover componentes sem autorização;
+- preservar as alterações locais anteriores;
+- não executar reset destrutivo, clean, push ou publicação;
+- não fornecer rótulos privilegiados ao IDS ou à defesa;
+- não ajustar detectores usando o conjunto final de avaliação;
+- registrar falhas e resultados negativos;
+- distinguir detecção, prevenção, risco e mitigação;
+- não iniciar uma nova fase sem aprovação.
+
+## 26. Próximo gate
+
+A Fase 3 está concluída com limitações documentadas; os itens do gate anterior
+foram atendidos (gate revisado, regressão completa, 15 execuções oficiais,
+métricas, gráficos, documentos, teardown e commits locais).
+
+Para iniciar a Fase 4 (A1, ECU Functionality Disabling) é necessária aprovação
+explícita do responsável. A formulação correta neste ponto é: **Fases 0–3
+concluídas; Fase 4 não iniciada**.

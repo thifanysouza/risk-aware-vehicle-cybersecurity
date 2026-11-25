@@ -36,6 +36,18 @@ Os três cenários permanecem provisórios e distintos experimentalmente, embora
 - [RAIL, repositório oficial](https://github.com/dawoodwasif/RAIL)
 - [CARLA 0.9.15](https://github.com/carla-simulator/carla/releases/tag/0.9.15)
 
-## Estado após a validação parcial da Fase 1
+## Estado após a conclusão da Fase 3
 
-Foram executados limpeza controlada, testes do CARLA, 31 testes automatizados, integração SocketCAN/CAN–CARLA, caracterização limitada dos ataques/IDS originais e benchmark leve. Nenhum ataque novo, defesa, shield ou indicador foi implementado. A Fase 1 foi concluída com limitações documentadas; a Fase 2 aguarda aprovação.
+Foram executados limpeza controlada, testes do CARLA, integração
+SocketCAN/CAN–CARLA, caracterização limitada dos ataques/IDS originais e
+benchmark leve. As Fases 1 e 2 foram concluídas com limitações documentadas.
+
+A Fase 3 implementou replay limitado de `STEER` e autenticação/frescor com gate
+de controle. Nas 15 execuções oficiais, o replay alterou o comando e a
+trajetória quando não havia prevenção, o IDS temporal detectou 6/6 eventos com
+19 falsos positivos, e a autenticação bloqueou 18/18 replays sem bloquear
+nenhuma das 376 mensagens legítimas por execução. Detalhes em
+`REPLAY_RESULTS.md` e `PHASE_3_REPORT.md`.
+
+Nenhum indicador de risco, shield, aprendizado por reforço ou Fase 4 foi
+iniciado.

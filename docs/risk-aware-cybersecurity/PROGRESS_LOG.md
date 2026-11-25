@@ -182,3 +182,34 @@ Fase 1 **parcialmente concluída**. Não avançar à Fase 2 antes de validar Soc
 - CARLA encerrado com saída controlada 130; porta/processos/GPU liberados. `vcan0` permaneceu para remoção pelo operador.
 - Armazenamento final: ~6,28 GiB livres na raiz, ~155,55 GiB no HDD, 22 MiB de artefatos Fase 2.
 - Commits locais técnicos: `6ee4227` e `22e3817`; nenhuma publicação remota.
+
+## 25/11/2026 — retomada e revisão do gate da Fase 3 após mudança de ambiente
+
+- Estado preservado: branch `feature/risk-aware-cybersecurity`, HEAD `96cf8cd`, cinco smoke runs `r00` com `SHA256SUMS` verificados.
+- Ambiente revalidado de forma direcionada, sem repetir a Fase 0: `.venv` Python 3.9.25; módulo carla 0.9.15 presente; can 4.6.1, numpy 2.0.2, pandas 2.2.3, matplotlib 3.9.2; DBC com 10 mensagens. Porta 2000 fechada e `vcan0` ausente no início da retomada.
+- Armazenamento: inventário não destrutivo (raiz 4,1 GiB livres, HDD 156 GiB). Removidos apenas caches de usuário autorizados (Chrome 1,1 GiB, torch 222 MiB, panda3d 53 MiB), levando a raiz a 5,4 GiB. Proposta adicional aguardando execução administrativa: revisões snap desabilitadas 5,35 GiB, journal 1,2 GiB, apt 116 MiB, `anydesk.trace` 115 MiB.
+- Backup verificável das alterações locais: `/mnt/yes-carla/risk-aware-cybersecurity/backups/pre-phase3-resume-20261125/local_changes_snapshot.tar.gz` com arquivo `.sha256`.
+- Gate revisado: dados ficam pendentes; autenticação valida ID, tamanho, sessão, MAC, ambiguidade, ordem, timeout e contador antes do decode; snapshot de controle imutável; fail-safe após 0,25 s de silêncio autenticado; nenhuma dependência de ground truth.
+- Correções defensivas mínimas: `ControlFrameRejected` para ID desconhecido, payload inválido e erro de decode; receptor devolve decisão de rejeição para ID não protegido e autenticação não reconhecida em vez de lançar exceção. Nenhum critério de teste foi afrouxado.
+- Regressão: 64 testes, 60 PASS, 4 SKIP (`vcan0`), 0 FAIL. `git diff --check`, `compileall` e `pip check` aprovados.
+- Análise e gráficos implementados (`analyze_replay_results.py`, `plot_replay_results.py`) e validados somente nos smoke runs.
+- Achado registrado: o estado físico do CARLA divergiu entre smoke runs com comandos aplicados idênticos (até ~0,25 m antes da janela de replay); a dispersão de E01 será usada como referência de ruído e nenhuma diferença menor será atribuída ao ataque.
+- Pré-registro do protocolo e das métricas em `REPLAY_EXPERIMENT.md`; mecanismo descrito em `MESSAGE_AUTHENTICATION.md`.
+- Commit local seletivo `eb257a6` (gate, testes, executor, análise e gráficos). Alterações locais anteriores permanecem preservadas.
+- Pendente: criação de `vcan0`, limpeza administrativa, CARLA e 15 execuções oficiais `r01–r03`.
+
+## 25/11/2026 — Fase 3, campanha oficial e consolidação
+
+- `vcan0` criada pelo operador, virtual (`/sys/devices/virtual/net/vcan0`, tipo 280), sem interface física; raiz com 15 GiB livres após limpeza administrativa autorizada (revisões snap 5,35 GiB, journal, apt e log do AnyDesk).
+- CARLA 0.9.15 iniciado somente como servidor (Town10HD_Opt, off-screen, low, sem áudio); cliente interativo não foi iniciado para não competir por `vcan0`.
+- 15 execuções oficiais `r01–r03` de E01–E05, uma condição por vez, com verificação de `SHA256SUMS`, contagens, proveniência e `status=complete` entre condições. Nenhuma execução invalidada.
+- Identificadores `S03-E0X-rNN-20261125T17*`; commit de código `eb257a6` registrado em cada manifesto, com árvore suja apenas por documentação.
+- E02/E03: replay aplicado, steer máximo 0,3957, desvio de ~3 m e yaw ~+18–19°.
+- E03: 6 TP, 0 FN, 19 FP, 357 TN por execução; recall 1,0, precision 0,24, FPR 5,05%; detecta e não previne.
+- E04: 18/18 replays rejeitados por `stale_counter` antes da atuação; comandos aplicados idênticos aos de E01 em todos os 160 ticks.
+- E05: 376/376 legítimas aceitas; zero falso bloqueio. E04 idem para legítimas.
+- Overhead: 376 quadros/3.008 bytes por execução legítima; validação média 57–64 µs, P95 81–101 µs; processamento HMAC 11–12 µs; zero fail-safe.
+- Achado: CARLA não determinístico entre processos com comandos idênticos (E01 bimodal em −2,375°/−0,722°); E04/E05 coincidem com o modo majoritário. A dispersão de E01 (0,12–0,25 m) é o envelope de ruído.
+- Regressão: 64 testes, 60 PASS, 4 SKIP (`vcan0`), 0 FAIL; `compileall` e `pip check` aprovados.
+- 62 MiB em `results/phase3/` (20 execuções, `analysis.json/csv`, 5 figuras). CARLA encerrado com SIGTERM em ~2 s; sem processos residuais, porta 2000 liberada, GPU liberada, sem atores órfãos. `vcan0` permanece ativa para o operador.
+- Documentos concluídos: `REPLAY_EXPERIMENT.md`, `MESSAGE_AUTHENTICATION.md`, `REPLAY_RESULTS.md`, `PHASE_3_REPORT.md`; atualizados `ROADMAP.md`, `PROJECT_CONTEXT.md`, `DATA_SCHEMA.md` e este guia.
