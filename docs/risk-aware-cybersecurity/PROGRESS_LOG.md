@@ -213,3 +213,4 @@ Fase 1 **parcialmente concluída**. Não avançar à Fase 2 antes de validar Soc
 - Regressão: 64 testes, 60 PASS, 4 SKIP (`vcan0`), 0 FAIL; `compileall` e `pip check` aprovados.
 - 62 MiB em `results/phase3/` (20 execuções, `analysis.json/csv`, 5 figuras). CARLA encerrado com SIGTERM em ~2 s; sem processos residuais, porta 2000 liberada, GPU liberada, sem atores órfãos. `vcan0` permanece ativa para o operador.
 - Documentos concluídos: `REPLAY_EXPERIMENT.md`, `MESSAGE_AUTHENTICATION.md`, `REPLAY_RESULTS.md`, `PHASE_3_REPORT.md`; atualizados `ROADMAP.md`, `PROJECT_CONTEXT.md`, `DATA_SCHEMA.md` e este guia.
+- Consolidação documental da Fase 3 versionada em `a3fee92`; gate e integração em `eb257a6`.
