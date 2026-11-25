@@ -14,21 +14,27 @@ MAX_COUNTER = 0xFFFF
 TAG_BYTES = 4
 
 
-def authentication_id(data_can_id):
+def authentication_id(data_can_id, auth_base_id=AUTH_BASE_ID):
     data_can_id = int(data_can_id)
+    auth_base_id = int(auth_base_id)
     if not DATA_BASE_ID <= data_can_id <= 0x6FF:
         raise ValueError("protected data ID must be in the synthetic 0x600 range")
-    auth_id = AUTH_BASE_ID + (data_can_id - DATA_BASE_ID)
+    if not AUTH_BASE_ID <= auth_base_id <= MAX_STANDARD_CAN_ID:
+        raise ValueError("authentication base must be in the classic CAN range")
+    auth_id = auth_base_id + (data_can_id - DATA_BASE_ID)
     if auth_id > MAX_STANDARD_CAN_ID:
         raise ValueError("authentication ID exceeds classic CAN range")
     return auth_id
 
 
-def protected_id(auth_can_id):
+def protected_id(auth_can_id, auth_base_id=AUTH_BASE_ID):
     auth_can_id = int(auth_can_id)
-    if not AUTH_BASE_ID <= auth_can_id <= MAX_STANDARD_CAN_ID:
+    auth_base_id = int(auth_base_id)
+    if not AUTH_BASE_ID <= auth_base_id <= MAX_STANDARD_CAN_ID:
+        raise ValueError("authentication base must be in the classic CAN range")
+    if not auth_base_id <= auth_can_id <= MAX_STANDARD_CAN_ID:
         raise ValueError("not an experimental authentication ID")
-    return DATA_BASE_ID + (auth_can_id - AUTH_BASE_ID)
+    return DATA_BASE_ID + (auth_can_id - auth_base_id)
 
 
 @dataclass(frozen=True)
@@ -100,14 +106,14 @@ class MessageAuthenticator:
         body = self._mac_input(self.session_id, counter, can_id, payload)
         return hmac.new(self.key, body, hashlib.sha256).digest()[:TAG_BYTES]
 
-    def protect(self, can_id, payload, counter):
+    def protect(self, can_id, payload, counter, auth_base_id=AUTH_BASE_ID):
         payload = bytes(payload)
         tag = self.tag(can_id, payload, counter)
         auth_payload = struct.pack(">HH4s", self.session_id, int(counter), tag)
         return AuthenticatedPair(
             data_can_id=int(can_id),
             data_payload=payload,
-            auth_can_id=authentication_id(can_id),
+            auth_can_id=authentication_id(can_id, auth_base_id),
             auth_payload=auth_payload,
             session_id=self.session_id,
             counter=int(counter),
@@ -115,8 +121,10 @@ class MessageAuthenticator:
 
 
 class FreshnessReceiver:
-    def __init__(self, key, session_id, pending_timeout_seconds=0.05, max_pending_per_id=8):
+    def __init__(self, key, session_id, pending_timeout_seconds=0.05, max_pending_per_id=8, auth_base_id=AUTH_BASE_ID):
         self.authenticator = MessageAuthenticator(key, session_id)
+        self.auth_base_id = int(auth_base_id)
+        authentication_id(DATA_BASE_ID, self.auth_base_id)
         self.pending_timeout_seconds = float(pending_timeout_seconds)
         if not math.isfinite(self.pending_timeout_seconds) or self.pending_timeout_seconds <= 0:
             raise ValueError("pending timeout must be finite and positive")
@@ -130,7 +138,7 @@ class FreshnessReceiver:
         can_id = int(can_id)
         payload = bytes(payload)
         try:
-            authentication_id(can_id)
+            authentication_id(can_id, self.auth_base_id)
         except ValueError:
             return AuthenticationDecision("rejected", False, can_id, reason="unprotected_can_id")
         if not 0 < len(payload) <= 8:
@@ -143,7 +151,7 @@ class FreshnessReceiver:
 
     def receive_auth(self, auth_can_id, auth_payload, monotonic_time):
         try:
-            can_id = protected_id(auth_can_id)
+            can_id = protected_id(auth_can_id, self.auth_base_id)
         except ValueError:
             return AuthenticationDecision(
                 "rejected", False, int(auth_can_id), reason="unrecognized_authentication_id"

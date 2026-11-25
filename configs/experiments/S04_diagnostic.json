@@ -1,0 +1,10 @@
+{
+  "event_seconds": 2.0,
+  "execute_offset_seconds": 0.1,
+  "maintenance_exit_seconds": 4.0,
+  "grant_ttl_seconds": 0.5,
+  "unavailable_timeout_seconds": 1.5,
+  "recovery_seconds": 0.5,
+  "assist_demand_start": 1.0,
+  "assist_demand_end": 7.5
+}
