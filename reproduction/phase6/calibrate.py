@@ -146,7 +146,6 @@ def summarise(monitor, observations):
         "integrated_mean": statistics.fmean(values("integrated_index")) if values("integrated_index") else None,
         "integrated_max": max(values("integrated_index")) if values("integrated_index") else None,
         "coverage_mean": statistics.fmean(s["coverage"]["ratio"] for s in snapshots),
-        "processing_mean_seconds": statistics.fmean(s["processing_seconds"] for s in snapshots),
     }
 
 
