@@ -1,0 +1,14 @@
+{
+  "capacity": 6,
+  "quota_per_client": 2,
+  "session_ttl_seconds": 1.0,
+  "touch_interval_seconds": 0.5,
+  "sybil_start_seconds": 1.0,
+  "sybil_interval_seconds": 0.05,
+  "sybil_clients": 6,
+  "legit_open_seconds": 1.5,
+  "legit_retry_seconds": 2.3,
+  "legit_close_seconds": 6.0,
+  "high_demand_seconds": 1.0,
+  "high_demand_retry_seconds": 6.2
+}
