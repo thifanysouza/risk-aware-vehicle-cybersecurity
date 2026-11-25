@@ -1,9 +1,9 @@
 # Relatório da Fase 9 — demonstrador interativo
 
-Data de conclusão: 25/11/2026  
-Código da interface: `9b8d29f`  
-Commit documental: `HEAD` desta entrega  
-Branch: `feature/risk-aware-cybersecurity`  
+Data de conclusão: 25/11/2026
+Código da interface: `9b8d29f`
+Commit documental: `HEAD` desta entrega
+Branch: `feature/risk-aware-cybersecurity`
 Natureza: visualização e reprodução offline de evidências existentes.
 
 ## 1. Objetivo e escopo

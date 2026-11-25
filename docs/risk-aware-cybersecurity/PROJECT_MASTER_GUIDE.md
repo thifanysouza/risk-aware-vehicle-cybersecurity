@@ -1,8 +1,8 @@
 # Guia mestre e estado consolidado do projeto
 
-Data da consolidação: 25/11/2026  
-Projeto: **Risk-Aware Cybersecurity in Yes, CARLA CAN**  
-Repositório local: `/home/rescue/Área de trabalho/yes-carla-can`  
+Data da consolidação: 25/11/2026
+Projeto: **Risk-Aware Cybersecurity in Yes, CARLA CAN**
+Repositório local: `/home/rescue/Área de trabalho/yes-carla-can`
 Branch: `feature/risk-aware-cybersecurity`
 
 Este documento é um ponto de entrada para compreender o projeto, sua arquitetura, terminologia, arquivos, decisões metodológicas, fases concluídas, resultados verificados e trabalho ainda pendente. Os relatórios especializados continuam sendo as fontes detalhadas de evidência.
@@ -106,16 +106,16 @@ O objetivo geral é implementar e avaliar ataques CAN e contramedidas no Yes, CA
 
 ### Experimentos planejados
 
-1. **Fase 3 — I4, Impersonation and Replay (concluída)**  
+1. **Fase 3 — I4, Impersonation and Replay (concluída)**
    Reprodução controlada de mensagens legítimas antigas e defesa DI4 baseada em autenticação e frescor. Resultados em `REPLAY_RESULTS.md`.
 
 1a. **Fase 4 — A1, ECU Functionality Disabling (concluída)**
    Indisponibilidade de uma assistência sintética por solicitação diagnóstica não autorizada, com autenticação, autorização e validação de estado. Resultados em `ECU_DISABLING_RESULTS.md`.
 
-2. **Fase 4 — A1, ECU Functionality Disabling**  
+2. **Fase 4 — A1, ECU Functionality Disabling**
    Indisponibilidade de funcionalidade crítica por uma ECU diagnóstica sintética, com autenticação e controle de acesso.
 
-3. **Fase 5 — A2, Sybil Exhaustion**  
+3. **Fase 5 — A2, Sybil Exhaustion**
    Proposta metodológica atual para substituir provisoriamente Request Overwhelming e cobrir uma terceira categoria taxonômica. A escolha deve ser confirmada antes da Fase 5.
 
 ### Indicadores futuros

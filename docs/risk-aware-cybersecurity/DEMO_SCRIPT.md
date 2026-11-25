@@ -1,8 +1,8 @@
 # Guião de demonstração — Fase 9
 
-Data: 25/11/2026  
-Duração alvo: 8–12 minutos  
-Interface: `9b8d29f`  
+Data: 25/11/2026
+Duração alvo: 8–12 minutos
+Interface: `9b8d29f`
 Modo: reprodução offline. Nenhum comando é enviado ao CARLA ou ao CAN.
 
 ## 1. Preparação (antes da sessão)
@@ -123,31 +123,31 @@ condição. A seleção é reproduzível a partir de `analysis.json` e do manife
 
 ## 5. Perguntas prováveis
 
-**“O shield bloqueia o replay?”**  
+**“O shield bloqueia o replay?”**
 Não. A mitigação lateral reduz a consequência física; a autenticação é que
 bloqueia antes da atuação.
 
-**“Porque é que M04 tem desvio 2,06 m e M02 3,12 m?”**  
+**“Porque é que M04 tem desvio 2,06 m e M02 3,12 m?”**
 São execuções diferentes. A comparação científica é pareada por bloco:
 M04−M02 = −1,006 m (31,2%; IC95% 23,5–38,0).
 
-**“Os 50% não eram o resultado?”**  
+**“Os 50% não eram o resultado?”**
 Eram a estimativa exploratória de três execuções da Fase 7. A campanha
 confirmatória de 10 blocos produziu 31,2%. O valor antigo é histórico.
 
-**“M05 não melhora M03; isso prova equivalência?”**  
+**“M05 não melhora M03; isso prova equivalência?”**
 Não. O IC de M05−M03 inclui zero; a conclusão correta é ausência de ganho
 mensurável, não equivalência demonstrada.
 
-**“Zero colisões prova segurança?”**  
+**“Zero colisões prova segurança?”**
 Não. É o resultado desta campanha, com limitações de simulador, amostra e
 cenários.
 
-**“O índice integrado comanda a mitigação?”**  
+**“O índice integrado comanda a mitigação?”**
 Não. É informação complementar; a política usa indicadores e autoridade
 registados.
 
-**“Os dados são simulados agora?”**  
+**“Os dados são simulados agora?”**
 Não. São execuções oficiais gravadas. A interface reconstrói a trajetória a
 partir de `vehicle_state`; não há vídeo RGB.
 
