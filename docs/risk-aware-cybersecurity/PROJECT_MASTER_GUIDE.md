@@ -52,7 +52,7 @@ O projeto **não usa CAN físico, veículo real, protocolos proprietários, RAIL
 | Código das execuções da Fase 4 | `996a6fc` + árvore suja | extensão da Fase 4 ainda não commitada durante a campanha |
 | Consolidação da Fase 4 | `a9dcf2d` (código), `376acd9` (documentação) | ECU, controle de acesso, campanha, análise e documentação |
 | Código das execuções da Fase 5 | `001af47` | gerenciador de sessões, gateway, S05, campanha e testes |
-| Documentação da Fase 5 | ver `PROGRESS_LOG.md` | protocolo, resultados, relatório e inventário RAIL |
+| Consolidação da Fase 5 | `a754755` (análise), `df0536c` (documentação) | protocolo, resultados, relatório e inventário RAIL |
 
 O desenvolvimento e o versionamento permanecem exclusivamente locais. Nenhum push foi executado. O remoto `origin` já existia no repositório original e não foi alterado.
 

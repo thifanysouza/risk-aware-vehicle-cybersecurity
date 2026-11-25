@@ -244,3 +244,4 @@ Fase 1 **parcialmente concluída**. Não avançar à Fase 2 antes de validar Soc
 - Comandos veiculares idênticos nas 18 execuções; diferenças de distância são não determinismo do CARLA.
 - 60 MiB em `results/phase5/` (18 oficiais, 6 smoke, análise e 6 figuras). CARLA encerrado em ~2 s; porta 2000 e GPU liberadas; `vcan0` permanece ativa.
 - Documentos: `SYBIL_EXHAUSTION_THREAT_MODEL.md`, `SYBIL_EXHAUSTION_EXPERIMENT.md`, `SECURE_SESSION_MANAGEMENT.md`, `SYBIL_EXHAUSTION_RESULTS.md`, `PHASE_5_REPORT.md`, `RAIL_DATA_INVENTORY.md`; atualizados `PROJECT_MASTER_GUIDE.md`, `PROJECT_CONTEXT.md`, `ROADMAP.md`, `DATA_SCHEMA.md` e este log.
+- Fase 5 consolidada em `001af47` (código experimental), `a754755` (análise/figuras) e `df0536c` (documentação). As 18 execuções oficiais rodaram em árvore limpa sobre `001af47`.
