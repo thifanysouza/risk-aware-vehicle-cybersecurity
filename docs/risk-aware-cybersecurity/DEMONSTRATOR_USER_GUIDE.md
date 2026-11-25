@@ -1,7 +1,7 @@
 # Guia do utilizador — demonstrador interativo
 
 Data: 25/11/2026
-Interface: `9b8d29f`
+Interface: `923eceb`
 Público: apresentação académica, revisão interna e reprodução offline.
 
 ## 1. Requisitos

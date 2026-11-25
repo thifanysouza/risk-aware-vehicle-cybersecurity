@@ -1,7 +1,7 @@
 # Arquitetura do demonstrador — Fase 9
 
 Data: 25/11/2026
-Código da interface: `9b8d29f`
+Código da interface: `923eceb`
 Escopo: reprodução offline e interativa de artefatos registrados. Nenhum
 mecanismo científico foi alterado, nenhuma campanha foi executada e nenhuma
 interface CAN física é usada.

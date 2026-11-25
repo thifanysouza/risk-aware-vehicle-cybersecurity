@@ -330,6 +330,6 @@ Fase 1 **parcialmente concluída**. Não avançar à Fase 2 antes de validar Soc
 - Documentos: `DEMONSTRATOR_ARCHITECTURE.md`, `DEMONSTRATOR_USER_GUIDE.md`,
   `DEMO_SCRIPT.md`, `PHASE_9_REPORT.md`; atualizados este log, `ROADMAP.md` e
   `PROJECT_MASTER_GUIDE.md`.
-- Versionamento: interface em `9b8d29f`; documentação/capturas no commit
+- Versionamento: interface em `923eceb`; documentação/capturas no commit
   documental desta entrega. Nenhum push; `origin` inalterado.
 - CARLA não foi iniciado. Nenhum processo, ator ou interface órfã foi criado.

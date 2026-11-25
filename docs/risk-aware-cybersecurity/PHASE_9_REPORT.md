@@ -1,7 +1,7 @@
 # Relatório da Fase 9 — demonstrador interativo
 
 Data de conclusão: 25/11/2026
-Código da interface: `9b8d29f`
+Código da interface: `923eceb`
 Commit documental: `HEAD` desta entrega
 Branch: `feature/risk-aware-cybersecurity`
 Natureza: visualização e reprodução offline de evidências existentes.
@@ -167,7 +167,7 @@ identificadores truncados como caminho.
 
 ## 11. Estado de versionamento e prontidão
 
-- Interface commitada localmente em `9b8d29f`.
+- Interface commitada localmente em `923eceb`.
 - Documentação e capturas no commit documental desta entrega (`HEAD`).
 - Nenhum push; `origin` inalterado.
 - CARLA não foi iniciado para a Fase 9.

@@ -78,7 +78,7 @@ O projeto **não usa CAN físico, veículo real, protocolos proprietários, RAIL
 | Documentação da Fase 7 | ver `PROGRESS_LOG.md` | política, autoridade, validação, resultados e relatório |
 | Protocolo e campanha da Fase 8 | `4d9b44e` | auditoria, protocolo e 60 execuções bloqueadas |
 | Documentação da Fase 8 | ver `PROGRESS_LOG.md` | resultados consolidados, estatística e validade |
-| Interface da Fase 9 | `9b8d29f` | servidor offline, UI, comparação, resultados e testes |
+| Interface da Fase 9 | `923eceb` | servidor offline, UI, comparação, resultados e testes |
 | Documentação da Fase 9 | ver `PROGRESS_LOG.md` | arquitetura, guia, guião, relatório e capturas |
 
 O desenvolvimento e o versionamento permanecem exclusivamente locais. Nenhum push foi executado. O remoto `origin` já existia no repositório original e não foi alterado.

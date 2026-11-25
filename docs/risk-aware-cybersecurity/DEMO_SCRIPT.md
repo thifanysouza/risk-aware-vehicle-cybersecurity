@@ -2,7 +2,7 @@
 
 Data: 25/11/2026
 Duração alvo: 8–12 minutos
-Interface: `9b8d29f`
+Interface: `923eceb`
 Modo: reprodução offline. Nenhum comando é enviado ao CARLA ou ao CAN.
 
 ## 1. Preparação (antes da sessão)
