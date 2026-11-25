@@ -61,7 +61,7 @@ BO_ 1548 DOORS: 1 ECU
  SG_ DOORS_signal : 0|8@1+ (1,0) [0|255] ""  ECU
 
 BO_ 1549 GENERAL_LIGHTS: 4 ECU
- SG_ GENERAL_LIGHTS_signal : 0|8@1+ (1,0) [0|255] ""  ECU
+ SG_ GENERAL_LIGHTS_signal : 0|32@1+ (1,0) [0|4294967295] ""  ECU
 
 BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
 

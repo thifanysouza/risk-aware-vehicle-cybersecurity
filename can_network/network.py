@@ -1,5 +1,6 @@
 import can
 import carla
+from cantools.database.errors import DecodeError
 
 from can_network.dbc import load_and_validate, REQUIRED_SIGNALS
 
@@ -46,9 +47,7 @@ class CAN_Network(object):
         self.bus.send(self._build_msg("DOORS", True))
 
     def send_current_lights_msg(self, lights):
-        # VehicleLightState values above 0xFF are carla-only and not in the DBC;
-        # mask them out before encoding.
-        self.bus.send(self._build_msg("GENERAL_LIGHTS", int(lights) & 0xFF))
+        self.bus.send(self._build_msg("GENERAL_LIGHTS", int(lights)))
 
     def send_throttle_msg(self, controls):
         self.bus.send(self._build_msg("THROTTLE", int(controls.throttle * 255)))
@@ -101,12 +100,34 @@ class CAN_Network(object):
         except can.CanOperationError:
             return self.recvd_controls
         while recv_msg is not None:
-            data = self.db.decode_message(recv_msg.arbitration_id, recv_msg.data)
-
             try:
                 dbc_msg = self.db.get_message_by_frame_id(recv_msg.arbitration_id)
             except KeyError:
-                print(f"[CAN] INFO: Received unknown arbitration_id 0x{recv_msg.arbitration_id:X}, skipping")
+                print(
+                    f"[CAN] INFO: Received unknown arbitration_id "
+                    f"0x{recv_msg.arbitration_id:X}, data={recv_msg.data.hex()}, skipping"
+                )
+                recv_msg = self.bus.recv(timeout=0)
+                continue
+
+            if len(recv_msg.data) != dbc_msg.length:
+                print(
+                    f"[CAN] INFO: Received invalid payload length for "
+                    f"arbitration_id 0x{recv_msg.arbitration_id:X}: "
+                    f"{len(recv_msg.data)} bytes (expected {dbc_msg.length}), "
+                    f"data={recv_msg.data.hex()}, skipping"
+                )
+                recv_msg = self.bus.recv(timeout=0)
+                continue
+
+            try:
+                data = dbc_msg.decode(recv_msg.data)
+            except DecodeError as exc:
+                print(
+                    f"[CAN] INFO: Could not decode arbitration_id "
+                    f"0x{recv_msg.arbitration_id:X}: {exc}, "
+                    f"data={recv_msg.data.hex()}, skipping"
+                )
                 recv_msg = self.bus.recv(timeout=0)
                 continue
 
