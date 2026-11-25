@@ -50,6 +50,7 @@ class RiskMonitor:
         self._last_time = None
         self._last_reference_steer = None
         self._reference_changed_at = None
+        self.reference_status = "unavailable"
         self.updates = 0
 
     def reset(self):
@@ -58,6 +59,7 @@ class RiskMonitor:
         self._last_time = None
         self._last_reference_steer = None
         self._reference_changed_at = None
+        self.reference_status = "unavailable"
         self.updates = 0
 
     def update(self, observation):
@@ -80,6 +82,9 @@ class RiskMonitor:
             key = f"defense:{item.get('frame', observation['frame'])}:{item.get('can_id')}:{family}"
             self.window.add(now, key, family)
         reference = observation.get("reference")
+        self.reference_status = (
+            str(reference.get("status", "operational")) if reference is not None else "unavailable"
+        )
         if reference is not None:
             steer = float(reference["steer"])
             if self._last_reference_steer is None or abs(steer - self._last_reference_steer) > 1e-9:
@@ -152,11 +157,16 @@ class RiskMonitor:
                 "can_events_common": self.window.count(now, {"ids", "structural"}),
                 "can_events_service": self.window.count(now, {"ids_service"}),
                 "can_events_enriched": self.window.count(now),
+                "can_family_events": {
+                    family: self.window.count(now, {family})
+                    for family in ("ids", "structural", "authentication", "policy", "ids_service")
+                },
                 **deadline_evidence,
                 "curvature": curvature_evidence,
                 "ttc": ttc_evidence,
             },
-            "reference_privileged": self.config.reference_privileged,
+            "reference_privileged": self.config.reference_privileged or self.reference_status != "operational",
+            "reference_status": self.reference_status,
             "config_version": self.config.version,
         }
         self.updates += 1
@@ -189,6 +199,10 @@ class RiskMonitor:
         reference = observation.get("reference")
         if imu is None or reference is None:
             return None, {"reason": "missing_imu_or_reference"}
+        status = reference.get("status", "operational")
+        if status == "unavailable":
+            return None, {"reason": "reference_unavailable"}
+        self.reference_status = status
         speed = float(imu.get("speed", 0.0))
         if speed < self.config.curvature_min_speed:
             return None, {"reason": "low_speed", "speed_mps": speed}
@@ -209,7 +223,9 @@ class RiskMonitor:
             "mismatch": abs(kappa_ref - kappa_obs),
             "speed_mps": speed,
             "steer_reference": float(reference["steer"]),
-            "reference_privileged": self.config.reference_privileged,
+            "reference_status": status,
+            "reference_source": reference.get("source", "unknown"),
+            "reference_privileged": status != "operational",
         }
 
     def _ttc(self, observation):

@@ -53,6 +53,7 @@ class RiskConfig:
     ttc_lateral_limit_m: float = 1.5
     ttc_min_closing_mps: float = 0.5
     ttc_min_depth_m: float = 0.5
+    ttc_altitude_limit: float = None
     weights: RiskWeights = field(default_factory=RiskWeights)
     reference_privileged: bool = True
     service_can_ids: tuple = (0x610, 0x611)
@@ -73,6 +74,8 @@ class RiskConfig:
                 raise ValueError(f"{name} must be positive")
         if self.deadline_factor <= 1.0:
             raise ValueError("deadline_factor must be greater than one")
+        if self.ttc_altitude_limit is not None and not 0.0 < self.ttc_altitude_limit < 1.57:
+            raise ValueError("ttc_altitude_limit must be in (0, pi/2)")
         if not 0.0 <= self.curvature_k <= 5.0:
             raise ValueError("curvature_k is out of range")
         for family, weight in self.evidence_weights:

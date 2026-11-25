@@ -71,6 +71,8 @@ def in_path_ttc(detections, config):
             continue
         if abs(azimuth) > config.ttc_azimuth_limit:
             continue
+        if config.ttc_altitude_limit is not None and abs(float(item.get("altitude", 0.0))) > config.ttc_altitude_limit:
+            continue
         lateral = abs(depth * math.tan(azimuth))
         if lateral > config.ttc_lateral_limit_m:
             continue
