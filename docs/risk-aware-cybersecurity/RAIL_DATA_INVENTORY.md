@@ -32,6 +32,7 @@ shield, contextual bandit ou fórmula de agregação foi implementado.
 | `ecu_state` / `session_state` | privilegiado do componente sintético |
 | `intended_control` | privilegiado do controlador; não visível no CAN |
 | `experimental_label`, `emission_id`, `evento de ground truth` | não; somente avaliação |
+| `rcan`, `rdeadline`, `rcurv`, `rttc`, índices e cobertura (Fase 6) | sim, se o monitor expõe o snapshot |
 | contadores e sessões internas | não, salvo exposição explícita |
 
 ## 3. Idade da informação e temporalidade
@@ -57,7 +58,11 @@ shield, contextual bandit ou fórmula de agregação foi implementado.
   envelope de ruído;
 - `vcan0` não modela arbitragem, bitrate ou ocupação;
 - três repetições por condição não sustentam estimativa estatística robusta;
-- o gerenciador de sessões e a ECU são shadow-only.
+- o gerenciador de sessões e a ECU são shadow-only;
+- rOOD não foi implementado (sem base LiDAR caracterizada);
+- rDEADLINE não foi exercitado (sem lacunas nos logs);
+- rTTC usa geometria de cena; falta cenário com veículo líder;
+- o índice integrado não é probabilidade e não tem thresholds.
 
 ## 5. Recomendações para a Fase 6
 

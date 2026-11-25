@@ -32,7 +32,11 @@ Até o momento:
 - E13/E14 demonstraram esgotamento por seis identidades Sybil e queda do atendimento legítimo a 50%;
 - E15 rejeitou 6/6 sessões Sybil e preservou 100% do atendimento legítimo; E16 teve zero falso bloqueio;
 - E17 caracterizou demanda legítima elevada com cotas e capacidade explícitas;
-- 18 execuções oficiais, seis figuras e a documentação conclusiva da Fase 5 foram produzidos.
+- 18 execuções oficiais, seis figuras e a documentação conclusiva da Fase 5 foram produzidos;
+- a Fase 6 adaptou o RAIL em um monitor causal com rCAN, rDEADLINE, rCURV e rTTC;
+- rCAN e rCURV separaram replay aplicado de replay bloqueado; rCAN enriquecido separou A2 autenticado de demanda legítima;
+- rTTC elevou-se em operação legítima por proximidade física; rDEADLINE e rOOD permaneceram indisponíveis/não exercitados;
+- 51 execuções oficiais foram analisadas offline, com nove figuras e calibração legítima documentada.
 
 O projeto **não usa CAN físico, veículo real, protocolos proprietários, RAIL como dependência, aprendizado por reforço ou shields adaptativos neste estágio**.
 
@@ -53,6 +57,8 @@ O projeto **não usa CAN físico, veículo real, protocolos proprietários, RAIL
 | Consolidação da Fase 4 | `a9dcf2d` (código), `376acd9` (documentação) | ECU, controle de acesso, campanha, análise e documentação |
 | Código das execuções da Fase 5 | `001af47` | gerenciador de sessões, gateway, S05, campanha e testes |
 | Consolidação da Fase 5 | `a754755` (análise), `df0536c` (documentação) | protocolo, resultados, relatório e inventário RAIL |
+| Monitor de risco da Fase 6 | `15dd1ff` | indicadores, agregação, calibração, análise e figuras |
+| Documentação da Fase 6 | ver `PROGRESS_LOG.md` | arquitetura, adaptação RAIL, resultados e relatório |
 
 O desenvolvimento e o versionamento permanecem exclusivamente locais. Nenhum push foi executado. O remoto `origin` já existia no repositório original e não foi alterado.
 
@@ -436,11 +442,22 @@ Principais resultados:
 - E17: 8/12 requisições legítimas atendidas, 2 rejeições por cota e 2 por capacidade, sem bloqueio indiscriminado;
 - admissão de 9,7–11,6 µs; autenticação de 35,9–38,6 µs; 2–12 quadros adicionais.
 
+### Fase 6 — avaliação de risco inspirada no RAIL: concluída com limitações
+
+Principais resultados:
+
+- monitor causal com rCAN, rDEADLINE, rCURV e rTTC, disponibilidade e cobertura explícitas;
+- rCAN e rCURV separaram replay aplicado (E02/E03) de replay bloqueado (E04);
+- rCAN enriquecido separou A2 autenticado (E15, 0,939) de demanda legítima (E17, 0,000);
+- rTTC elevou-se em operação legítima (0,63–0,67) por proximidade física, não intrusão;
+- rDEADLINE permaneceu zero nas 51 execuções; rOOD adiado por falta de base;
+- índice integrado dominado pelo risco físico legítimo e sem thresholds;
+- 51 execuções processadas offline; nove figuras; calibração legítima documentada.
+
 ### Fases futuras
 
 | Fase | Objetivo | Estado |
 |---|---|---|
-| 6 | `rCURV`, `rTTC`, `rCAN`, `rDEADLINE` | não iniciada |
 | 7 | shields e seleção de resposta | não iniciada |
 | 8 | avaliação comparativa ampliada | não iniciada |
 | 9 | interface de demonstração | não iniciada |
@@ -472,7 +489,7 @@ IDS temporal recalibrado:
 - generalização S02: 27/1.128 falsos positivos, FPR 2,394%;
 - nenhuma retunagem foi feita para eliminar o resultado desfavorável.
 
-## 18. Resultados das Fases 3, 4 e 5
+## 18. Resultados das Fases 3 a 6
 
 ### Fase 3 — replay e autenticação
 
@@ -532,6 +549,25 @@ E14: TP 6, FN 0, FP 2, TN 376; precision 0,75; recall 1,0; FPR 0,53%.
 Admissão de 9,7–11,6 µs; autenticação de 35,9–38,6 µs; CPU 5,0–6,3%;
 RSS 66–69 MiB.
 
+### Fase 6 — risco
+
+Detalhes em `RISK_ASSESSMENT_RESULTS.md`; nove figuras em
+`results/phase6/figures/`. Calibração em `RISK_CALIBRATION.md`.
+
+| Cond. | rCAN máx. | rCAN s>0,3 | rCURV máx. | R_cyber | R_phys | R_int |
+|---|---:|---:|---:|---:|---:|---:|
+| E01 | 0,000 | 0,0 | 0,216 | 0,000 | 0,385 | 0,385 |
+| E02 | 0,976 | 2,7 | 0,999 | 0,286 | 0,414 | 0,521 |
+| E04 | 0,997 | 2,8 | 0,216 | 0,304 | 0,385 | 0,521 |
+| E07 | 0,000 | 0,0 | 0,164 | 0,000 | 0,262 | 0,262 |
+| E09 | 0,551 | 1,1 | 0,164 | 0,070 | 0,262 | 0,292 |
+| E13 | 0,000 | 0,0 | 0,185 | 0,000 | 0,277 | 0,277 |
+| E15 | 0,939 | 1,3 | 0,118 | 0,134 | 0,258 | 0,336 |
+| E17 | 0,000 | 0,0 | 0,118 | 0,000 | 0,258 | 0,258 |
+
+Falsos positivos de timing do IDS elevam rCAN em algumas repetições legítimas
+(E05, E06, E11, E12). Processamento de ~33–40 µs por tick.
+
 ## 19. Evolução dos testes
 
 | Marco | Resultado |
@@ -542,6 +578,7 @@ RSS 66–69 MiB.
 | Gate revisado e concluído | 64 testes, 60 PASS, 4 SKIP (`vcan0`) |
 | Fase 4 concluída | 88 testes, 88 PASS, 0 SKIP |
 | Fase 5 concluída | 110 testes, 110 PASS, 0 SKIP |
+| Fase 6 concluída | 135 testes, 135 PASS, 0 SKIP |
 
 ## 20. Guia de diretórios e arquivos
 
@@ -600,6 +637,10 @@ RSS 66–69 MiB.
 | `experimental/diagnostic_gateway.py` | autenticação → autorização → transição de estado |
 | `experimental/sessions.py` | gerenciador de sessões, capacidade, cotas, TTL e protocolo |
 | `experimental/session_gateway.py` | autenticação de frota → admissão de sessão |
+| `experimental/risk/configuration.py` | parâmetros, presets e validação |
+| `experimental/risk/indicators.py` | rCAN, rDEADLINE, rCURV, rTTC e deduplicação |
+| `experimental/risk/aggregation.py` | Noisy-OR, cobertura e índices parciais |
+| `experimental/risk/monitor.py` | monitor causal reutilizável offline/runtime |
 
 ### Configurações
 
@@ -613,6 +654,7 @@ RSS 66–69 MiB.
 | `configs/experiments/S04_diagnostic.json` | agenda diagnóstica, TTL, timeout e recuperação |
 | `configs/experiments/S05.json` | cenário de disponibilidade de sessões |
 | `configs/experiments/S05_sessions.json` | capacidade, cotas, TTL e agenda de sessões |
+| `configs/risk/phase6_calibration.json` | parâmetros calibrados e fontes |
 | `configs/ids/phase2_temporal_20hz.json` | baseline temporal validado a 20 Hz |
 
 ### Reprodução e probes
@@ -635,6 +677,12 @@ RSS 66–69 MiB.
 | `reproduction/phase5/run_campaign.py` | 18 execuções oficiais com hash do executor |
 | `reproduction/phase5/analyze_session_results.py` | disponibilidade, atendimento, detecção e overhead |
 | `reproduction/phase5/plot_session_results.py` | seis figuras derivadas dos logs |
+| `reproduction/phase6/loader.py` | leitura causal e replay do IDS congelado |
+| `reproduction/phase6/calibrate.py` | calibração legítima |
+| `reproduction/phase6/offline_analysis.py` | avaliação das 51 execuções |
+| `reproduction/phase6/analyze_risk.py` | agregação, correlações e sensibilidade |
+| `reproduction/phase6/figures.py` | nove figuras derivadas dos logs |
+| `reproduction/phase6/provenance.py` | hashes de código, configuração e resultados |
 
 ### Testes
 
@@ -646,6 +694,7 @@ RSS 66–69 MiB.
 | `tests/test_replay_authentication.py` | replay, autenticação, frescor, timeout, contador, vcan e gate de controle |
 | `tests/test_ecu_diagnostic.py` | ECU, transições, política, grants, protocolo, gateway e separação de credenciais |
 | `tests/test_session_manager.py` | capacidade, cotas, TTL, duplicatas, gateway e alta demanda |
+| `tests/test_risk_monitor.py` | indicadores, Noisy-OR, cobertura, causalidade, reset e sensibilidade |
 
 ### Documentação especializada
 
@@ -682,6 +731,12 @@ RSS 66–69 MiB.
 | `SYBIL_EXHAUSTION_RESULTS.md` | resultados das 18 execuções oficiais |
 | `PHASE_5_REPORT.md` | consolidação da Fase 5 |
 | `RAIL_DATA_INVENTORY.md` | inventário de dados para a futura adaptação do RAIL |
+| `RISK_ASSESSMENT_ARCHITECTURE.md` | arquitetura do monitor |
+| `RAIL_ADAPTATION.md` | equações reproduzidas, adaptações e rastreabilidade |
+| `RISK_INDICATORS.md` | definição e limitações dos indicadores |
+| `RISK_CALIBRATION.md` | calibração legítima, presets e sensibilidade |
+| `RISK_ASSESSMENT_RESULTS.md` | resultados das 51 execuções |
+| `PHASE_6_REPORT.md` | consolidação da Fase 6 |
 | `PHASE_0_REPORT.md` a `PHASE_3_REPORT.md` | consolidação de cada fase concluída |
 | `PROGRESS_LOG.md` | registro cronológico das atividades |
 | `ROADMAP.md` | fases, gates e critérios |
@@ -729,6 +784,11 @@ RSS 66–69 MiB.
 - O gerenciador de sessões da Fase 5 é abstrato e shadow-only, não um protocolo automotivo de sessões.
 - A Fase 5 usa credencial de frota compartilhada; a identidade por cliente é autenticada pelo payload, não por chave exclusiva.
 - A saturação de E17 é demanda legítima elevada, não ataque; rejeições por cota/capacidade não são falsos bloqueios.
+- O rCAN herda falsos positivos de timing do IDS congelado; alertas em canais de serviço são filtrados por topologia e reportados na variante raw.
+- O rCURV depende de referência privilegiada do planejador e de gate de estabilidade.
+- O rTTC mede proximidade física e é elevado em operação legítima; não é detector de intrusão.
+- rDEADLINE não foi exercitado pelos logs; rOOD está indisponível.
+- O índice integrado não é probabilidade e não possui thresholds de intervenção.
 
 ## 23. Armazenamento e artefatos
 
@@ -751,9 +811,10 @@ Estrutura principal no HDD:
 
 O limite operacional é interromper execuções que possam ampliar significativamente a raiz quando houver menos de 5 GiB livres. Dados brutos, imagens, vídeos, logs e resultados extensos não devem ser versionados.
 
-Estado ao final da Fase 5: 62 MiB em `results/phase3/`, 75 MiB em
-`results/phase4/` e 60 MiB em `results/phase5/`; raiz com 19 GiB livres e HDD
-com ~156 GiB livres. CARLA e seus logs residem no HDD por symlink.
+Estado ao final da Fase 6: 62 MiB em `results/phase3/`, 75 MiB em
+`results/phase4/`, 60 MiB em `results/phase5/` e 17 MiB em `results/phase6/`;
+raiz com 19 GiB livres e HDD com ~156 GiB livres. CARLA e seus logs residem no
+HDD por symlink.
 
 ## 24. Procedimento de validação
 
@@ -793,9 +854,10 @@ O Python 3.12 do sistema não possui o módulo CARLA e não deve ser usado para 
 
 ## 26. Próximo gate
 
-As Fases 3, 4 e 5 estão concluídas com limitações documentadas; os gates
-anteriores foram atendidos (regressão completa, 15, 18 e 18 execuções
-oficiais, métricas, gráficos, documentos, teardown e commits locais).
+As Fases 3, 4, 5 e 6 estão concluídas com limitações documentadas; os gates
+anteriores foram atendidos (regressão completa, 51 execuções oficiais
+analisadas offline, calibração, métricas, gráficos, documentos e commits
+locais).
 
-Para iniciar a Fase 6 é necessária aprovação explícita do responsável. A
-formulação correta neste ponto é: **Fases 0–5 concluídas; Fase 6 não iniciada**.
+Para iniciar a Fase 7 é necessária aprovação explícita do responsável. A
+formulação correta neste ponto é: **Fases 0–6 concluídas; Fase 7 não iniciada**.

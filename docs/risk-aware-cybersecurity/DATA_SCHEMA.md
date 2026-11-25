@@ -44,6 +44,26 @@ Convenção temporal: eventos CAN e decisões usam o tempo absoluto de simulaç�
 
 Canal de sessão: dados em `0x611`, autenticação em `0x751` (base `0x740`). Capacidade, cotas, TTL e estados internos são ground truth privilegiado; o IDS recebe apenas quadros CAN observáveis, sem quadros de autenticação.
 
+## Risco (Fase 6)
+
+- `results/phase6/risk/<run_id>.jsonl`: um snapshot por tick, sem rótulos de
+  ataque, com indicadores, índices, disponibilidade, cobertura, evidências e
+  tempo de processamento;
+- `results/phase6/runs.json`: metadados por execução, auditoria do replay do
+  IDS e sumário de risco;
+- `results/phase6/analysis.json`/`.csv`: agregação por condição, correlações e
+  sensibilidade;
+- `results/phase6/PROVENANCE.json`: hashes de código, configuração, entradas e
+  saídas;
+- `configs/risk/phase6_calibration.json`: parâmetros calibrados e fontes.
+
+O monitor não recebe rótulos, condição ou instante programado. A referência de
+curvatura é marcada como privilegiada em cada snapshot.
+
+Inconsistência registrada: nos logs da Fase 2, `gyroscope.unit` aparece como
+`degree/s`, mas os valores são rad/s; as Fases 3–5 rotulam corretamente. Os
+dados brutos não foram alterados.
+
 
 ## Unidades e coordenadas
 

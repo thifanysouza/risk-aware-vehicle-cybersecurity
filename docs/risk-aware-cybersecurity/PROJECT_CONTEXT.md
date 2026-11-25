@@ -66,5 +66,13 @@ falsos bloqueios. Sob demanda legítima elevada, os limites foram aplicados de
 forma explícita e recuperável. Detalhes em `SYBIL_EXHAUSTION_RESULTS.md` e
 `PHASE_5_REPORT.md`.
 
-Nenhum indicador de risco, shield, aprendizado por reforço ou Fase 6 foi
-iniciado.
+A Fase 6 adaptou a metodologia do RAIL a um monitor causal com indicadores
+cibernéticos (rCAN, rDEADLINE) e físicos (rCURV, rTTC). A avaliação offline das
+51 execuções oficiais mostrou que rCAN e rCURV separam replay aplicado de
+replay bloqueado, que a variante filtrada de rCAN separa A2 autenticado de
+demanda legítima, e que rTTC reflete proximidade física legítima, não intrusão.
+O índice integrado é dominado pelo risco físico e não possui thresholds. rOOD
+permanece indisponível. Detalhes em `RISK_ASSESSMENT_RESULTS.md` e
+`PHASE_6_REPORT.md`.
+
+Nenhum shield, aprendizado por reforço ou Fase 7 foi iniciado.

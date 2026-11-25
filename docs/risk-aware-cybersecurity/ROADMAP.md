@@ -76,3 +76,19 @@ Gate atual: **Fase 4 concluída com limitações documentadas**. A Fase 5
 
 Gate atual: **Fase 5 concluída com limitações documentadas**. A Fase 6
 (indicadores de risco) não foi iniciada e aguarda aprovação explícita.
+
+## Estado atual da Fase 6
+
+- monitor causal com rCAN, rDEADLINE, rCURV e rTTC: concluído;
+- Noisy-OR com cobertura, índices parciais e presets de peso: concluído;
+- calibração em execuções legítimas (S01/S02) e validação separada: concluída;
+- 51 execuções oficiais analisadas offline: concluídas;
+- replay aplicado versus bloqueado separado por rCAN e rCURV;
+- A2 autenticado separado de demanda legítima pela variante filtrada de rCAN;
+- rTTC elevado em operação legítima; rDEADLINE não exercitado; rOOD adiado;
+- nove figuras e proveniência dos resultados: concluídas;
+- regressão: 135 testes, 135 PASS, 0 SKIP;
+- artefatos: 17 MiB no HDD; nenhuma nova execução CARLA necessária.
+
+Gate atual: **Fase 6 concluída com limitações documentadas**. A Fase 7
+(shields e seleção de resposta) não foi iniciada e aguarda aprovação explícita.

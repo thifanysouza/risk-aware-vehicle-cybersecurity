@@ -245,3 +245,18 @@ Fase 1 **parcialmente concluída**. Não avançar à Fase 2 antes de validar Soc
 - 60 MiB em `results/phase5/` (18 oficiais, 6 smoke, análise e 6 figuras). CARLA encerrado em ~2 s; porta 2000 e GPU liberadas; `vcan0` permanece ativa.
 - Documentos: `SYBIL_EXHAUSTION_THREAT_MODEL.md`, `SYBIL_EXHAUSTION_EXPERIMENT.md`, `SECURE_SESSION_MANAGEMENT.md`, `SYBIL_EXHAUSTION_RESULTS.md`, `PHASE_5_REPORT.md`, `RAIL_DATA_INVENTORY.md`; atualizados `PROJECT_MASTER_GUIDE.md`, `PROJECT_CONTEXT.md`, `ROADMAP.md`, `DATA_SCHEMA.md` e este log.
 - Fase 5 consolidada em `001af47` (código experimental), `a754755` (análise/figuras) e `df0536c` (documentação). As 18 execuções oficiais rodaram em árvore limpa sobre `001af47`.
+
+## 25/11/2026 — Fase 6, avaliação de risco inspirada no RAIL
+
+- Verificação: HEAD `0d6777c`, 110 testes PASS, `vcan0` virtual, raiz 19 GiB, HDD 156 GiB, artefatos das Fases 3–5 íntegros.
+- Referências registradas: RAIL (USENIX VehicleSec 2026), preprint arXiv 2601.11781v1, repositório `main`, `scripts/utils/iri_calculator.py` SHA-256 `1fe98bee85519f71b67b340c3b2597b94ec93fe01bc8b5d8f32f651ebf9252e1`; SoK v5.
+- Equações do RAIL reproduzidas: Noisy-OR, sigmoide de curvatura e exponencial de TTC; rOOD adiado por falta de base LiDAR.
+- Implementados `experimental/risk/` (configuração, indicadores, agregação, monitor causal) e `reproduction/phase6/` (calibração, loader, avaliação, análise, figuras, proveniência).
+- `tests/test_risk_monitor.py`: 25 testes novos. Regressão total: 135 testes, 135 PASS, 0 SKIP, 0 FAIL.
+- Calibração exclusivamente legítima: S01-r04/r05 e S02-r01; validação S01-r06 e S02-r02/r03; avaliação nas 51 execuções oficiais. `k=0,335821`, `κ_max=0,08 1/m`, `τ_TTC=2,0 s`.
+- Replay offline do IDS congelado idêntico ao vivo (E03 25, E08 1, E14 8; nove execuções).
+- Resultados: rCAN e rCURV separam replay aplicado (E02/E03) de bloqueado (E04); rCAN enriquecido separa E15 (0,939) de E17 (0,000); rTTC é elevado em operação legítima (0,63–0,67); rDEADLINE zero nas 51 execuções.
+- Resultados negativos registrados: falsos positivos de timing do IDS em E05/E06/E11/E12; alertas de canal de serviço não específicos (variante raw); rCURV depende de referência privilegiada; índice integrado dominado pelo físico legítimo.
+- Nove figuras, `runs.json`, `analysis.json/csv` e `PROVENANCE.json` no HDD; 17 MiB.
+- Nenhuma execução CARLA nova; nenhum ataque, shield, bandit ou threshold implementado.
+- Código commitado antes da avaliação final: `15dd1ff`. Documentação consolidada no commit seguinte; hashes finais no relatório da fase.
