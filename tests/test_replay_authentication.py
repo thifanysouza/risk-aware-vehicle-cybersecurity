@@ -8,6 +8,8 @@ from experimental.authentication import (
     MessageAuthenticator,
     SequenceCounters,
 )
+from can_network.dbc import load_and_validate
+from experimental.control import ControlFrameRejected, communication_failsafe, decode_control_frame
 from experimental.events import event, ids_view
 from experimental.logger import RunLogger
 from experimental.config import load_config
@@ -107,6 +109,20 @@ class AuthenticationTests(unittest.TestCase):
         with self.assertRaises(OverflowError):
             counters.next(CAN_ID)
 
+    def test_stray_frames_are_rejected_not_raised(self):
+        self.assertEqual(
+            self.receiver.receive_data(0x123, PAYLOAD, 1.0).reason,
+            "unprotected_can_id",
+        )
+        self.assertEqual(
+            self.receiver.receive_data(CAN_ID, b"", 1.0).reason,
+            "invalid_payload_length",
+        )
+        self.assertEqual(
+            self.receiver.receive_auth(0x123, PAYLOAD, 1.0).reason,
+            "unrecognized_authentication_id",
+        )
+
 
 class ReplayTests(unittest.TestCase):
     def test_s03_and_disabled_replay_configuration_load(self):
@@ -166,6 +182,51 @@ class ReplayTests(unittest.TestCase):
             self.assertNotIn("experimental_label", ids_view(operational))
             self.assertNotIn("replay", (Path(directory) / "run/events.jsonl").read_text())
             self.assertIn("replay", (Path(directory) / "run/ground_truth.jsonl").read_text())
+
+
+class ControlGateTests(unittest.TestCase):
+    def test_only_validated_frame_changes_control_snapshot(self):
+        import carla
+
+        database, _ = load_and_validate("data/carla.dbc")
+        initial = carla.VehicleControl(steer=-0.2)
+        payload = database.get_message_by_name("STEER").encode({"STEER_signal": 200})
+        updated, name, decoded = decode_control_frame(database, initial, CAN_ID, payload)
+        self.assertEqual(name, "STEER")
+        self.assertEqual(decoded["STEER_signal"], 200)
+        self.assertAlmostEqual(updated.steer, (200 / 255.0) * 2.0 - 1.0)
+        self.assertAlmostEqual(initial.steer, -0.2)
+
+    def test_unknown_and_malformed_frames_are_rejected_without_mutation(self):
+        import carla
+
+        database, _ = load_and_validate("data/carla.dbc")
+        initial = carla.VehicleControl(steer=-0.2)
+        with self.assertRaisesRegex(ControlFrameRejected, "unknown_can_id"):
+            decode_control_frame(database, initial, 0x123, PAYLOAD)
+        with self.assertRaisesRegex(ControlFrameRejected, "invalid_payload_length"):
+            decode_control_frame(database, initial, CAN_ID, PAYLOAD[:-1])
+        self.assertAlmostEqual(initial.steer, -0.2)
+
+    def test_non_control_message_preserves_snapshot(self):
+        import carla
+
+        database, _ = load_and_validate("data/carla.dbc")
+        initial = carla.VehicleControl(throttle=0.4, steer=0.1)
+        message = database.get_message_by_name("DOORS")
+        payload = message.encode({"DOORS_signal": 1})
+        updated, name, _ = decode_control_frame(
+            database, initial, message.frame_id, payload
+        )
+        self.assertEqual(name, "DOORS")
+        self.assertAlmostEqual(updated.throttle, 0.4)
+        self.assertAlmostEqual(updated.steer, 0.1)
+
+    def test_communication_failsafe_releases_command_and_brakes(self):
+        failsafe = communication_failsafe()
+        self.assertEqual(failsafe.throttle, 0.0)
+        self.assertEqual(failsafe.steer, 0.0)
+        self.assertEqual(failsafe.brake, 0.5)
 
 
 if __name__ == "__main__":

@@ -128,10 +128,13 @@ class FreshnessReceiver:
 
     def receive_data(self, can_id, payload, monotonic_time):
         can_id = int(can_id)
-        authentication_id(can_id)
         payload = bytes(payload)
+        try:
+            authentication_id(can_id)
+        except ValueError:
+            return AuthenticationDecision("rejected", False, can_id, reason="unprotected_can_id")
         if not 0 < len(payload) <= 8:
-            raise ValueError("classic CAN payload must contain 1..8 bytes")
+            return AuthenticationDecision("rejected", False, can_id, reason="invalid_payload_length")
         queue = self._pending[can_id]
         if len(queue) >= self.max_pending_per_id:
             queue.popleft()
@@ -139,7 +142,12 @@ class FreshnessReceiver:
         return AuthenticationDecision("pending", False, can_id, reason="awaiting_authentication")
 
     def receive_auth(self, auth_can_id, auth_payload, monotonic_time):
-        can_id = protected_id(auth_can_id)
+        try:
+            can_id = protected_id(auth_can_id)
+        except ValueError:
+            return AuthenticationDecision(
+                "rejected", False, int(auth_can_id), reason="unrecognized_authentication_id"
+            )
         payload = bytes(auth_payload)
         if len(payload) != 8:
             return AuthenticationDecision("rejected", False, can_id, reason="incomplete_authentication")
