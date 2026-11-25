@@ -291,4 +291,4 @@ Fase 1 **parcialmente concluída**. Não avançar à Fase 2 antes de validar Soc
 - IDS: E03 precision 0,24, recall 1,0, FPR 5,05%; E08 1/1; E14 precision 0,75, FPR 0,53%.
 - 12 figuras PNG/PDF, 6 tabelas, `analysis.json/csv`, `run_metrics.csv`, `condition_summary.csv`, `primary_contrasts.csv`, `PROVENANCE.json` e `FIGURE_INDEX.md`.
 - Testes: 9 novos de estatística/agregação; total 177 PASS, 0 SKIP, 0 FAIL.
-- CARLA encerrado em ~2 s; sem processos residuais; porta e GPU liberadas; `vcan0` permanece ativa. Artefatos: ~110 MiB.
+- CARLA encerrado em ~2 s; sem processos residuais; porta e GPU liberadas; `vcan0` permanece ativa. Artefatos: 184 MiB.

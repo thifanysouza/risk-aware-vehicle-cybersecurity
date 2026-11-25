@@ -921,7 +921,7 @@ O limite operacional é interromper execuções que possam ampliar significativa
 
 Estado ao final da Fase 7: 62 MiB em `results/phase3/`, 75 MiB em
 `results/phase4/`, 60 MiB em `results/phase5/`, 17 MiB em `results/phase6/` e
-94 MiB em `results/phase7/` e ~110 MiB em `results/phase8/`; raiz com 19 GiB livres e HDD com ~156 GiB livres.
+94 MiB em `results/phase7/` e 184 MiB em `results/phase8/`; raiz com 19 GiB livres e HDD com ~156 GiB livres.
 CARLA e seus logs residem no HDD por symlink.
 
 ## 24. Procedimento de validação
