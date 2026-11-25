@@ -1,0 +1,9 @@
+{
+  "enabled": false,
+  "target_can_id": 1538,
+  "capture_at_seconds": 2.5,
+  "replay_start_seconds": 4.5,
+  "replay_interval_seconds": 0.2,
+  "event_count": 6,
+  "maximum_events": 20
+}

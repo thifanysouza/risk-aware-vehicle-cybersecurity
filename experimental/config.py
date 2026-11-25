@@ -37,7 +37,7 @@ class ExperimentConfig:
     control_segments: List[Dict[str, float]] = field(default_factory=list)
 
     def validate(self):
-        if self.scenario_id not in {"S01", "S02"}:
+        if self.scenario_id not in {"S01", "S02", "S03"}:
             raise ValueError(f"unsupported scenario_id: {self.scenario_id}")
         for name, value in (
             ("duration_seconds", self.duration_seconds),
