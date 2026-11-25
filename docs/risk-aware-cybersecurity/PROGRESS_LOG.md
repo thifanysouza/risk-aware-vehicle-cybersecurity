@@ -229,3 +229,4 @@ Fase 1 **parcialmente concluída**. Não avançar à Fase 2 antes de validar Soc
 - Comandos veiculares idênticos nas 18 execuções; diferenças físicas são não determinismo do CARLA, não efeito da ECU em shadow.
 - 75 MiB em `results/phase4/` (18 oficiais, 12 smoke válidos, 2 incompletos, análise e 6 figuras). CARLA encerrado em ~2 s, sem processos residuais, porta 2000 e GPU liberadas. `vcan0` permanece ativa.
 - Documentos: `ECU_DISABLING_THREAT_MODEL.md`, `ECU_DISABLING_EXPERIMENT.md`, `DIAGNOSTIC_ACCESS_CONTROL.md`, `ECU_DISABLING_RESULTS.md`, `PHASE_4_REPORT.md`; atualizados `PROJECT_MASTER_GUIDE.md`, `PROJECT_CONTEXT.md`, `ROADMAP.md`, `DATA_SCHEMA.md` e este log.
+- Fase 4 consolidada em `a9dcf2d` (código) e `376acd9` (documentação). Os manifestos das execuções registraram `eb257a6` com árvore suja; esses dois commits contêm o código e os documentos da fase.
