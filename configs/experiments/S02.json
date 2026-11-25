@@ -1,0 +1,15 @@
+{
+  "scenario_id": "S02",
+  "duration_seconds": 8.0,
+  "fixed_delta_seconds": 0.05,
+  "seed": 20261124,
+  "spawn_point_index": 0,
+  "pace_realtime": true,
+  "sensors": {"gnss": true, "imu": true, "radar": true, "rgb": false, "collision": true, "lane_invasion": true},
+  "control_segments": [
+    {"start": 0.0, "end": 2.0, "throttle": 0.30, "steer": 0.0, "brake": 0.0},
+    {"start": 2.0, "end": 4.0, "throttle": 0.28, "steer": 0.22, "brake": 0.0},
+    {"start": 4.0, "end": 6.0, "throttle": 0.28, "steer": -0.18, "brake": 0.0},
+    {"start": 6.0, "end": 8.0, "throttle": 0.0, "steer": 0.0, "brake": 0.50}
+  ]
+}
