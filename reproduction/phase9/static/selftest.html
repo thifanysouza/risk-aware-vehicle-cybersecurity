@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>RA9 core self-test</title></head>
+<body>
+<pre id="result">RUNNING</pre>
+<script src="/core.js"></script>
+<script>
+(function () {
+  const out = [];
+  const ok = (name, condition, detail) => out.push(`${condition ? "PASS" : "FAIL"} ${name}${detail ? ` :: ${detail}` : ""}`);
+  const near = (a, b) => Math.abs(a - b) < 1e-9;
+  const Core = window.RA9Core;
+
+  ok("clamp negative", Core.clampTick(160, -4) === 0);
+  ok("clamp overflow", Core.clampTick(160, 999) === 159);
+  ok("clamp round", Core.clampTick(160, 12.6) === 13);
+  ok("time mapping", near(Core.timeAt([0, 0.05, 0.1, 0.15], 2), 0.1));
+
+  const clock = Core.createClock(160);
+  ok("initial paused", clock.playing === false && clock.tick === 0);
+  let next = Core.advance(clock, 1.0);
+  ok("paused does not advance", next.tick === 0 && next.playing === false);
+
+  let playing = { tick: 0, playing: true, speed: 1, length: 160 };
+  next = Core.advance(playing, 1.0);
+  ok("1x advances 20 ticks per second", near(next.tick, 20) && next.playing === true, String(next.tick));
+  playing = { tick: 0, playing: true, speed: 2, length: 160 };
+  next = Core.advance(playing, 1.0);
+  ok("2x advances 40 ticks per second", near(next.tick, 40), String(next.tick));
+  playing = { tick: 0, playing: true, speed: 0.5, length: 160 };
+  next = Core.advance(playing, 1.0);
+  ok("0.5x advances 10 ticks per second", near(next.tick, 10), String(next.tick));
+
+  playing = { tick: 155, playing: true, speed: 1, length: 160 };
+  next = Core.advance(playing, 1.0);
+  ok("playback stops at final tick", next.tick === 159 && next.playing === false);
+  next = Core.advance({ tick: 155, playing: true, speed: 1, length: 0 }, 1.0);
+  ok("empty timeline is safe", next.tick === 0 && next.playing === false);
+
+  ok("seek clamps", Core.seek({ tick: 4, playing: true, length: 20 }, 99).tick === 19);
+  ok("seek keeps play state", Core.seek({ tick: 4, playing: true, length: 20 }, 7).playing === true);
+  ok("aligned ticks minimum", Core.alignedTicks([0, 1, 2], [0, 1]) === 2);
+  ok("aligned ticks empty", Core.alignedTicks([], [0, 1]) === 0);
+
+  const scale = Core.scaleFor([1, 5, 3]);
+  ok("shared scale", scale.min === 1 && scale.max === 5);
+  ok("text time", Core.formatTime(1.234, 2) === "1.23 s");
+  ok("text unavailable", Core.formatValue(null, 2, " m") === "unavailable");
+  ok("text value", Core.formatValue(1.5, 2, " m") === "1.50 m");
+
+  const failed = out.filter((line) => line.startsWith("FAIL"));
+  const summary = `SUMMARY ${out.length - failed.length}/${out.length} PASS`;
+  document.getElementById("result").textContent = `${out.join("\n")}\n${summary}`;
+})();
+</script>
+</body>
+</html>

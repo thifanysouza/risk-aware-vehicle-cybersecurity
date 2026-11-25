@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk-Aware Automotive Cybersecurity Demonstrator</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="mark">RA</div>
+    <div>
+      <h1>Risk-Aware Automotive Cybersecurity</h1>
+      <p>Recorded experiments · CARLA 0.9.15 · synthetic CAN</p>
+    </div>
+  </div>
+  <nav class="modes" id="modeTabs" aria-label="Application mode">
+    <button data-mode="playback" class="active">Experiment Playback</button>
+    <button data-mode="compare">Strategy Comparison</button>
+    <button data-mode="results">Scientific Results</button>
+  </nav>
+  <div class="header-right">
+    <span class="pill offline" title="No simulator or CAN interface is required">offline replay</span>
+    <span class="pill" id="datasetBadge">official dataset</span>
+    <button class="ghost" id="demoButton">Demo sequence</button>
+  </div>
+</header>
+
+<div class="app mode-playback" id="app">
+  <aside class="panel selector" id="selectorPanel">
+    <h2>Experiment</h2>
+    <div class="category" id="categories">
+      <button data-category="replay" class="active">Replay · I4</button>
+      <button data-category="ecu">ECU disabling · A1</button>
+      <button data-category="sybil">Sybil exhaustion · A2</button>
+    </div>
+    <label>Condition
+      <select id="conditionSelect"></select>
+    </label>
+    <label>Run
+      <select id="runSelect"></select>
+    </label>
+    <label class="check"><input type="checkbox" id="includeSmoke"> include smoke / exploratory runs</label>
+    <div class="meta" id="runMeta"></div>
+    <details class="provenance">
+      <summary>Provenance and hashes</summary>
+      <div id="provenanceBody" class="small"></div>
+    </details>
+    <div class="legend">
+      <div><span class="swatch" style="background:#1f4e79"></span> applied / operational</div>
+      <div><span class="swatch" style="background:#2e86c1"></span> received / information</div>
+      <div><span class="swatch" style="background:#aed6f1"></span> intended / reference</div>
+      <div><span class="swatch" style="background:#c0392b"></span> adversarial / alert</div>
+      <div><span class="swatch" style="background:#e67e22"></span> mitigation activation</div>
+    </div>
+  </aside>
+
+  <main class="center">
+    <section class="panel view" id="viewPanel">
+      <div class="panel-head">
+        <h2 id="viewTitle">Vehicle trajectory</h2>
+        <span class="tag" id="viewTag">Trajectory reconstruction</span>
+      </div>
+      <div class="svg-wrap" id="trajectoryWrap"></div>
+    </section>
+    <section class="panel signals" id="signalsPanel">
+      <div class="panel-head">
+        <h2 id="signalsTitle">CAN steering signals</h2>
+        <span class="tag" id="signalsTag">recorded</span>
+      </div>
+      <div class="svg-wrap short" id="signalsWrap"></div>
+    </section>
+    <section class="panel timeline" id="timelinePanel">
+      <div class="panel-head"><h2>Event timeline</h2><span class="tag">simulated time · one clock</span></div>
+      <div class="svg-wrap tiny" id="timelineWrap"></div>
+    </section>
+    <section class="panel compare hidden" id="comparePanel"></section>
+    <section class="panel results hidden" id="resultsPanel"></section>
+  </main>
+
+  <aside class="right" id="rightPanel">
+    <section class="panel risk" id="riskPanel">
+      <div class="panel-head"><h2>Risk indicators</h2><span class="tag" id="riskBasis">recorded</span></div>
+      <div id="riskBody"></div>
+    </section>
+    <section class="panel response" id="responsePanel">
+      <div class="panel-head"><h2>Response manager</h2><span class="tag" id="shadowTag"></span></div>
+      <div id="responseBody"></div>
+    </section>
+    <section class="panel defense" id="defensePanel">
+      <div class="panel-head"><h2>Defense state</h2><span class="tag" id="defenseTag"></span></div>
+      <div id="defenseBody"></div>
+    </section>
+    <section class="panel results-side hidden" id="resultsSide"></section>
+  </aside>
+</div>
+
+<footer class="transport" id="transport">
+  <button id="restart" title="Restart (Home)" aria-label="Restart">⏮</button>
+  <button id="prev" title="Previous tick (Left arrow)" aria-label="Previous tick">◀</button>
+  <button id="play" class="primary" title="Play / pause (Space)" aria-label="Play or pause">▶</button>
+  <button id="next" title="Next tick (Right arrow)" aria-label="Next tick">▶|</button>
+  <div class="speed" id="speedGroup" aria-label="Playback speed">
+    <button data-speed="0.5">0.5×</button>
+    <button data-speed="1" class="active">1×</button>
+    <button data-speed="2">2×</button>
+  </div>
+  <input type="range" id="seek" min="0" max="159" value="0" aria-label="Simulated time">
+  <div class="clock"><span id="timeLabel">0.00 s</span><span class="sep">·</span><span id="frameLabel">tick 0</span></div>
+</footer>
+
+<div class="modal hidden" id="demoModal">
+  <div class="modal-card">
+    <div class="modal-head"><h2>Guided demonstration</h2><button class="ghost" id="demoClose">Close</button></div>
+    <p class="small" id="demoProgress"></p>
+    <h3 id="demoTitle"></h3>
+    <p id="demoText"></p>
+    <div class="modal-actions">
+      <button id="demoPrev">Previous</button>
+      <button id="demoNext" class="primary">Next</button>
+    </div>
+  </div>
+</div>
+
+<script src="/core.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
